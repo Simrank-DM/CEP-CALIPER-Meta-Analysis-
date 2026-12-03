@@ -1,0 +1,284 @@
+---
+title: "My AO · AO4"
+subtitle: "Evidence update and decision dashboard: finding what's new since 2024, and putting it in TBFI's hands"
+---
+
+::: {.lead}
+AO4 has two halves. First, find personalization studies published after the meta-analysis's search cutoff, and test whether AI screening finds them as completely as two human screeners. Second, turn the validated evidence into a dashboard and playbook TBFI consultants can use correctly.
+:::
+
+## AO4 at a glance
+
+::: {.kpis}
+::: {.kpi}
+::: {.v}
+PO2
+:::
+::: {.l}
+primary project objective: consultant decision support
+:::
+:::
+::: {.kpi}
+::: {.v}
+AI vs 2
+:::
+::: {.l}
+AI screening compared with two independent human screeners
+:::
+:::
+::: {.kpi}
+::: {.v}
+2025 →
+:::
+::: {.l}
+studies after the paper's search, which ran up to 2024
+:::
+:::
+::: {.kpi}
+::: {.v}
+4
+:::
+::: {.l}
+deliverables: PRISMA, evidence map, dashboard, playbook
+:::
+:::
+:::
+
+| | From the project plan |
+|---|---|
+| **Question** | Can an AI-assisted search and screening workflow find personalization studies published after the meta-analysis's search cutoff about as completely as two human screeners? Can TBFI consultants use the resulting dashboard to answer questions correctly? |
+| **Comparison** | AI title-and-abstract screening vs. two independent human screeners on the same search results |
+| **Variables** | Search log (database, query, date, hits), screening decisions, reasons for exclusion, new eligible studies and their effects |
+| **Human benchmark** | Consensus of the two human screeners; for the dashboard, an answer key of questions it should answer |
+| **Metrics** | Screener agreement (Cohen's κ); AI screening recall and precision against the human consensus; number of new eligible studies; share of dashboard tasks answered correctly in a walkthrough with TBFI staff |
+| **Outputs** | PRISMA flow diagram, updated evidence map, the dashboard (Looker Studio or Streamlit), consultant playbook draft |
+
+## The whole AO4 workflow
+
+```{mermaid}
+%%| fig-cap: "AO4 end to end. Part A (evidence update) feeds Part B (decision support). Benchmarks are orange."
+flowchart TD
+  subgraph A["Part A · Evidence update"]
+    direction TB
+    A1["Eligibility criteria<br/>copied from the anchor paper"] --> A2["Search databases<br/>log query, date, hits"]
+    A2 --> A3["Deduplicate · drop studies<br/>already in the meta-analysis"]
+    A3 --> H1["Human screener 1"] & H2["Human screener 2"] & AI["AI screener"]
+    H1 & H2 --> K["Agreement κ ·<br/>resolve to consensus"]
+    K --> CMP{"AI vs consensus<br/>recall · precision"}
+    AI --> CMP
+    K --> FT["Full-text eligibility<br/>reasons for exclusion"]
+    FT --> PR["PRISMA flow"]
+    FT --> EX["New studies' effects<br/>into the shared schema"]
+  end
+  subgraph B["Part B · Decision support"]
+    direction TB
+    EX --> MAP["Updated evidence map"]
+    MAP --> DB["Dashboard<br/>Looker Studio or Streamlit"]
+    DB --> WT{"Walkthrough with TBFI staff<br/>vs answer key"}
+    WT --> PB["Consultant playbook draft"]
+  end
+  classDef s fill:#fffdf8,stroke:#1b2a4a,color:#000;
+  classDef k fill:#fff3ec,stroke:#e4572e,color:#000,stroke-width:2px;
+  class A1,A2,A3,H1,H2,AI,FT,PR,EX,MAP,DB,PB s; class K,CMP,WT k;
+```
+
+## Step by step
+
+The steps follow the plan's AO4 table. The "how" notes are suggestions for doing each step well [they're mine, not the plan's]{.src .src-int}.
+
+::: {.pipeline}
+<details open><summary>Copy the eligibility criteria from the anchor paper</summary>
+<dl>
+<dt>What</dt><dd>Use the same definition of an eligible study as Eisend et al.: an empirical study of a personalized marketing <em>message</em>, either comparing personalized with non-personalized communication or measuring perceived personalization, with enough statistics to compute an effect. Recommender-system mechanics are out of scope.</dd>
+<dt>Why</dt><dd>New studies only count as an "update" if they'd have qualified for the original meta-analysis.</dd>
+<dt>Where to look</dt><dd><a href="https://simrank-dm.github.io/CEP-CALIPER-Meta-Analysis-/personalization-in-marketing/methods.html">Paper companion: methodology</a>.</dd>
+</dl>
+</details>
+
+<details><summary>Run and log the search</summary>
+<dl>
+<dt>What</dt><dd>Search for studies published after the paper's cutoff (its search covered everything up to 2024). The paper combined "personalization," "personalized," "location-based" or "(online) behavioral" with "advertising," "market* communication," "marketing" or "target*" across EBSCO, ScienceDirect, ProQuest Dissertations and Google Scholar.</dd>
+<dt>Log</dt><dd>For every search: database, exact query, date run, number of hits. This is the AO4 search log variable.</dd>
+<dt>How</dt><dd>Reuse the paper's keyword logic so the update is comparable. Check CPP library access for each database first.</dd>
+</dl>
+</details>
+
+<details><summary>Deduplicate and remove what's already included</summary>
+<dl>
+<dt>What</dt><dd>Merge results from all databases, remove duplicates, and remove anything already in the meta-analysis.</dd>
+<dt>How</dt><dd>Zotero's duplicate merge handles the first part. For the second, the companion site's <a href="https://simrank-dm.github.io/CEP-CALIPER-Meta-Analysis-/personalization-in-marketing/library.html">included-studies list</a> has every included paper.</dd>
+</dl>
+</details>
+
+<details><summary>Two humans screen titles and abstracts independently</summary>
+<dl>
+<dt>What</dt><dd>Two people each decide include/exclude for every record without seeing each other's decisions, recording a reason for each exclusion.</dd>
+<dt>Metric</dt><dd>Cohen's κ between the two screeners. Disagreements are then resolved into a <strong>consensus</strong>, which is the human benchmark.</dd>
+</dl>
+</details>
+
+<details><summary>The AI screens the same records</summary>
+<dl>
+<dt>What</dt><dd>An AI screener makes the same include/exclude decision on the same titles and abstracts, with the same criteria.</dd>
+<dt>How</dt><dd>Keep the AI blind to the human decisions, and log the model name, version, prompt and date (a project-wide rule).</dd>
+</dl>
+</details>
+
+<details><summary>Score the AI against the human consensus</summary>
+<dl>
+<dt>What</dt><dd>Recall: of the studies humans included, how many did the AI also include? Precision: of the studies the AI included, how many did humans include?</dd>
+<dt>Why recall comes first</dt><dd>In screening, missing an eligible study is worse than flagging an extra one, because an extra gets caught at full text but a miss is gone for good.</dd>
+</dl>
+</details>
+
+<details><summary>Full-text eligibility and the PRISMA flow</summary>
+<dl>
+<dt>What</dt><dd>Read the full texts of the included records, confirm eligibility, and log reasons for exclusion. The counts at each stage become the PRISMA flow diagram.</dd>
+</dl>
+</details>
+
+<details><summary>Code the new studies into the shared schema</summary>
+<dl>
+<dt>What</dt><dd>New eligible studies and their effects go into the same one-value-one-record schema as everyone else's coding.</dd>
+<dt>Link</dt><dd><a href="data.qmd#one-value-one-record">Data & schema</a></dd>
+</dl>
+</details>
+
+<details><summary>Build the updated evidence map and the dashboard</summary>
+<dl>
+<dt>What</dt><dd>An updated map of the evidence (old plus new) and a dashboard in Looker Studio or Streamlit that answers consultant questions.</dd>
+</dl>
+</details>
+
+<details><summary>Walk through it with TBFI staff, then write the playbook</summary>
+<dl>
+<dt>What</dt><dd>TBFI staff use the dashboard to answer questions from an answer key. The share answered correctly is the metric. Then the consultant playbook drafts what works, for whom, in which channels, and where the evidence is too thin to advise.</dd>
+<dt>Note</dt><dd>The plan treats the walkthrough as product testing with TBFI staff, not research, so no IRB is needed.</dd>
+</dl>
+</details>
+:::
+
+## How the screening is scored
+
+Every record ends up in one of four boxes when you compare the AI with the human consensus.
+
+```{=html}
+<div style="display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;max-width:560px;margin:1rem 0 1.5rem;font-size:.95rem">
+  <div></div><div style="text-align:center;font-family:var(--mono);font-size:.72rem;letter-spacing:.1em">HUMANS: INCLUDE</div><div style="text-align:center;font-family:var(--mono);font-size:.72rem;letter-spacing:.1em">HUMANS: EXCLUDE</div>
+  <div style="font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;align-self:center">AI: INCLUDE</div>
+  <div style="background:#ecf8f6;border:1px solid #0f766e;padding:.8rem"><strong>True positive</strong><br>both include</div>
+  <div style="background:#fff3ec;border:1px solid #e4572e;padding:.8rem"><strong>False positive</strong><br>extra work, caught later</div>
+  <div style="font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;align-self:center">AI: EXCLUDE</div>
+  <div style="background:#fde8e8;border:2px solid #b42318;padding:.8rem"><strong>False negative</strong><br>a missed study, the costly error</div>
+  <div style="background:#fffdf8;border:1px solid #e6dfd1;padding:.8rem"><strong>True negative</strong><br>both exclude</div>
+</div>
+```
+
+Try it: enter counts from a screening round and see the AO4 metrics.
+
+```{ojs}
+//| echo: false
+viewof tp = Inputs.number({label: "True positives (both include)", value: 18, min: 0, step: 1})
+viewof fp = Inputs.number({label: "False positives (AI only)", value: 22, min: 0, step: 1})
+viewof fn = Inputs.number({label: "False negatives (humans only)", value: 2, min: 0, step: 1})
+viewof tn = Inputs.number({label: "True negatives (both exclude)", value: 358, min: 0, step: 1})
+```
+
+```{ojs}
+//| echo: false
+m = {
+  const n = tp + fp + fn + tn, recall = tp / (tp + fn), precision = tp / (tp + fp);
+  const f1 = 2 * precision * recall / (precision + recall);
+  const po = (tp + tn) / n, pe = ((tp + fp) * (tp + fn) + (fn + tn) * (fp + tn)) / (n * n);
+  const kappa = (po - pe) / (1 - pe), workSaved = (tn + fn) / n;
+  return {n, recall, precision, f1, kappa, workSaved};
+}
+html`<div class="kpis">
+  <div class="kpi"><div class="v">${(m.recall * 100).toFixed(0)}%</div><div class="l">Recall = TP / (TP + FN)<br>share of eligible studies the AI caught</div></div>
+  <div class="kpi"><div class="v">${(m.precision * 100).toFixed(0)}%</div><div class="l">Precision = TP / (TP + FP)<br>share of AI "includes" that were right</div></div>
+  <div class="kpi"><div class="v">${m.f1.toFixed(2)}</div><div class="l">F1, balance of the two</div></div>
+  <div class="kpi"><div class="v">${m.kappa.toFixed(2)}</div><div class="l">Cohen's κ, AI vs consensus (agreement beyond chance)</div></div>
+  <div class="kpi"><div class="v">${(m.workSaved * 100).toFixed(0)}%</div><div class="l">records a human wouldn't need to read if the AI excluded them</div></div>
+</div>
+<p>${m.recall >= .95 ? "Recall is high: the AI missed almost nothing." : m.recall >= .85 ? "Recall is decent, but each missed study is a real gap in the evidence update." : "Recall is too low to trust the AI on its own: too many eligible studies would be lost."} With ${m.n} records, the AI would have missed <strong>${fn}</strong> eligible ${fn === 1 ? "study" : "studies"}.</p>
+<p class="small">The default numbers are made up for illustration. The same κ formula is used between the two human screeners. "Work saved" is a common screening metric, not one the plan specifies <span class="src src-int">Interpretation</span>.</p>`
+```
+
+## The PRISMA flow you'll fill in
+
+A template with the stages the counts will go into. The numbers come from your search log and screening.
+
+```{mermaid}
+%%| fig-cap: "PRISMA-style template for the AO4 evidence update (counts to be filled)."
+flowchart TD
+  I1["Records found in databases<br/>n = ?"] --> I2["After duplicates removed<br/>n = ?"]
+  I2 --> I3["After removing studies already<br/>in the meta-analysis · n = ?"]
+  I3 --> S1["Title/abstract screened<br/>n = ?"]
+  S1 --> X1["Excluded at screening<br/>n = ? (reasons)"]
+  S1 --> F1["Full texts assessed<br/>n = ?"]
+  F1 --> X2["Excluded at full text<br/>n = ? (reasons)"]
+  F1 --> N["New eligible studies<br/>n = ?"]
+  classDef s fill:#fffdf8,stroke:#1b2a4a,color:#000;
+  classDef x fill:#fff3ec,stroke:#e4572e,color:#000;
+  classDef k fill:#ecf8f6,stroke:#0f766e,color:#000,stroke-width:2px;
+  class I1,I2,I3,S1,F1 s; class X1,X2 x; class N k;
+```
+
+## What the dashboard has to do
+
+The plan says the dashboard is judged by whether TBFI staff can answer questions correctly with it, against an answer key. The question types below are examples to start that answer key from [Interpretation]{.src .src-int}. Each maps to a finding in the paper.
+
+| A consultant might ask… | The dashboard should show… | Paper basis |
+|---|---|---|
+| Does personalization work for a client's email campaign? | Pooled effect on persuasion success, and the channel result (no significant difference) | Table 6, Table 7 |
+| Should a client personalize with name and location? | Demographic and geographic data give weaker effects and more pushback | Table 7 |
+| Will customers find it creepy? | Failure outcomes near zero on average; transparency reduces failure | Tables 6–7 |
+| How much personalization is enough? | The J-curve: avoid the moderate middle | Table 8 |
+| Will it lift sales, or just attitudes? | Intention moves, actual purchase behavior doesn't significantly | Table 6 |
+| Where is the evidence too thin? | Outcomes or moderators with few studies, flagged | Table 6 k values |
+| What's new since 2024? | AO4's new studies, plotted against the meta-analytic prediction | AO4 |
+
+```{=html}
+<div style="border:1px solid var(--hair);border-top:4px solid var(--ink);background:var(--paper-2);padding:1rem;margin:1rem 0 .4rem">
+  <div style="font-family:var(--mono);font-size:.72rem;letter-spacing:.14em">WIREFRAME · DASHBOARD LAYOUT (HEADLINE → BREAKDOWN → DETAIL)</div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:.7rem">
+    <div style="border:1px solid var(--hair);padding:.6rem;background:#fff"><strong style="font-family:var(--serif);font-size:1.6rem">r = .23</strong><br><span class="small">does it work?</span></div>
+    <div style="border:1px solid var(--hair);padding:.6rem;background:#fff"><strong style="font-family:var(--serif);font-size:1.6rem">≈ 0</strong><br><span class="small">backlash on average</span></div>
+    <div style="border:1px solid var(--hair);padding:.6rem;background:#fff"><strong style="font-family:var(--serif);font-size:1.6rem">+ n new</strong><br><span class="small">studies since 2024</span></div>
+  </div>
+  <div style="display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-top:8px">
+    <div style="border:1px dashed var(--hair);padding:2.2rem .6rem;text-align:center;background:#fff">Filter by channel · data type · outcome → effect chart</div>
+    <div style="border:1px dashed var(--hair);padding:2.2rem .6rem;text-align:center;background:#fff">"Evidence too thin" flags</div>
+  </div>
+  <div style="border:1px dashed var(--hair);padding:1rem .6rem;text-align:center;margin-top:8px;background:#fff">Study table: every study, old and new, with summary and source</div>
+</div>
+<p class="small">A layout sketch to react to, not a design decision <span class="src src-int">Interpretation</span>.</p>
+```
+
+## AO4 on the calendar
+
+From the plan's timeline, the milestones that involve AO4. Dates are as planned on 14 October; confirm current dates with the team.
+
+| When | What happens for AO4 |
+|---|---|
+| Fri 13 Nov (FA W12) | Data collection begins; **AO4 screening starts** |
+| Fri 20 Nov (FA W13) | One result table per AO on the development set |
+| Week of 30 Nov (FA W15) | Final proposal defense: revised Chapters 1–3 |
+| Fri 26 Mar (SP W09) | Final results per AO; **AO4 updated evidence**; draft recommendations |
+| Fri 23 Apr (SP W12) | **Dashboard alpha**; digital marketing plan draft |
+| Fri 7 May (SP W14) | **Dashboard beta**; plan rehearsal |
+| Fri 11 Jun (SU W02) | **Dashboard v1 public**; campaign running |
+
+## Decisions to settle before starting
+
+These aren't settled in the plan [Interpretation]{.src .src-int}:
+
+- **Who is the second human screener?** The plan needs two independent screeners.
+- **Which AI model screens**, and do you log a cost per record?
+- **Date window and databases.** Probably January 2025 onward, using the paper's databases, depending on CPP library access.
+- **Looker Studio or Streamlit** for the dashboard. Looker is faster to share with TBFI; Streamlit gives more control.
+- **The answer-key questions** for the TBFI walkthrough, agreed with Dr. Lin.
+
+::: {.crosslinks}
+Related: [The four AOs](aos.qmd) · [Data & schema](data.qmd) · [Timeline](timeline.qmd) · [Paper companion](https://simrank-dm.github.io/CEP-CALIPER-Meta-Analysis-/personalization-in-marketing/)
+:::

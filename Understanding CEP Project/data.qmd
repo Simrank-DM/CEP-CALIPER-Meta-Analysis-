@@ -1,0 +1,104 @@
+---
+title: "Data & schema"
+subtitle: "What the project codes, where it comes from, and the one format every value is stored in"
+---
+
+::: {.lead}
+All four AOs work from the same sources and write into the same schema. Get this page and the rest of the project makes sense.
+:::
+
+## The data sources
+
+```{mermaid}
+%%| fig-cap: "Data sources and which AOs use them (Section 2 of the plan)."
+flowchart LR
+  P["<b>Anchor meta-analysis</b><br/>Eisend et al. (2026), JM<br/>doi:10.1177/00222429261460888"]
+  DV["<b>Human benchmark</b><br/>Harvard Dataverse KJRWWM<br/>coder 1 / 2 / 3 + final values"]
+  CB["<b>Codebook</b><br/>Table 3 outcome categories<br/>Table 5 moderator codes"]
+  CW["<b>Outcome-code crosswalk</b><br/>44 numeric codes → names<br/>(Dr. Lin checks first)"]
+  PDF["<b>Primary articles</b><br/>166 full-text PDFs, private<br/>test-set papers released in March"]
+  TR["<b>Transfer test</b><br/>Eisend et al. (2025)<br/>ethnic diversity in advertising"]
+  P --> CB
+  DV --> CW
+  P & DV & CB & CW & PDF --> AOS["AO1 · AO2 · AO3"]
+  P --> AO4["AO4<br/>studies after the 2024 cutoff"]
+  TR -.->|"spring, if on schedule"| AOS
+  classDef s fill:#fffdf8,stroke:#1b2a4a,color:#000;
+  classDef a fill:#eef3ff,stroke:#1b2a4a,color:#000;
+  classDef me fill:#fff3ec,stroke:#e4572e,color:#000,stroke-width:2.5px;
+  class P,DV,CB,CW,PDF,TR s; class AOS a; class AO4 me;
+```
+
+| Role | Source | Notes |
+|---|---|---|
+| Anchor meta-analysis | Eisend, Niewiadomska & van Noort (2026), *Journal of Marketing* | Primary data for all AOs |
+| Human benchmark | Harvard Dataverse, doi:10.7910/DVN/KJRWWM | ~2,450 effect-size rows from ~310 studies, with coder 1, 2 and 3 outcome and moderator codes plus inconsistency flags. Each row carries the study's own outcome wording (`V2description`). R scripts and correlation matrix included |
+| Codebook | Tables 3 and 5 of the article | 21 outcome categories with examples (Table 3); moderator codes, kappas and decision rules (Table 5). Two coders coded every outcome (κ = .857), and a third resolved conflicts. No separate coding manual is published |
+| Outcome-code crosswalk | Draft in `02_Data/` | Maps the dataset's 44 numeric outcome codes to names. Dr. Lin checks it before use |
+| Primary articles | 166 full-text PDFs, private Google Drive | Shared after signing the Research Paper Access and Use Acknowledgment. Never stored or posted publicly. 186 of 209 obtained; 23 gaps listed in the folder README |
+| Transfer test | Eisend, Rößner & Hermann (2025), ethnic diversity in advertising, doi:10.7910/DVN/ZZWIHC | Spring, if on schedule |
+
+The [paper companion site](https://simrank-dm.github.io/CEP-CALIPER-Meta-Analysis-/personalization-in-marketing/dataverse.html) has the full data dictionary, coding handbook and raw-data explorer for the Dataverse file.
+
+## One value, one record
+
+Every value anyone codes, by hand or with AI, is stored as **one record**. A study with three effects and ten fields therefore produces thirty records. AO3 reshapes the records into one row per effect before running models.
+
+```{mermaid}
+%%| fig-cap: "How one value moves through the schema (after Figure 2 of the plan; illustrative, not from a real article)."
+flowchart LR
+  A["Primary article<br/>p. 7, Table 2:<br/>'t(128) = 2.76'"] --> B["Coder<br/>human or AI"]
+  B --> C["<b>Record</b><br/>unit_id · field · value ·<br/>evidence_location ·<br/>evidence_snippet ·<br/>justification · confidence ·<br/>reading_difficulty · judgment_type"]
+  C --> D{"Disagrees with<br/>another coder?"}
+  D -- yes --> E["Adjudication file<br/>keeps every original value"]
+  D -- no --> F["Agreed value"]
+  E --> G["AO3 reshapes to<br/>one row per effect"]
+  F --> G
+  classDef s fill:#fffdf8,stroke:#1b2a4a,color:#000;
+  classDef k fill:#fff3ec,stroke:#e4572e,color:#000;
+  class A,B,C,F,G s; class D,E k;
+```
+
+### Table A · Record for every coded value (all AOs)
+
+| Field | What to record | Used most in |
+|---|---|---|
+| `unit_id` | Paper, study and effect identifiers (Dataverse `IDP`, `IDD`, `IDES` for anchor articles) | AO1, AO3 |
+| `field` | The codebook field name (e.g. sample size, effect size, outcome category) | All |
+| `value` | The coded value, or null with the reason when the article doesn't report it | All |
+| `evidence_location` | Page, table, column, panel or figure | AO1 |
+| `evidence_snippet` | The verbatim text containing the value | AO1 |
+| `justification` | One sentence naming the codebook rule applied | AO2 |
+| `confidence` | 0 to 1 (AI coders only; optional) | AO2 |
+| `reading_difficulty` | Text, simple table, complex table, figure, appendix, scanned page, or computed | AO1 |
+| `judgment_type` | None, main specification, construct mapping, effect direction, moderator, or scope | AO1, AO2 |
+
+### Table B · Outcome construct record (one per effect; owned by AO2, filled by everyone)
+
+| Field | What to record |
+|---|---|
+| `author_label` | The outcome's name exactly as the paper writes it (start from `V2DESCRI`, check against the article) |
+| `author_definition` | The paper's definition, verbatim, with location, or "none given" |
+| `operationalization` | Items, scale source or behavioral metric, verbatim |
+| `measure_type` | Multi-item scale, single item, behavioral measure, or observed outcome |
+| `classification` | The outcome category from the codebook |
+| `disagreement_type` | Rule gap, missing evidence, or real difference (filled after comparing coders) |
+
+## The four rules
+
+```{=html}
+<nav class="chapters">
+  <a><div class="n">1</div><div class="t">Code only what's reported</div><div class="d">Never infer a value that isn't printed or computable by a codebook rule.</div></a>
+  <a><div class="n">2</div><div class="t">Keep fields separate</div><div class="d">Label, definition, operationalization and classification each get their own field. Never fill a definition from the label.</div></a>
+  <a><div class="n">3</div><div class="t">Stay blind</div><div class="d">Effect sizes, significance and hypothesis results stay hidden while coding outcomes or revising the codebook.</div></a>
+  <a><div class="n">4</div><div class="t">Never overwrite</div><div class="d">Disagreements go to a separate adjudication file that keeps every coder's original value.</div></a>
+</nav>
+```
+
+## Methods notes for Chapter 3
+
+- **Population and sample:** the primary studies in the anchor meta-analysis (AO1–AO3) and studies published after its search cutoff (AO4), sampled at the article level.
+- **Data type:** secondary. Chapter 3 presents the shared extraction schema and codebook v0 instead of a survey instrument.
+- **IRB:** none needed for the capstone AOs. The AO4 dashboard walkthrough is product testing with TBFI staff, not research. Dr. Lin will separately request an IRB determination and written consent to use students' coding records in his research paper; grades never depend on agreeing.
+- **Tools:** R (`metafor`, `irr`), Python or the CALIPER app for AI coding, Zotero for references, a shared OneDrive for data. Log every model name, version, prompt and date.
+- **Copyright:** articles are cited, never redistributed. Only values, page pointers and short quotes go into the shared dataset.

@@ -1,0 +1,120 @@
+/* ===== Editorial + data-story layer ===== */
+:root {
+  --ink: #1b2a4a;        /* ink blue: rules, links, illustration strokes */
+  --coral: #e4572e;      /* single accent: numerals, ornaments, progress */
+  --paper: #fbf8f2;
+  --paper-2: #fffdf8;
+  --hair: #e6dfd1;
+  --serif: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+}
+[data-bs-theme="dark"], .quarto-dark {
+  --ink: #b9c7ea; --coral: #ff7a52; --paper: #15171a; --paper-2: #1b1e22; --hair: #2c3036;
+}
+
+/* Reading progress (data-story) */
+.read-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; background: var(--coral);
+  transform-origin: 0 50%; transform: scaleX(0); z-index: 2000; transition: transform .08s linear; }
+
+/* Type hierarchy */
+body { font-size: 17px; }
+h1.title { font-family: var(--serif); font-weight: 600; font-size: clamp(2.2rem, 4.2vw, 3.3rem);
+  line-height: 1.05; letter-spacing: -0.02em; font-variation-settings: "opsz" 144, "SOFT" 30; margin-top: .3rem; }
+.quarto-title .subtitle, p.subtitle { font-family: var(--serif); font-style: italic; font-weight: 400;
+  font-size: 1.25rem; margin-top: .6rem; }
+main h2 { font-family: var(--serif); font-weight: 600; font-size: 1.85rem; letter-spacing: -0.01em;
+  border-bottom: none !important; margin-top: 3.2rem !important; padding-top: 1.4rem; position: relative; }
+main h2::before { content: ""; position: absolute; top: 0; left: 0; width: 56px; height: 3px; background: var(--coral); }
+main h3 { font-family: var(--serif); font-weight: 600; font-size: 1.35rem; margin-top: 2rem; }
+h4 { font-family: var(--mono); font-size: .8rem; text-transform: uppercase; letter-spacing: .12em; }
+.sidebar-title, .sidebar-header .sidebar-title { font-family: var(--serif) !important; font-weight: 600; font-size: 1.25rem; line-height: 1.15; }
+
+/* Chapter mark (journal numeral + line art) */
+.chapter-mark { display: grid; grid-template-columns: auto 1fr auto; align-items: end; gap: 1rem;
+  padding-bottom: .4rem; margin-top: .5rem; }
+.ch-num { font-family: var(--serif); font-weight: 300; font-size: clamp(4rem, 9vw, 6.5rem); line-height: .8;
+  color: var(--coral); font-variation-settings: "opsz" 144; letter-spacing: -0.04em; }
+.ch-meta { display: flex; flex-direction: column; gap: .2rem; padding-bottom: .4rem; }
+.ch-eyebrow { font-family: var(--mono); font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; }
+.ch-name { font-family: var(--serif); font-style: italic; font-size: 1.05rem; }
+.ch-art { width: 92px; height: 66px; fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.ch-art .soft { stroke: var(--coral); stroke-dasharray: 3 3; }
+.ch-art circle { fill: var(--paper); }
+
+/* Ornamental divider */
+.orn-rule, hr { position: relative; border: 0 !important; height: 1px; background: var(--hair); margin: 1.6rem 0 2rem !important; overflow: visible; opacity: 1; }
+.orn-rule span { position: absolute; left: 50%; top: -0.75em; transform: translateX(-50%); background: var(--paper);
+  padding: 0 .7rem; color: var(--coral); font-size: .8rem; }
+hr::after { content: "◆"; position: absolute; left: 50%; top: -0.75em; transform: translateX(-50%); background: var(--paper);
+  padding: 0 .7rem; color: var(--coral); font-size: .8rem; }
+
+/* Lead as a magazine standfirst */
+.lead { font-family: var(--serif); font-size: 1.3rem !important; line-height: 1.5; max-width: 62ch; }
+.lead p:first-child::first-letter { font-size: 3.1em; float: left; line-height: .85; padding: .08em .1em 0 0; color: var(--coral); font-weight: 600; }
+
+/* Pull quotes */
+.pull { font-family: var(--serif); font-size: 1.55rem; line-height: 1.3; margin: 2.2rem 0; padding: .2rem 0 .2rem 1.4rem;
+  border-left: 3px solid var(--coral); max-width: 34ch; }
+.pull .big { display: block; font-size: 3.2rem; font-weight: 600; letter-spacing: -0.03em; line-height: 1; margin-bottom: .3rem; }
+.pull cite { display: block; font-family: var(--mono); font-style: normal; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; margin-top: .7rem; }
+
+/* KPI cards, editorial */
+.kpi { background: var(--paper-2) !important; border: 1px solid var(--hair) !important; border-top: 3px solid var(--ink) !important; border-radius: 2px !important; }
+.kpi .v { font-family: var(--serif); font-weight: 600; font-size: 2.1rem !important; letter-spacing: -0.02em; }
+.kpi .l { font-size: .86rem; }
+
+/* Content blocks: paper cards with mono eyebrows */
+.blk { border-radius: 0 3px 3px 0 !important; }
+.blk-title { font-family: var(--mono); font-size: .7rem !important; letter-spacing: .16em !important; }
+.levels details, .pipeline > details { border-radius: 3px !important; background: var(--paper-2) !important; border-color: var(--hair) !important; }
+.levels summary { font-family: var(--serif); font-size: 1.08rem; }
+.levels summary .tag { font-family: var(--mono); }
+
+/* Timeline workflow (data story) for the method steps */
+.pipeline { position: relative; padding-left: 2.6rem; }
+.pipeline::before { content: ""; position: absolute; left: 1.05rem; top: .6rem; bottom: .6rem; width: 2px; background: var(--hair); }
+.pipeline > details { position: relative; border-left: 1px solid var(--hair) !important; margin: .9rem 0 !important; }
+.pipeline > details > summary::before { content: counter(step) !important; counter-increment: step;
+  position: absolute; left: -2.55rem; top: .35rem; width: 2rem; height: 2rem; border-radius: 50%;
+  background: var(--paper); border: 2px solid var(--coral); color: var(--coral) !important;
+  display: grid; place-items: center; font-family: var(--serif); font-weight: 600; font-size: .95rem; }
+.pipeline > details[open] > summary::before { background: var(--coral); color: #fff !important; }
+.pipeline > details > summary { font-family: var(--serif); font-size: 1.15rem; list-style: none; }
+.pipeline > details > summary::-webkit-details-marker { display: none; }
+
+/* Hero (home page) */
+.hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 2rem; align-items: center; margin: 1rem 0 2.2rem;
+  padding: 2rem 2rem 1.6rem; background: var(--paper-2); border: 1px solid var(--hair); border-top: 4px solid var(--ink); }
+.hero .kicker { font-family: var(--mono); font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; }
+.hero h2.hero-q { font-size: clamp(1.9rem, 3.6vw, 2.8rem); margin: .4rem 0 .8rem !important; padding: 0; line-height: 1.08; }
+.hero h2.hero-q::before { display: none; }
+.hero p { font-size: 1.05rem; }
+.hero svg { width: 100%; height: auto; }
+.hero .curve { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+.hero .curve2 { fill: none; stroke: var(--coral); stroke-width: 2.2; stroke-dasharray: 6 5; stroke-linecap: round; }
+.hero .axis { stroke: var(--hair); stroke-width: 1.5; }
+.hero .lbl { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; fill: currentColor; }
+.hero .dot { fill: var(--coral); }
+@media (max-width: 860px) { .hero { grid-template-columns: 1fr; } }
+
+/* Chapter cards (home table of contents) */
+.chapters { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0; border-top: 1px solid var(--hair); border-left: 1px solid var(--hair); margin: 1.2rem 0 2rem; }
+.chapters a { display: block; padding: 1rem 1.1rem 1.1rem; border-right: 1px solid var(--hair); border-bottom: 1px solid var(--hair);
+  text-decoration: none; color: #000; background: var(--paper-2); transition: background .15s; }
+.chapters a:hover { background: var(--paper); }
+.chapters .n { font-family: var(--serif); font-size: 2rem; font-weight: 300; color: var(--coral); line-height: 1; }
+.chapters .t { font-family: var(--serif); font-weight: 600; font-size: 1.1rem; margin: .35rem 0 .2rem; }
+.chapters .d { font-size: .86rem; }
+
+/* Tables and figure captions */
+table thead th { font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; border-bottom: 2px solid var(--ink) !important; }
+figcaption, .figure-caption { font-family: var(--serif); font-style: italic; font-size: .95rem !important; }
+.cell-output-display svg, .observablehq svg { font-family: "Inter", system-ui, sans-serif; }
+
+/* Mermaid diagrams on paper */
+.mermaid, .cell .mermaid-js { background: var(--paper-2); border: 1px solid var(--hair); padding: 1rem; }
+
+/* Sidebar */
+#quarto-sidebar { border-right: 1px solid var(--hair); }
+#quarto-sidebar .sidebar-item-text { font-size: .95rem; }
+#quarto-sidebar .sidebar-link.active .sidebar-item-text { border-left: 3px solid var(--coral); padding-left: .45rem; margin-left: -.6rem; }

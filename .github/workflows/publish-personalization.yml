@@ -1,4 +1,4 @@
-name: Publish "Personalization in Marketing" site
+name: Publish project sites
 # One-time setup: Settings → Pages → Build and deployment → Source: GitHub Actions.
 
 on:
@@ -6,6 +6,8 @@ on:
     branches: [main]
     paths:
       - "Personalization in Marketing/**"
+      - "Understanding CEP Project/**"
+      - "index.html"
       - ".github/workflows/publish-personalization.yml"
   workflow_dispatch:
 
@@ -27,22 +29,22 @@ jobs:
       - name: Set up Quarto
         uses: quarto-dev/quarto-actions/setup@v2
 
-      # The site only needs Quarto: all analysis outputs are committed CSVs and
+      # Both sites only need Quarto: analysis outputs are committed CSVs and
       # every chart is Observable JS that runs in the browser.
-      - name: Render site
+      - name: Render "Personalization in Marketing"
         working-directory: "Personalization in Marketing"
+        run: quarto render
+
+      - name: Render "Understanding CEP Project"
+        working-directory: "Understanding CEP Project"
         run: quarto render
 
       - name: Assemble Pages artifact
         run: |
-          mkdir -p public/personalization-in-marketing
+          mkdir -p public/personalization-in-marketing public/understanding-cep-project
           cp -r "Personalization in Marketing/_site/." public/personalization-in-marketing/
-          cat > public/index.html <<'HTML'
-          <!doctype html><meta charset="utf-8">
-          <title>CEP CALIPER Meta-Analysis</title>
-          <meta http-equiv="refresh" content="0; url=personalization-in-marketing/">
-          <p><a href="personalization-in-marketing/">Personalization in Marketing Communication: interactive companion</a></p>
-          HTML
+          cp -r "Understanding CEP Project/_site/." public/understanding-cep-project/
+          cp index.html public/index.html
           touch public/.nojekyll
 
       - uses: actions/configure-pages@v5

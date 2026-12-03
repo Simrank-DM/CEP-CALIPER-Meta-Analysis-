@@ -1,0 +1,9 @@
+_site/
+.quarto/
+/.luarc.json
+__pycache__/
+*.Rhistory
+.DS_Store
+
+/.quarto/
+**/*.quarto_ipynb

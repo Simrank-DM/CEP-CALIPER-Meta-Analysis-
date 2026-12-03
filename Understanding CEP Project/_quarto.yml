@@ -1,0 +1,66 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - "*.qmd"
+    - "!README.md"
+
+website:
+  title: "Understanding the CEP Project"
+  description: "A visual guide to the Group 8 CALIPER meta-analysis capstone, its objectives and AO4"
+  site-url: "https://simrank-dm.github.io/CEP-CALIPER-Meta-Analysis-/understanding-cep-project/"
+  repo-url: "https://github.com/Simrank-DM/CEP-CALIPER-Meta-Analysis-"
+  repo-subdir: "Understanding CEP Project"
+  repo-actions: [source]
+  bread-crumbs: true
+  search:
+    location: sidebar
+    type: textbox
+  page-navigation: true
+  back-to-top-navigation: true
+  sidebar:
+    style: docked
+    tools:
+      - icon: github
+        href: "https://github.com/Simrank-DM/CEP-CALIPER-Meta-Analysis-"
+    contents:
+      - text: "1 · Overview"
+        href: index.qmd
+      - text: "2 · Understanding CALIPER"
+        href: caliper.qmd
+      - text: "3 · Data & schema"
+        href: data.qmd
+      - text: "4 · The four AOs"
+        href: aos.qmd
+      - text: "5 · My AO · AO4"
+        href: ao4.qmd
+      - text: "6 · Timeline"
+        href: timeline.qmd
+      - text: "↗ Paper companion"
+        href: "https://simrank-dm.github.io/CEP-CALIPER-Meta-Analysis-/personalization-in-marketing/"
+  page-footer:
+    left: "Understanding the CEP Project · Built by Simran Kaur. Summarizes the team's revised project plan (draft of 14 Oct 2026) and the CALIPER app."
+    right: "[Paper companion site](https://simrank-dm.github.io/CEP-CALIPER-Meta-Analysis-/personalization-in-marketing/)"
+
+format:
+  html:
+    theme:
+      light: [cosmo, styles/light.scss]
+      dark: [cosmo, styles/dark.scss]
+    css: [styles/site.css, styles/editorial.css]
+    include-after-body: styles/chapter.html
+    mermaid:
+      theme: neutral
+    toc: true
+    toc-depth: 3
+    toc-title: "On this page"
+    anchor-sections: true
+    smooth-scroll: true
+    link-external-newwindow: true
+    include-in-header:
+      - text: |
+          <link rel="preconnect" href="https://fonts.googleapis.com">
+          <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+execute:
+  echo: false

@@ -1,0 +1,135 @@
+---
+title: "The four AOs"
+subtitle: "Four students, one workflow, four different questions"
+---
+
+::: {.lead}
+Each analytics objective (AO) has one owner, one primary PO, a human benchmark and a measurable result. All four students learn the full workflow on the same development articles; each answers a different question.
+:::
+
+```{=html}
+<nav class="chapters">
+  <a href="#ao1"><div class="n">AO1</div><div class="t">Effect-size extraction accuracy</div><div class="d">Alondra Rodriguez · PO1<br>Can AI pull the numbers out correctly?</div></a>
+  <a href="#ao2"><div class="n">AO2</div><div class="t">Outcome construct alignment</div><div class="d">Gabriela Raygoza Quintero · PO1<br>Can CALIPER classify outcomes like humans do?</div></a>
+  <a href="#ao3"><div class="n">AO3</div><div class="t">Do errors change conclusions?</div><div class="d">Yushan Huang · PO1 → PO2<br>Does any of it matter for the results?</div></a>
+  <a href="ao4.html"><div class="n">AO4</div><div class="t">Evidence update & dashboard</div><div class="d">Simran Kaur · PO2<br>New studies + a tool TBFI can use</div></a>
+</nav>
+```
+
+## How the AOs hand off to each other
+
+```{mermaid}
+%%| fig-cap: "AO1 produces AI-extracted numbers and AO2 aligned outcome classifications. AO3 tests whether each kind of error matters. AO4 adds new evidence and puts validated results in front of TBFI, which PO3 then promotes."
+flowchart LR
+  AO1["<b>AO1</b><br/>AI-extracted numbers"] --> AO3
+  AO2["<b>AO2</b><br/>aligned outcome<br/>classifications"] --> AO3
+  AO3["<b>AO3</b><br/>which findings<br/>are fragile?"] --> D["Dashboard +<br/>playbook"]
+  AO4["<b>AO4</b><br/>new studies after<br/>the 2024 cutoff"] --> D
+  D --> PO3["PO3 digital<br/>marketing plan"]
+  AO4 -.->|"optional AO3 extension:<br/>prospective test"| AO3
+  classDef a fill:#eef3ff,stroke:#1b2a4a,color:#000;
+  classDef me fill:#fff3ec,stroke:#e4572e,color:#000,stroke-width:2.5px;
+  classDef u fill:#fffdf8,stroke:#1b2a4a,color:#000;
+  class AO1,AO2,AO3 a; class AO4 me; class D,PO3 u;
+```
+
+---
+
+## AO1 · Effect-size extraction accuracy {#ao1}
+
+**Owner:** Alondra Rodriguez · **Primary PO:** PO1
+
+**Question.** How accurately can AI extract the numbers a meta-analysis needs from primary articles (sample sizes, effect sizes, test statistics), and the decision about which results count as effects?
+
+```{mermaid}
+flowchart LR
+  A["Development<br/>articles"] --> B["Single-pass<br/>AI extraction"]
+  A --> C["Evidence-linked extraction<br/>each value quotes page + table;<br/>a second model checks the quote"]
+  B & C --> D["Compare with the authors'<br/>final values (Dataverse)"]
+  D --> E["Accuracy by field type ·<br/>error taxonomy (reading vs scope) ·<br/>verification rule for TBFI"]
+  classDef a fill:#eef3ff,stroke:#1b2a4a,color:#000;
+  classDef k fill:#fff3ec,stroke:#e4572e,color:#000;
+  class A,B,C a; class D,E k;
+```
+
+| | |
+|---|---|
+| Variables | Field type (number vs judgment call), match with published value, quote supported (yes/no), missed or extra effects, cost and time per article |
+| Human benchmark | The authors' final coded values in the Dataverse file |
+| Metrics | Field-level accuracy; numeric match within a tolerance (e.g. \|Δr\| ≤ .01); missed- and extra-effect rates; unsupported-value rate |
+| Output | Accuracy table by field type, an error taxonomy separating reading errors from scope errors, and a verification rule TBFI can adopt |
+
+---
+
+## AO2 · Outcome construct alignment with CALIPER {#ao2}
+
+**Owner:** Gabriela Raygoza Quintero · **Primary PO:** PO1
+
+**Question.** Studies often give the same construct different names, or one name to different things. Can CALIPER revise the codebook rules so AI coders assign each study's outcome to the meta-analysis's categories as accurately as human coders?
+
+```{mermaid}
+flowchart TB
+  subgraph COND["Four conditions, compared on the same development articles"]
+    direction LR
+    C0["<b>(0) Label only</b><br/>author's wording +<br/>codebook, no article"]
+    CA["<b>(a) Category names</b><br/>only, with article"]
+    CB["<b>(b) One AI coder</b><br/>article + Tables 3 & 5"]
+    CC["<b>(c) Two AI coders</b><br/>different families +<br/>CALIPER rule revision"]
+  end
+  COND --> M["Accuracy vs final codes<br/>(macro-F1, κ) · AI agreement (α) ·<br/>agree-and-wrong rate · abstentions"]
+  M --> O["Revised codebook + change log ·<br/>validity table · label→category crosswalk"]
+  classDef a fill:#eef3ff,stroke:#1b2a4a,color:#000;
+  classDef k fill:#fff3ec,stroke:#e4572e,color:#000;
+  class C0,CA,CB,CC a; class M,O k;
+```
+
+| | |
+|---|---|
+| Fixed | The meta-analysts' outcome categories and definitions. Only the *mapping rules* change, on development articles, frozen before the test set |
+| Key comparison | (0) vs (b) shows how much reading the actual measure adds beyond the name |
+| Human benchmark | Final outcome codes. Coders 1 and 2 disagreed on about 16% of rows (most on positive affect 58%, avoidance 42%, attitude toward company 38%) |
+| Blinding | Coders and the reviser never see effect sizes, significance or hypothesis support |
+| Optional extension | The same procedure on the personalization data-type moderators |
+
+---
+
+## AO3 · Do coding errors change the conclusions? {#ao3}
+
+**Owner:** Yushan Huang · **Primary PO:** PO1 (feeds PO2)
+
+**Question.** How much do pooled effects, heterogeneity and moderator results change when AI-extracted numbers replace the human values, and when outcomes are classified differently?
+
+```{mermaid}
+flowchart LR
+  S1["<b>1 Reproduce</b><br/>published results with the<br/>authors' data + R scripts"] --> S2["<b>2 Number robustness</b><br/>swap in AO1's AI-extracted<br/>effect and sample sizes"]
+  S1 --> S3["<b>3 Classification robustness</b><br/>hold numbers fixed; swap outcome codes:<br/>coder 1 · coder 2 · AI before · AI after (AO2)"]
+  S2 & S3 --> R["Change in each estimate (SE units) ·<br/>sign/significance flips ·<br/>prediction-interval width"]
+  R --> B["Brief: which personalization<br/>findings are fragile and which hold"]
+  classDef a fill:#eef3ff,stroke:#1b2a4a,color:#000;
+  classDef k fill:#fff3ec,stroke:#e4572e,color:#000;
+  class S1,S2,S3 a; class R,B k;
+```
+
+| | |
+|---|---|
+| Variables | Pooled r, τ², I², moderator coefficients, 95% confidence and prediction intervals, effects entering each model |
+| Human benchmark | The published estimates. Step 1 must match before step 2 starts |
+| Method | Random-effects and multilevel meta-analysis in R (`metafor`), following the authors' scripts |
+| Optional extension | Use AO4's new studies as a prospective test: does the meta-analytic prediction interval cover their effects? |
+
+::: {.blk .blk-stats}
+::: {.blk-title}
+Step 1 is already done
+:::
+The [paper companion site](https://simrank-dm.github.io/CEP-CALIPER-Meta-Analysis-/personalization-in-marketing/reproducibility.html) reruns the authors' R scripts on the Dataverse data and reproduces Tables 6–9, listing every discrepancy. One thing for AO3 to know: the Table 8 curve models use `rma()`, which ignores the multilevel structure.
+:::
+
+---
+
+## AO4 · Evidence update and decision dashboard
+
+**Owner:** Simran Kaur · **Primary PO:** PO2. It has its own tab: [My AO →](ao4.qmd)
+
+::: {.crosslinks}
+Next: [My AO · AO4](ao4.qmd) · [Timeline](timeline.qmd)
+:::

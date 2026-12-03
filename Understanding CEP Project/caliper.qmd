@@ -1,0 +1,219 @@
+---
+title: "Understanding CALIPER"
+subtitle: "The method at the heart of the project, read straight from the CALIPER app"
+---
+
+::: {.lead}
+CALIPER is a web app for building and validating AI "coding instruments": written definitions and rules that let large language models label text the way a trained researcher would. The project uses its logic to code meta-analysis studies. This page walks through the app's six steps and its demo, then shows where CALIPER plugs into the CEP.
+:::
+
+::: {.blk .blk-data}
+::: {.blk-title}
+Source
+:::
+Everything on this page comes from the CALIPER app ([caliper-app-production.up.railway.app](https://caliper-app-production.up.railway.app/#v=setup)), read on 3 December 2026, and from the CEP plan. The app's tagline: *develop, validate and share LLM coding instruments for marketing constructs.*
+:::
+
+## The idea in one paragraph
+
+The researcher writes a definition and labels about 30 positive examples. Two AI coders from **different model families** code every text. A third model reads where they disagree and turns those disagreements into written rules. The new codebook is **adopted only if it beats the original definition** on the researcher's own labels. In the CALIPER paper, this added .09 to .28 in F1 where the definition left a boundary open, and nothing where it didn't.
+
+::: {.pull}
+[Disagreement is data.]{.big}
+Where two AI coders from different families split, the definition is unclear. CALIPER writes rules for exactly those cases, and keeps them only if accuracy goes up.
+<cite>CALIPER app, home screen</cite>
+:::
+
+## The six steps
+
+```{mermaid}
+%%| fig-cap: "CALIPER's six steps in three stages, from the app's setup screen. Researcher steps are orange; machine steps are blue."
+flowchart LR
+  subgraph DEF["DEFINE"]
+    S1["<b>1 · Researcher</b><br/>Write the starting<br/>definition"]
+  end
+  subgraph SCR["SCREEN"]
+    S2["<b>2 · Machine</b><br/>Code every text with<br/>the definition alone"]
+    S3["<b>3 · Researcher</b><br/>Label a small<br/>sample (~30 positives)"]
+    S4["<b>4 · Machine</b><br/>Check accuracy"]
+  end
+  subgraph REF["REFINE"]
+    S5["<b>5 · Machine</b><br/>Refine from<br/>disagreement"]
+    S6["<b>6 · Machine</b><br/>Adopt on accuracy,<br/>then freeze"]
+  end
+  S1 --> S2 --> S3 --> S4
+  S4 -->|"not accurate enough"| S5 --> S6
+  S4 -.->|"accurate enough:<br/>freeze the definition"| S6
+  classDef r fill:#fff3ec,stroke:#e4572e,color:#000,stroke-width:2px;
+  classDef m fill:#eef3ff,stroke:#1b2a4a,color:#000;
+  class S1,S3 r; class S2,S4,S5,S6 m;
+```
+
+The dashed shortcut: if the definition alone is accurate enough, you stop after "Check accuracy" and freeze it. Refinement only runs when it's needed.
+
+::: {.pipeline}
+<details open><summary>Write the starting definition (researcher)</summary>
+<dl>
+<dt>What happens</dt><dd>You write what the construct means in your own words. This is the baseline the whole procedure has to beat.</dd>
+<dt>In the CEP</dt><dd>For AO2 the "definitions" are the meta-analysts' outcome categories from Table 3 of the paper. Those stay fixed; only the rules for mapping a study's measure to a category change.</dd>
+</dl>
+</details>
+<details><summary>Code every text with the definition alone (machine)</summary>
+<dl>
+<dt>What happens</dt><dd>Both AI coders label every text using just the definition. This is the "definition-only instrument".</dd>
+</dl>
+</details>
+<details><summary>Label a small sample (researcher)</summary>
+<dl>
+<dt>What happens</dt><dd>You hand-label a sample, about 30 positive examples. These labels are the yardstick for every later decision.</dd>
+<dt>In the CEP</dt><dd>The human yardstick is already there: the coder 1, 2 and 3 values and the final codes in the Dataverse file.</dd>
+</dl>
+</details>
+<details><summary>Check accuracy (machine)</summary>
+<dl>
+<dt>What happens</dt><dd>The app scores each coder against your labels with F1, and agreement between the two coders with Krippendorff's α. If accuracy is good enough, you freeze here.</dd>
+</dl>
+</details>
+<details><summary>Refine from disagreement (machine, researcher optional)</summary>
+<dl>
+<dt>What happens</dt><dd>A <strong>judge</strong> model reads every case where the two coders disagree and groups them into themes. A <strong>reviser</strong> model drafts new codebook versions (K drafts per build) with written rules for those themes. You can review the themes before drafting.</dd>
+<dt>Design</dt><dd>The recommended "cross-fit" design splits the development rows 50/50 and runs both directions, so every labeled row is scored by a codebook built and selected without it. Then the same procedure runs once on all rows to build the codebook to freeze. A cheaper "single round" option builds once, but its adoption decision is in-sample.</dd>
+</dl>
+</details>
+<details><summary>Adopt on accuracy, then freeze (machine)</summary>
+<dl>
+<dt>What happens</dt><dd>The draft with the highest mean F1 across both coders is adopted, but only if it beats the definition-only instrument. Then it's frozen, so it can't be tuned any further.</dd>
+<dt>In the CEP</dt><dd>That's the 12 March freeze: rules are revised on the development set, frozen, then run once on the test set.</dd>
+</dl>
+</details>
+:::
+
+## Who does what: the model roles
+
+```{mermaid}
+%%| fig-cap: "The four model roles in one refinement loop, from the app's Refine screen."
+flowchart TD
+  T["Texts to code"] --> C1["<b>First coder</b><br/>e.g. DeepSeek V4 Pro"]
+  T --> C2["<b>Second coder</b><br/>different family<br/>e.g. Gemma 3 27B"]
+  C1 & C2 --> X{"Do they<br/>agree?"}
+  X -- "no" --> J["<b>Judge</b><br/>e.g. GLM 4.6<br/>groups disagreements into themes"]
+  J --> RV["<b>Reviser</b><br/>e.g. DeepSeek V4 Pro<br/>writes K draft codebooks"]
+  RV --> SC["Score drafts with F1<br/>on the researcher's labels"]
+  SC --> AD{"Beats the<br/>definition alone?"}
+  AD -- yes --> FZ["Adopt + freeze"]
+  AD -- no --> KEEP["Keep the definition"]
+  classDef m fill:#eef3ff,stroke:#1b2a4a,color:#000;
+  classDef k fill:#fff3ec,stroke:#e4572e,color:#000;
+  class C1,C2,J,RV,SC m; class FZ,KEEP,AD,X k;
+```
+
+The app offers two model setups:
+
+| | Open-weight (paper default) | Commercial |
+|---|---|---|
+| First coder | DeepSeek V4 Pro | GPT-4.1 |
+| Candidate second coders | Gemma 3 27B, Qwen3.8 27B | Gemini 2.5 Flash |
+| Judge | GLM 4.6 | Claude Sonnet 4.5 |
+| Reviser | DeepSeek V4 Pro | Claude Opus 4.6 |
+| Why choose it | Public weights, so a published codebook can be rebuilt and audited after a vendor retires a model | The setup behind the paper's frozen holdout results in Study 2; about 5× the cost |
+
+One OpenRouter key runs every model. The key stays in the browser session and isn't saved with your work.
+
+## The demo, in numbers
+
+The app replays the CALIPER paper's Study 1 without a key: coding "frontline problem-solving work" in 395 airline agent turns (65 positives). Here's what the refinement loop did.
+
+```{ojs}
+//| echo: false
+demo = [
+  {inst: "Definition only", coder: "DeepSeek V4 Pro", f1: .566}, {inst: "Definition only", coder: "Gemma 3 27B", f1: .581},
+  {inst: "Draft 1", coder: "DeepSeek V4 Pro", f1: .786}, {inst: "Draft 1", coder: "Gemma 3 27B", f1: .742},
+  {inst: "Draft 2", coder: "DeepSeek V4 Pro", f1: .739}, {inst: "Draft 2", coder: "Gemma 3 27B", f1: .763},
+  {inst: "Draft 3 (adopted)", coder: "DeepSeek V4 Pro", f1: .842}, {inst: "Draft 3 (adopted)", coder: "Gemma 3 27B", f1: .776}
+]
+Plot.plot({
+  height: 300, marginLeft: 50, marginBottom: 30,
+  fx: {label: null, domain: ["Definition only", "Draft 1", "Draft 2", "Draft 3 (adopted)"]},
+  x: {axis: null, domain: ["DeepSeek V4 Pro", "Gemma 3 27B"]}, y: {label: "↑ F1 against researcher labels", domain: [0, 1], grid: true},
+  color: {domain: ["DeepSeek V4 Pro", "Gemma 3 27B"], range: ["#1b2a4a", "#e4572e"], legend: true},
+  marks: [Plot.barY(demo, {fx: "inst", x: "coder", y: "f1", fill: "coder", tip: true}),
+          Plot.text(demo, {fx: "inst", x: "coder", y: "f1", text: d => d.f1.toFixed(3).replace(/^0/, ""), dy: -8, fontSize: 11}), Plot.ruleY([0])]
+})
+```
+
+<p class="small">Values from the app's demo run of Study 1 (final build on all 395 development rows).</p>
+
+::: {.kpis}
+::: {.kpi}
+::: {.v}
+.573 → .809
+:::
+::: {.l}
+pair-mean F1, definition only → adopted draft 3
+:::
+:::
+::: {.kpi}
+::: {.v}
++.236
+:::
+::: {.l}
+out-of-fold gain in pair-mean F1 (cross-fit)
+:::
+:::
+::: {.kpi}
+::: {.v}
+.411 → .775
+:::
+::: {.l}
+agreement between coders (α), out of fold
+:::
+:::
+::: {.kpi}
+::: {.v}
+76
+:::
+::: {.l}
+disagreements the judge sorted into 7 themes
+:::
+:::
+:::
+
+The biggest disagreement theme (25 of 76) was whether *explaining* a policy counts as problem-solving or whether it needs an explicit forward-looking action. That's the kind of boundary a definition leaves open, and exactly where written rules help. In the cross-fit, the first coder gained +.277 F1 (95% CI +.194 to +.376, p < .001).
+
+## What the terms mean
+
+| Term | Meaning |
+|---|---|
+| Coding instrument / codebook | The written definition plus rules that tell a coder (human or AI) how to label a text |
+| F1 | Accuracy that balances precision (labels it gave are right) and recall (cases it caught); 1 is perfect |
+| Krippendorff's α | Agreement between coders beyond chance. High α doesn't mean right: two coders can agree and both be wrong |
+| Judge | The model that reads disagreements and groups them into themes |
+| Reviser | The model that writes new codebook drafts from those themes |
+| K | Number of drafts per build (3 in the demo) |
+| Cross-fit | Split the labeled rows in half and score each half with a codebook built only on the other half: an honest, out-of-sample test |
+| Freeze | Lock the codebook so it can't be tuned further before testing |
+
+## Where CALIPER plugs into the CEP
+
+```{mermaid}
+%%| fig-cap: "How the app's logic maps onto the project's objectives."
+flowchart LR
+  CAL["CALIPER logic<br/>2 AI coders · disagreement → rules ·<br/>adopt only if accuracy improves · freeze"] --> AO2["<b>AO2</b><br/>outcome construct alignment:<br/>CALIPER revises the mapping rules"]
+  CAL --> AO1["<b>AO1</b><br/>a second model checks<br/>each extracted value's quote"]
+  CAL --> AO4["<b>AO4</b><br/>AI screening checked against<br/>two human screeners"]
+  AO2 --> AO3["<b>AO3</b><br/>do coding differences<br/>change conclusions?"]
+  AO1 --> AO3
+  classDef c fill:#fffdf8,stroke:#1b2a4a,color:#000,stroke-width:2px;
+  classDef a fill:#eef3ff,stroke:#1b2a4a,color:#000;
+  classDef me fill:#fff3ec,stroke:#e4572e,color:#000,stroke-width:2.5px;
+  class CAL c; class AO1,AO2,AO3 a; class AO4 me;
+```
+
+- **AO2** uses CALIPER most directly. Condition (c) is "two AI coders from different model families plus CALIPER rule revision". It's compared against label-only, category-names-only, and one AI coder with the codebook.
+- **AO1** borrows the second-model check: evidence-linked extraction, where each value must quote its page and table and a second model checks the quote.
+- **AO4** applies the same human-benchmark logic to screening: AI title-and-abstract screening against two independent human screeners.
+- Every value any of us codes goes into the shared extraction schema. See [Data & schema](data.qmd).
+
+::: {.crosslinks}
+Next: [Data & schema](data.qmd) · [The four AOs](aos.qmd) · [My AO](ao4.qmd)
+:::

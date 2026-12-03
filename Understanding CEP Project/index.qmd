@@ -1,0 +1,158 @@
+---
+title: "Understanding the CEP Project"
+subtitle: "Group 8's capstone for TBFI: an AI-assisted meta-analysis of personalization, explained in pictures"
+---
+
+```{=html}
+<section class="hero">
+  <div>
+    <div class="kicker">MSDM Group 8 · TBFI · 2026–27</div>
+    <h2 class="hero-q">Can AI code a meta-analysis as well as trained human coders?</h2>
+    <p>That's the core question. The project tests AI coders against the human coders of a published <em>Journal of Marketing</em> meta-analysis, then turns the validated evidence into a dashboard and playbook for TBFI consultants.</p>
+  </div>
+  <svg viewBox="0 0 360 230" role="img" aria-label="Two AI coders and a human benchmark converge on one validated code">
+    <rect x="20" y="24" width="96" height="44" rx="4" fill="none" stroke="var(--ink)" stroke-width="2"/>
+    <text class="lbl" x="34" y="51">AI coder A</text>
+    <rect x="20" y="96" width="96" height="44" rx="4" fill="none" stroke="var(--ink)" stroke-width="2"/>
+    <text class="lbl" x="34" y="123">AI coder B</text>
+    <rect x="20" y="168" width="96" height="44" rx="4" fill="none" stroke="var(--coral)" stroke-width="2" stroke-dasharray="5 4"/>
+    <text class="lbl" x="30" y="195" style="fill:var(--coral)">Human coders</text>
+    <path class="curve" d="M116 46 C 170 46, 180 110, 232 118"/>
+    <path class="curve" d="M116 118 H 232"/>
+    <path class="curve2" d="M116 190 C 170 190, 180 126, 232 122"/>
+    <circle cx="262" cy="120" r="30" fill="none" stroke="var(--ink)" stroke-width="2.5"/>
+    <circle class="dot" cx="262" cy="120" r="7"/>
+    <text class="lbl" x="232" y="172">validated code</text>
+  </svg>
+</section>
+```
+
+::: {.lead}
+This site explains the CEP project the way the paper companion explains the paper: what the team is building, why, how the four analytics objectives fit together, and what my own objective, AO4, involves. Everything here comes from the team's revised project plan (draft of 14 October 2026) and the CALIPER app.
+:::
+
+## Who and what
+
+| | |
+|---|---|
+| Program | MS in Digital Marketing & Analytics (MSDM), Cal Poly Pomona, culminating experience project (CEP) |
+| Team | Group 8: Alondra Rodriguez, Gabriela Raygoza Quintero, Yushan Huang, Simran Kaur |
+| Client | Tarkington Business Futures Institute (TBFI) |
+| Faculty and client lead | Dr. Yufan (Frank) Lin |
+| Report graded by | Dr. Jae Jung |
+| Anchor paper | Eisend, Niewiadomska & van Noort (2026), *Journal of Marketing*: [companion site](https://simrank-dm.github.io/CEP-CALIPER-Meta-Analysis-/personalization-in-marketing/) |
+| Method | CALIPER, an AI-assisted coding procedure: two AI coders from different model families, with their disagreements used to improve the coding rules |
+
+## What changed, and why
+
+The project started as a synthetic-respondent dashboard built on the Neo Smart Living survey. It now builds an **AI-assisted meta-analysis** instead.
+
+```{mermaid}
+%%| fig-cap: "The pivot, as described in Section 1 of the plan."
+flowchart LR
+  A["<b>Before</b><br/>synthetic-respondent dashboard<br/>on the Neo Smart Living survey"] -->|"pivot<br/>Oct 2026"| B["<b>Now</b><br/>CALIPER AI-assisted<br/>meta-analysis"]
+  B --> C1["Human benchmark<br/>already exists"]
+  B --> C2["Secondary data<br/>no survey, no IRB for AOs"]
+  B --> C3["Topic is digital marketing<br/>personalization"]
+  classDef a fill:#f5f0e6,stroke:#8a8f96,color:#000;
+  classDef b fill:#fffdf8,stroke:#1b2a4a,color:#000,stroke-width:2px;
+  classDef c fill:#fff3ec,stroke:#e4572e,color:#000;
+  class A a; class B b; class C1,C2,C3 c;
+```
+
+**The three advantages:**
+
+1. **The human benchmark already exists.** The anchor meta-analysis posts its human coders' values next to the final values, so every AO can be checked against real human coding without collecting new data.
+2. **It's secondary data.** Published articles and a public dataset mean no survey and no IRB application for AO1–AO4.
+3. **The topic is digital marketing.** Personalization findings are exactly what TBFI consultants need when advising San Gabriel Valley businesses on email, ads and websites.
+
+::: {.pull}
+[Why it matters beyond TBFI]{.big}
+No public benchmark tests whether a simulated panel reproduces what real experiments find. A CALIPER-coded meta-analysis can be that benchmark.
+<cite>Project plan, Section 1</cite>
+:::
+
+That's motivation for the Chapter 1 problem statement, not a separate AO. The plan's caution: a meta-analysis averages published, mostly lab studies, so it calibrates *effects*, not individual answers.
+
+## Project objectives (POs)
+
+```{=html}
+<nav class="chapters">
+  <a href="aos.html"><div class="n">PO1</div><div class="t">AI-assisted evidence synthesis</div><div class="d">Build and validate CALIPER so AI extracts and codes research about as accurately as trained humans. Served by AO1, AO2, AO3.</div></a>
+  <a href="ao4.html"><div class="n">PO2</div><div class="t">Consultant decision support</div><div class="d">A dashboard and playbook on personalization: what works, for whom, in which channels, and where evidence is thin. Served by AO4.</div></a>
+  <a href="timeline.html"><div class="n">PO3</div><div class="t">TBFI promotion & intake</div><div class="d">A data-informed digital marketing plan (spring–summer) using the dashboard and playbook as content, tracked in GA4 with UTMs.</div></a>
+</nav>
+```
+
+## How the whole project fits together
+
+```{mermaid}
+%%| fig-cap: "Study design, redrawn from Figure 1 of the plan. AO1 and AO2 tune methods on the development set, the test set runs once, AO3 checks whether errors change conclusions, and AO4 adds new evidence and builds the dashboard."
+flowchart TB
+  subgraph DATA["① Data"]
+    direction LR
+    D1["Anchor meta-analysis<br/>Eisend et al. 2026<br/>~310 studies · ~2,450 rows"]
+    D2["Development set ~20<br/>tune rules here"]
+    D3["Test set ~20<br/>run once, 12 March"]
+    D4["New studies<br/>after the 2024 cutoff"]
+    D1 --> D2
+    D1 --> D3
+  end
+  subgraph CODE["② AI coding"]
+    direction LR
+    A1["<b>AO1</b> Extraction accuracy<br/>numbers + which results count"]
+    A2["<b>AO2</b> Outcome construct alignment<br/>label → category, CALIPER"]
+    A4["<b>AO4</b> Evidence update<br/>AI vs two human screeners"]
+  end
+  subgraph USE["③ Analysis and use"]
+    direction LR
+    A3["<b>AO3</b> Do errors change<br/>the conclusions?"]
+    P2["Dashboard + playbook<br/>PO2"]
+    P3["Digital marketing plan<br/>PO3"]
+  end
+  DATA --> CODE --> USE
+  A1 --> A3
+  A2 --> A3
+  A3 --> P2
+  A4 --> P2
+  P2 --> P3
+  classDef d fill:#f5f0e6,stroke:#8a8f96,color:#000;
+  classDef a fill:#fffdf8,stroke:#1b2a4a,color:#000;
+  classDef me fill:#fff3ec,stroke:#e4572e,color:#000,stroke-width:2.5px;
+  classDef u fill:#eef3ff,stroke:#1d4ed8,color:#000;
+  class D1,D2,D3,D4 d; class A1,A2,A3 a; class A4 me; class P2,P3 u;
+```
+
+The orange box is AO4, my objective. See [My AO](ao4.qmd).
+
+## The development / test split
+
+::: {.blk .blk-data}
+::: {.blk-title}
+The rule everyone follows
+:::
+About 20 articles form the **development set** and a separate 20 the **test set**, both sampled at the article level and shared by all four AOs. Prompts and coding rules are tuned on the development set only. The test set is run **once**, in March, after the methods are frozen. That stops anyone tuning the AI to the answers it will be graded on.
+:::
+
+```{mermaid}
+flowchart LR
+  A["Articles in the<br/>anchor meta-analysis"] --> B{"Sample at<br/>article level"}
+  B --> C["Development set ~20<br/>tune, revise, compare"]
+  B --> D["Test set ~20<br/>locked away"]
+  C --> E["Freeze methods<br/>12 March"]
+  E --> F["Run test set once"]
+  D --> F
+  F --> G["Final results<br/>Chapter 4"]
+  classDef d fill:#f5f0e6,stroke:#8a8f96,color:#000;
+  classDef k fill:#fff3ec,stroke:#e4572e,color:#000;
+  class A,B,C,D d; class E,F,G k;
+```
+
+## What carries over from before the pivot
+
+- The 16 October **search log** becomes Chapter 2 literature on AI in marketing research and AI coding.
+- The **GP05 construct-and-measurement table**, the **Lab 6 classification workflow** and the **Zotero group library** all stay in use.
+
+::: {.crosslinks}
+Next: [Understanding CALIPER](caliper.qmd) · [The four AOs](aos.qmd) · [My AO](ao4.qmd) · [Timeline](timeline.qmd)
+:::
