@@ -1,4 +1,5 @@
 name: Publish "Personalization in Marketing" site
+# One-time setup: Settings → Pages → Build and deployment → Source: GitHub Actions.
 
 on:
   push:
