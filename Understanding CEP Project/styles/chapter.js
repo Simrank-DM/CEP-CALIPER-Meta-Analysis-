@@ -15,8 +15,9 @@
     "11": '<rect x="8" y="10" width="10" height="36" rx="1"/><rect x="20" y="6" width="10" height="40" rx="1"/><path d="M34 12 l10 -3 l9 36 l-10 3 z"/>'
   };
   const ICONS = {"1": ICONS0["3"], "2": ICONS0["8"], "3": ICONS0["6"], "4": ICONS0["4"], "5": ICONS0["9"],
-    "6": '<path d="M6 26 H66"/><circle cx="14" cy="26" r="4"/><circle cx="32" cy="26" r="4"/><circle cx="50" cy="26" r="4"/><path d="M50 26 m-7 0 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0" class="soft"/><path d="M14 14 v6 M32 32 v6 M50 14 v6"/>'};
-  const NAMES = {"1": "Overview", "2": "Understanding CALIPER", "3": "Data & schema", "4": "The four AOs", "5": "My AO · AO4", "6": "Timeline"};
+    "6": '<path d="M6 26 H66"/><circle cx="14" cy="26" r="4"/><circle cx="32" cy="26" r="4"/><circle cx="50" cy="26" r="4"/><path d="M50 26 m-7 0 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0" class="soft"/><path d="M14 14 v6 M32 32 v6 M50 14 v6"/>',
+    "7": '<rect x="10" y="6" width="40" height="40" rx="2"/><path d="M18 18 H42 M18 26 H42 M18 34 H32" class="soft"/><path d="M44 40 L62 22 L66 26 L48 44 L42 46 Z"/>'};
+  const NAMES = {"1": "Overview", "2": "Understanding CALIPER", "3": "Data & schema", "4": "The four AOs", "5": "My AO · AO4", "6": "Timeline", "7": "Lab 7 & related labs"};
 
   function chapterKey() {
     const active = document.querySelector("#quarto-sidebar .sidebar-link.active, #quarto-sidebar a.active");

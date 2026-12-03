@@ -154,5 +154,5 @@ flowchart LR
 - The **GP05 construct-and-measurement table**, the **Lab 6 classification workflow** and the **Zotero group library** all stay in use.
 
 ::: {.crosslinks}
-Next: [Understanding CALIPER](caliper.qmd) · [The four AOs](aos.qmd) · [My AO](ao4.qmd) · [Timeline](timeline.qmd)
+Next: [Understanding CALIPER](caliper.qmd) · [The four AOs](aos.qmd) · [My AO](ao4.qmd) · [Timeline](timeline.qmd) · [Lab 7](lab7.qmd)
 :::

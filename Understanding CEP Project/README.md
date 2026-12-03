@@ -12,6 +12,7 @@ A visual guide to MSDM Group 8's culminating experience project for TBFI: an AI-
 | 4 | `aos.qmd` | AO1–AO3, each with its question, workflow, benchmark and metrics |
 | 5 | `ao4.qmd` | AO4 in depth: full workflow, step-by-step, screening metrics calculator, PRISMA template, dashboard plan |
 | 6 | `timeline.qmd` | Fall–summer timeline with AO4 milestones, transfer test, research track, open items |
+| 7 | `lab7.qmd` | IBM 6450 Lab 7 explained (workflow, decisions, six effects, Lab 7 → CEP map) plus Labs 5, 6 and STAMP M3 |
 
 Sources: the team's revised project plan ("Revised Project and Analytics Objectives: CALIPER Meta-Analysis", draft of 14 October 2026) and the CALIPER app (read 3 December 2026). Built by Simran Kaur with Quarto; the design system is shared with the `Personalization in Marketing` folder.
 

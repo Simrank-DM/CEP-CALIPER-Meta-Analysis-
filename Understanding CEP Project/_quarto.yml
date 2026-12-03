@@ -36,6 +36,8 @@ website:
         href: ao4.qmd
       - text: "6 · Timeline"
         href: timeline.qmd
+      - text: "7 · Understanding Lab 7"
+        href: lab7.qmd
       - text: "↗ Paper companion"
         href: "https://simrank-dm.github.io/CEP-CALIPER-Meta-Analysis-/personalization-in-marketing/"
   page-footer:

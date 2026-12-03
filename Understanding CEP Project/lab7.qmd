@@ -1,0 +1,228 @@
+---
+title: "Understanding Lab 7"
+subtitle: "The CEP workflow at small scale: hand-code one study, let AI code it, check every cell, compare with Eisend"
+---
+
+::: {.lead}
+Lab 7 in IBM 6450 is the project's coding loop done on a single study. If the CEP feels abstract, do this lab first: it's the same moves on one paper, with an answer key at the end.
+:::
+
+::: {.blk .blk-data}
+::: {.blk-title}
+Source
+:::
+Everything here comes from the IBM 6450 course hub, [Labs & cases](https://lyf718718.github.io/course-hubs/ibm6450/#labs) (read 3 December 2026). The walkthrough video (12 min) is on Canvas.
+:::
+
+## Lab 7 at a glance
+
+| | |
+|---|---|
+| Title | Coding one study for a meta-analysis (by hand, then with Codex) |
+| Goal | Code **Study 2 of Aguirre et al. (2015)** into **Eisend et al.'s (2026)** meta-analysis scheme. Hand-code first, then have Codex code it, then check Codex cell by cell |
+| Points and dates | 5 points, individual. Due Fri 30 Oct; optional ungraded team comparison due Mon 2 Nov |
+| Paper you code | Aguirre et al. (2015), *Journal of Retailing*, Study 2, pp. 41–42 · [doi:10.1016/j.jretai.2014.09.005](https://doi.org/10.1016/j.jretai.2014.09.005) |
+| Coding scheme | Eisend et al. (2026), Table 3 outcome categories · [doi:10.1177/00222429261460888](https://doi.org/10.1177/00222429261460888) |
+| Tool | Codex, required for step 5 only. Hand coding comes first. Don't open Eisend's data file before submitting |
+| Where it fits | Lecture: Oct 23, AI-powered survey analysis and the meta-analysis walkthrough. Project beat: *"the term project's extension track: CALIPER applied to meta-analysis coding."* |
+
+::: {.pull}
+[By hand → by AI → on the page]{.big}
+You code first, the AI codes second, and every disagreement is settled by going back to the printed page.
+<cite>Lab 7 workflow</cite>
+:::
+
+## The workflow
+
+```{mermaid}
+%%| fig-cap: "Lab 7's eight steps. Orange = human judgment; blue = AI; green = the benchmark check."
+flowchart TD
+  S1["<b>1 Watch the walkthrough</b><br/>12 min, codes Study 1 as a worked example"] --> S2["<b>2 Fill the Study 2 profile</b><br/>Table 1 · starts printed p. 41"]
+  S2 --> S3["<b>3 Make three decisions</b><br/>Table 2"]
+  S3 --> S4["<b>4 Hand-code six effects</b><br/>'My coding' tab · Eisend Table 3 categories"]
+  S4 --> S5["<b>5 Run Codex</b><br/>PDF + Table 3 + blank sheet in one folder ·<br/>≤ 200-word instructions · code + screen eligibility"]
+  S5 --> C{"<b>Compare tab</b><br/>flags every<br/>differing field"}
+  S4 --> C
+  C --> P["Settle each disagreement<br/>on the page · record who was right"]
+  P --> S6["<b>6 Reflection</b> 100–150 words"]
+  S6 --> S7["<b>7 Submit</b><br/>.docx + .xlsx"]
+  S7 --> S8["<b>8 Team step</b> (ungraded)<br/>reconcile · compare with Eisend's<br/>published rows (posted 31 Oct)"]
+  classDef h fill:#fff3ec,stroke:#e4572e,color:#000;
+  classDef a fill:#eef3ff,stroke:#1b2a4a,color:#000;
+  classDef b fill:#ecf8f6,stroke:#0f766e,color:#000,stroke-width:2px;
+  classDef s fill:#fffdf8,stroke:#1b2a4a,color:#000;
+  class S2,S3,S4,P,S6 h; class S5 a; class C,S8 b; class S1,S7 s;
+```
+
+::: {.pipeline}
+<details open><summary>Watch the walkthrough</summary>
+<dl>
+<dt>What</dt><dd>A 12-minute video on Canvas that codes Study 1 as a worked example. Open both papers from their DOIs.</dd>
+<dt>Note</dt><dd>The lab says to ignore the video's references to a shared folder, AO1/AO2 and the November 13 calibration. Those are CEP steps, which shows the video was made for the project.</dd>
+</dl>
+</details>
+<details><summary>Fill the Study 2 profile (Table 1)</summary>
+<dl>
+<dt>What</dt><dd>Describe the study: design, sample, conditions. Study 2 starts on printed page 41.</dd>
+<dt>CEP link</dt><dd>The study-level fields in the shared schema (unit_id, sample, design).</dd>
+</dl>
+</details>
+<details><summary>Make three coding decisions (Table 2)</summary>
+<dl>
+<dt>What</dt><dd>Three calls: which studies get a study ID; what to do with the pooled personalization main effect; and which N and df to use for condition-level effects.</dd>
+<dt>Why it matters</dt><dd>These are the "judgment calls" AO1 measures separately from simple reading: what counts as an effect, and how to avoid double-counting. They're worth 30% of the grade.</dd>
+</dl>
+</details>
+<details><summary>Hand-code six effects ("My coding" tab)</summary>
+<dl>
+<dt>What</dt><dd>For each effect: outcome category, condition, direction (read from the means), means (control → treatment), test statistic, df, N, p-value, and page or figure source.</dd>
+<dt>Rules</dt><dd>Copy printed values. Write "not reported" and flag missing values. Never enter zero. That matches CEP rule 1: code only what's reported.</dd>
+</dl>
+</details>
+<details><summary>Run Codex and compare</summary>
+<dl>
+<dt>What</dt><dd>Put the Aguirre PDF, Eisend's Table 3 and a fresh blank coding sheet in one local folder. Write instructions of 200 words or fewer. Ask Codex to fill its tab and to screen all studies for eligibility. Paste its rows into the "Codex" tab. The "Compare" tab marks each differing field.</dd>
+<dt>Then</dt><dd>Settle every disagreement on the page and record who was right: you or Codex.</dd>
+</dl>
+</details>
+<details><summary>Write the reflection</summary>
+<dl>
+<dt>What</dt><dd>100–150 words: one thing Codex got right, one error your check caught, one rule to add, and whether you'd let Codex code the other 200-plus papers without a human check.</dd>
+<dt>CEP link</dt><dd>"One rule to add" is CALIPER's step 5 done by hand: a disagreement becomes a written rule.</dd>
+</dl>
+</details>
+<details><summary>Submit</summary>
+<dl>
+<dt>Files</dt><dd><code>Lab7_YourName_individual.docx</code> and <code>Lab7_YourName_coding.xlsx</code> (tabs "My coding", "Codex", "Compare").</dd>
+</dl>
+</details>
+<details><summary>Team step: compare with Eisend's published rows</summary>
+<dl>
+<dt>What</dt><dd>Reconcile the profile, decisions and effects as a team. An extract of Eisend's published rows for this study is posted on Canvas on Sat 31 Oct; compare and log every mismatch. Upload <code>Lab7_TeamN_reconciled.docx</code> and <code>.xlsx</code> by Mon 2 Nov.</dd>
+<dt>CEP link</dt><dd>That's the human benchmark: the same Dataverse rows every AO is scored against.</dd>
+</dl>
+</details>
+
+:::
+
+## The six effects you code
+
+| ID | What | Where |
+|---|---|---|
+| E1 | Manipulation check (perceived personalization), all conditions | p. 41 |
+| E2–E5 | Click-through intentions in Facebook/CNN × overt/covert conditions | footnote 4 and Figure 6b, p. 42 |
+| E6 | Perceived vulnerability, Facebook covert | Figure 6a, p. 42 |
+
+Optional extensions (at most one): code Prestudy 1 (p. 38) and explain why Eisend treats those comparisons as behavior; argue whether footnote 3's additional study gets its own ID; or have Codex code Study 1 and compare it with the walkthrough.
+
+**Grading:** six effects recorded accurately 40% · coding decisions 30% · Codex check and reflection 20% · process and AI disclosure 10%.
+
+**Files:** [submission template](https://lyf718718.github.io/course-hubs/ibm6450/files/Lab7_Submission_Template.docx) · [coding sheet](https://lyf718718.github.io/course-hubs/ibm6450/files/Lab7_Coding_Sheet.xlsx) · [student guide](https://lyf718718.github.io/course-hubs/ibm6450/files/Lab7_Student_Guide.docx)
+
+## Lab 7 → CEP, step by step
+
+```{mermaid}
+%%| fig-cap: "Each Lab 7 step and where it shows up in the project."
+flowchart LR
+  subgraph L["Lab 7 (one study)"]
+    direction TB
+    L1["Hand-code numbers:<br/>means, t, df, N, p"]
+    L2["Assign outcome category<br/>from Eisend Table 3"]
+    L3["Decide what counts<br/>as an effect"]
+    L4["One AI coder (Codex),<br/>checked cell by cell"]
+    L5["'One rule to add'"]
+    L6["Codex screens studies<br/>for eligibility"]
+    L7["Compare with Eisend's<br/>published rows"]
+  end
+  subgraph C["CEP (many articles)"]
+    direction TB
+    A1["<b>AO1</b> extraction accuracy"]
+    A2["<b>AO2</b> outcome alignment"]
+    A1b["<b>AO1</b> scope errors"]
+    CAL["<b>CALIPER</b>: two AI coders,<br/>different families"]
+    RUL["<b>CALIPER</b> step 5:<br/>rules from disagreement"]
+    A4["<b>AO4</b> AI vs human<br/>screening"]
+    BEN["Human benchmark<br/>for every AO"]
+  end
+  L1 --> A1
+  L2 --> A2
+  L3 --> A1b
+  L4 --> CAL
+  L5 --> RUL
+  L6 --> A4
+  L7 --> BEN
+  classDef l fill:#fff3ec,stroke:#e4572e,color:#000;
+  classDef c fill:#eef3ff,stroke:#1b2a4a,color:#000;
+  class L1,L2,L3,L4,L5,L6,L7 l; class A1,A2,A1b,CAL,RUL,A4,BEN c;
+```
+
+| Lab 7 | The CEP adds |
+|---|---|
+| One study (Aguirre Study 2) | ~20 development articles, ~20 test articles, plus AO4's new studies |
+| One AI coder (Codex) | Two AI coders from different model families, with a judge and reviser (CALIPER) |
+| One written rule in the reflection | A codebook revised from all disagreements, kept only if accuracy improves, then frozen |
+| Spreadsheet tabs: My coding / Codex / Compare | The shared one-value-one-record schema with evidence location and snippet |
+| Compare with Eisend once | Development/test split: tune on one set, run the other once after the 12 March freeze |
+
+## For AO4 specifically
+
+Lab 7 is a coding lab, and AO4 is mostly screening. The overlap is step 5, where Codex also screens the paper's studies for eligibility. Doing Lab 7 still helps AO4 in three ways [Interpretation]{.src .src-int}:
+
+1. **You learn Eisend's eligibility logic** by watching which studies get an ID, which is what your screeners apply to new papers.
+2. **New eligible studies get coded** into the same scheme, so you'll be doing Lab 7's steps on each one.
+3. **The reflection question** ("would you let Codex code the other 200-plus papers without a human check?") is AO4's question for screening.
+
+---
+
+## Other labs that matter for the CEP
+
+Three other pieces of IBM 6450 connect to the project.
+
+```{=html}
+<nav class="chapters">
+  <a href="#lab-6"><div class="n">L6</div><div class="t">Lab 6 · Extracting evidence on synthetic respondents</div><div class="d">Copy six published results exactly, check each on the page. <strong>AO1</strong> practice + the <strong>research track</strong> topic.</div></a>
+  <a href="#stamp-m3"><div class="n">M3</div><div class="t">STAMP M3 · Pre-registered codebook experiment</div><div class="d">Two coders, one change per arm, F1 and α with bootstrap CIs. The <strong>CALIPER / AO2</strong> logic as an experiment.</div></a>
+  <a href="#lab-5"><div class="n">L5</div><div class="t">Lab 5 · Secondary-data check</div><div class="d">AI deep research plus a licensed library pass, then a claim-by-claim audit. Search habits for <strong>AO4</strong>.</div></a>
+</nav>
+```
+
+| Lab | Relevance | Best for |
+|---|---|---|
+| **Lab 7**: meta-analysis coding | Direct: the CEP loop on one study | Everyone, especially AO1, AO2 |
+| **STAMP M3**: codebook experiment | High: the CALIPER method as a controlled test | AO2, CALIPER |
+| **Lab 6**: evidence extraction | High: extraction with a human check | AO1; research track |
+| **Lab 5**: secondary-data check | Moderate: AI search verified against library sources | AO4 search |
+
+### Lab 6 · Extracting evidence on synthetic respondents {#lab-6}
+
+**Goal:** copy six published results from two papers and check each on the page, then say what each does and doesn't mean. **Papers:** Li et al. (2024), results L1–L4 from Table 3; Toubia et al. (2025), results T1–T2 from Table 2 and Section 5.1. **Rules:** copy the result columns exactly as printed using the short codebook, never pool scores or invent statistics. Every AI-suggested entry must be checked against the PDF. **Fields:** result IDs, metric, uncertainty (SE, SD, CI), scale and direction, raw or adjusted, units, source page and table, dependency notes. Due Sun 11 Oct; team reconciliation Wed 14 Oct.
+
+**Why it matters:** it's AO1's extraction task (exact values with page and table) on the research track's topic: studies comparing AI-generated respondents with human ones. [Template](https://lyf718718.github.io/course-hubs/ibm6450/files/Lab6_Submission_Template.docx) · [Student guide](https://lyf718718.github.io/course-hubs/ibm6450/files/Lab6_Student_Guide.docx)
+
+### STAMP M3 · Pre-registered codebook experiment {#stamp-m3}
+
+A 15-point term-project milestone that tests a codebook like an experiment.
+
+```{mermaid}
+flowchart TB
+  A["Choose a cell<br/>A definition grid ·<br/>B component ablation ·<br/>C seed → loop"] --> B["Pre-register<br/>hypothesis + decision rule<br/>PREREG.md, commit hash"]
+  B --> C["Dry-run every arm<br/>budget < $1 per cell"]
+  C --> D["Run arms with both coders<br/>same rows + seed,<br/>one change per arm"]
+  D --> E["Paired bootstrap on<br/>row-level F1 difference<br/>B = 5000, seed 42 · report α"]
+  E --> F["Verdict by your own rule:<br/>supported · refuted · null"]
+  classDef s fill:#fffdf8,stroke:#1b2a4a,color:#000;
+  classDef k fill:#fff3ec,stroke:#e4572e,color:#000;
+  class A,C,D s; class B,E,F k;
+```
+
+**Why it matters:** cell C, "seed → loop", is CALIPER's refinement loop, and the method (two coders on the same rows, one change at a time, F1 with α alongside, decided by a pre-registered rule) is how AO2 compares its four conditions. A null result earns full credit if reported honestly. Pre-registration due Fri 6 Nov; report Fri 13 Nov.
+
+### Lab 5 · Secondary-data check {#lab-5}
+
+**Goal:** check a perceptual map against industry data. **Workflow:** handwrite three check questions before any AI run; run two scoped AI deep-research prompts and save transcripts; do a library pass with one licensed CPP database report (Mintel, IBISWorld, Statista, Passport or a trade association) and record what the AI missed; audit six claims row by row (source, publisher, date, method, corroboration, verdict), with at least one Unverified or Contradicted.
+
+**Why it matters for AO4:** the habits carry over to the evidence update. Log every search, check AI-found sources against the library databases, and record what the AI pass missed. That's the recall question AO4 asks about AI screening [Interpretation]{.src .src-int}. [Template](https://lyf718718.github.io/course-hubs/ibm6450/files/Lab5.docx)
+
+::: {.crosslinks}
+Related: [Understanding CALIPER](caliper.qmd) · [The four AOs](aos.qmd) · [My AO](ao4.qmd)
+:::
