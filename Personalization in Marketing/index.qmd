@@ -172,5 +172,5 @@ The paper does not number its research questions. The three aims below are parap
 Source: Table 10, p. 22 [Reported]{.src .src-rep}. The survey's raw data is in the Dataverse packet (`manager-survey.sav`), but no analysis script is released, so the survey results are not reproduced here.
 
 ::: {.crosslinks}
-Next: [Concepts & expectations](concepts.qmd) · [Methodology](methods.qmd) · [Results](results/index.qmd) · [Reproducibility](reproducibility.qmd)
+Have a question? [Ask anything](ask.qmd) · Next: [Concepts & expectations](concepts.qmd) · [Methodology](methods.qmd) · [Results](results/index.qmd) · [Reproducibility](reproducibility.qmd)
 :::

@@ -23,6 +23,53 @@ flowchart LR
 es = FileAttachment("data/processed/effect_sizes.csv").csv({typed: true})
 ```
 
+```{ojs}
+//| echo: false
+exMeaning = ({1: "out of scope for the meta-analysis", 2: "outcome studied too rarely to analyze", 3: "no usable effect size could be computed", 5: "outcome coded as 'other'"})
+isIn = d => d.in_analysis === true || d.in_analysis === "True"
+esc = s => (s ?? "").toString().replace(/</g, "&lt;")
+fmtR = r => r == null || isNaN(r) ? "n/a" : (r < 0 ? "−" : "") + Math.abs(r).toFixed(2).replace(/^0/, "")
+cut = (s, n = 160) => { s = (s ?? "").toString().trim(); return s.length > n ? s.slice(0, n).replace(/\s+\S*$/, "") + "…" : s; }
+uniq = a => [...new Set(a.filter(x => x != null && x !== ""))]
+summarize = (rows, level = "paper") => {
+  const used = rows.filter(isIn), b = [];
+  const nSets = uniq(rows.map(d => d.IDD)).length;
+  if (level === "paper") b.push(`${nSets} dataset${nSets > 1 ? "s" : ""} and ${rows.length} coded effect size${rows.length > 1 ? "s" : ""}; <strong>${used.length}</strong> of them are used in the meta-analysis.`);
+  const designs = uniq(rows.map(d => d.method));
+  if (designs.length) b.push(`<strong>Design:</strong> ${esc(designs.slice(0, 3).join("; "))}.`);
+  const ns = uniq(rows.map(d => d.samplesize)).sort((a, z) => a - z);
+  const ctry = uniq(rows.map(d => d.country));
+  const stud = rows.some(d => d.STUDENT === 1);
+  if (ns.length || ctry.length) b.push(`<strong>Sample:</strong> ${ns.length ? (ns.length > 1 ? `N = ${ns[0]}–${ns[ns.length - 1]}` : `N = ${ns[0]}`) : "size not coded"}${ctry.length ? `, ${esc(ctry.slice(0, 3).join(", "))}` : ""}${stud ? ", student participants" : ""}.`);
+  const pers = uniq(rows.map(d => d.personalization));
+  if (pers.length) b.push(`<strong>What was personalized:</strong> ${esc(cut(pers[0]))}`);
+  const dt = uniq(rows.map(d => d.data_types).filter(x => x && x !== "none coded"));
+  const ch = uniq(rows.map(d => d.channel));
+  if (dt.length || ch.length) b.push(`<strong>Data and channel:</strong> ${dt.length ? esc(uniq(dt.join(", ").split(", ")).join(", ")) + " data" : "data type not coded"}${ch.length ? `; ${esc(ch.join(", "))}` : ""}.`);
+  const outs = d3.rollups(used, v => v.length, d => d.DV_label).sort((a, z) => z[1] - a[1]);
+  if (outs.length) b.push(`<strong>Outcomes analyzed:</strong> ${esc(outs.map(([k, n]) => `${k}${n > 1 ? ` (${n})` : ""}`).join(", "))}.`);
+  const suc = used.filter(d => d.outcome_group === "Persuasion success"), fail = used.filter(d => d.outcome_group === "Persuasion failure");
+  if (suc.length) {
+    const m = d3.mean(suc, d => d.ESW);
+    b.push(`<strong>Persuasion success:</strong> average corrected r = ${fmtR(m)} across ${suc.length} effect${suc.length > 1 ? "s" : ""}, ${m > 0.231 ? "above" : "below"} the paper's pooled .23 (${m > 0.1 ? "personalization helped" : m < -0.1 ? "personalization hurt" : "little difference"}).`);
+  }
+  if (fail.length) {
+    const m = d3.mean(fail, d => d.ESW);
+    b.push(`<strong>Persuasion failure:</strong> average corrected r = ${fmtR(m)} across ${fail.length} effect${fail.length > 1 ? "s" : ""} (${m > 0.1 ? "more negative reactions" : m < -0.1 ? "fewer negative reactions" : "little change in negative reactions"}).`);
+  }
+  if (used.length > 1) {
+    const hi = d3.greatest(used, d => d.ESW), lo = d3.least(used, d => d.ESW);
+    if (hi.IDES !== lo.IDES) b.push(`<strong>Range:</strong> strongest ${esc(hi.DV_label)} (r = ${fmtR(hi.ESW)}), weakest ${esc(lo.DV_label)} (r = ${fmtR(lo.ESW)}).`);
+  }
+  const ex = d3.rollups(rows.filter(d => !isIn(d)), v => v.length, d => d.exclude);
+  if (ex.length) b.push(`<strong>Not used:</strong> ${ex.map(([k, n]) => `${n} effect${n > 1 ? "s" : ""}, ${exMeaning[k] ?? "code " + k}`).join("; ")}.`);
+  if (!used.length) b.push(`This ${level} contributes no effect sizes to the published models.`);
+  return b;
+}
+bullets = (b) => html`<ul style="margin:.4rem 0 .2rem 1.1rem;padding:0">${b.map(x => html`<li style="margin:.15rem 0">${html([x])}</li>`)}</ul>`
+```
+
+
 ::: {.ojs-in-a-box}
 ```{ojs}
 //| echo: false
@@ -86,12 +133,15 @@ html`<h3>${selected ? `${selected.Authors} (${selected.Year})` : "No paper selec
   return html`<div class="blk blk-data">
     <div class="blk-title">Paper · IDP ${r.IDP}</div>
     <p><strong>${esc(r.title)}</strong><br>${esc(r.source)} · ${esc(r.pubtype)} · ${esc(r.published)}</p>
-    <p class="small">DOI links are not stored in the coding file. Search the title in Google Scholar or your library to open the original.</p>
+    <p style="margin:.6rem 0 0"><strong>Summary</strong></p>
+    ${bullets(summarize(selRows, "paper"))}
+    <p class="small">Summary written automatically from the coding file, not from reading the article. DOI links aren't stored in the file; <a href="https://scholar.google.com/scholar?q=${encodeURIComponent(r.title)}" target="_blank">find it on Google Scholar</a>.</p>
   </div>
   ${sets.map(([idd, rows]) => {
     const f = rows[0];
     return html`<details open style="margin:.5rem 0;border:1px solid var(--c-line);border-radius:6px;padding:.5rem .8rem;background:var(--c-card)">
       <summary><strong>Dataset IDD ${idd}</strong> · ${rows.length} effect sizes · ${rows.filter(d => d.in_analysis === true || d.in_analysis === "True").length} used in analysis</summary>
+      ${bullets(summarize(rows, "dataset"))}
       <dl style="display:grid;grid-template-columns:max-content 1fr;gap:.2rem .9rem;margin:.6rem 0;font-size:.9rem">
         <dt>Design</dt><dd>${esc(f.method)}</dd>
         <dt>Sample</dt><dd>${f.samplesize ?? "n/a"} · ${esc(f.sampling)} · ${esc(f.country)}</dd>
@@ -105,6 +155,29 @@ html`<h3>${selected ? `${selected.Authors} (${selected.Year})` : "No paper selec
     </details>`;
   })}`;
 }
+```
+
+
+### Study summaries
+
+Every paper that matches your filters, each with its summary bullets. Open one to read it.
+
+```{ojs}
+//| echo: false
+viewof showN = Inputs.range([10, Math.max(10, paperRows.length)], {step: 10, value: 20, label: "Papers to show"})
+```
+
+```{ojs}
+//| echo: false
+html`${paperRows.slice(0, showN).map(p => {
+  const rows = es.filter(d => d.IDP === p.IDP);
+  return html`<details style="margin:.4rem 0;border:1px solid var(--c-line);border-radius:6px;padding:.5rem .8rem;background:var(--c-card)">
+    <summary><strong>${esc(p.Authors)} (${p.Year ?? "n.d."})</strong> · ${esc(cut(p.Title, 110))}</summary>
+    <p class="small" style="margin:.4rem 0 0">${esc(rows[0].source)} · ${esc(rows[0].pubtype)}</p>
+    ${bullets(summarize(rows, "paper"))}
+  </details>`;
+})}
+<p class="small">Showing ${Math.min(showN, paperRows.length)} of ${paperRows.length} papers. Summaries are generated from the coding file <span class="src src-dv">Dataverse</span>.</p>`
 ```
 
 ### Where the effects sit

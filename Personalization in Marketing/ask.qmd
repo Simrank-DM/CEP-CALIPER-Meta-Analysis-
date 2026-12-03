@@ -1,0 +1,104 @@
+---
+title: "Ask anything"
+subtitle: "Type a question about the paper and get the closest answers, with sources"
+toc: false
+---
+
+::: {.lead}
+This page searches a bank of answered questions about the paper. It isn't a live AI: the answers were written in advance from the paper and the data, and each one links to where you can read more. If nothing fits, try the site search at the top left.
+:::
+
+```{ojs}
+//| echo: false
+qa = [
+  // ---- basics
+  {c: "Basics", q: "What is this paper about?", k: "about summary topic overview main point", a: "It pools 1,536 effect sizes from 290 studies to answer whether personalized marketing messages persuade better than generic ones, whether they backfire through privacy concerns, what makes them work better or worse, and whether more personalization keeps helping.", s: "Reported", l: "index.html"},
+  {c: "Basics", q: "Who wrote it and where was it published?", k: "authors journal citation published year doi", a: "Martin Eisend (University of Vienna), Dominika Niewiadomska (European University Viadrina) and Guda van Noort (University of Amsterdam). Journal of Marketing, 2026, doi:10.1177/00222429261460888.", s: "Reported", l: "index.html#the-paper"},
+  {c: "Basics", q: "What is the main finding?", k: "main finding result conclusion does it work", a: "Personalization reliably improves persuasion success (average r = .231) and has no significant effect on persuasion failure (r = .024). In plain terms: it works, and backlash is small on average.", s: "Reported · Reproduced", l: "results/integration.html"},
+  {c: "Basics", q: "What is a meta-analysis?", k: "meta-analysis definition what is method", a: "A study of studies. Each primary study's result is converted to a common effect size (here a correlation), and the effect sizes are averaged, weighting more precise studies more heavily, to get one overall estimate and to test what explains differences between studies.", s: "Interpretation", l: "methods.html"},
+  {c: "Basics", q: "What is the research gap?", k: "gap why needed contribution missing", a: "Single studies disagreed: some found personalization helps, some found backfire, some found nothing. Earlier meta-analyses looked at the privacy paradox or treated personalization as one of many antecedents, and none tested the competing shapes of the personalization paradox.", s: "Reported", l: "index.html#research-gap"},
+  // ---- concepts
+  {c: "Concepts", q: "What is the personalization paradox?", k: "paradox personalization privacy tension define", a: "The tension that personalization raises relevance, which helps persuasion, and also raises privacy concerns, which hurt it, at the same time.", s: "Reported", l: "concepts.html#core-concepts"},
+  {c: "Concepts", q: "What's the difference between persuasion success and persuasion failure?", k: "success failure difference outcomes positive negative", a: "Success outcomes are what marketers want: attitudes, intentions, behavior, trust, credibility, loyalty, word of mouth and similar (15 categories). Failure outcomes are unwanted reactions: privacy concerns, intrusiveness, avoidance, suspicion, and negative affect or thoughts (6 categories).", s: "Reported", l: "coding.html#outcome-categories-dependent-variables"},
+  {c: "Concepts", q: "What is privacy cynicism?", k: "privacy cynicism resignation explain J shape", a: "Resignation and powerlessness about data collection ('they have my data anyway'). The authors use it to explain why very high personalization doesn't trigger more resistance. No study in the sample measured it, so it's an explanation, not a tested result.", s: "Reported · Interpretation", l: "concepts.html#core-concepts"},
+  {c: "Concepts", q: "How is the personalization paradox different from the privacy paradox?", k: "privacy paradox difference", a: "The privacy paradox is people saying they care about privacy but not acting on it. The personalization paradox is about the benefits versus costs of personalized messages (note 1, p. 23).", s: "Reported", l: "concepts.html#core-concepts"},
+  {c: "Concepts", q: "Did the paper have hypotheses?", k: "hypotheses hypothesis predicted expectations", a: "Not numbered hypotheses. Table 4 gives an expected direction for each of the 24 moderators, and Figure 2 sets out five competing models of the paradox. The concepts page tracks each expectation against the result.", s: "Reported", l: "concepts.html#expectations-and-what-happened"},
+  // ---- data
+  {c: "Data", q: "How many studies, papers and effect sizes are there?", k: "how many studies papers effect sizes sample count number", a: "Reported: 1,536 effect sizes, 290 studies, 229 papers. In the Dataverse file, 1,536 rows are used (exclude = 0), coming from 289 dataset IDs and 223 paper IDs. The raw file has 2,452 coded rows.", s: "Reported · Dataverse", l: "reconciliation.html"},
+  {c: "Data", q: "What does one row in the dataset mean?", k: "row dataset mean represent structure", a: "One row is one effect size: the relationship between personalization and one outcome measure in one dataset. A dataset (IDD) can have many rows, and a paper (IDP) can have several datasets.", s: "Dataverse", l: "dataverse.html#b.-understand-the-dataset"},
+  {c: "Data", q: "Why were 916 rows excluded?", k: "excluded exclude removed dropped why rows", a: "The exclude code isn't labeled in the file, but the rows show the pattern: 413 out of scope (e.g. political ads, recommendation agents), 439 with no usable effect size, 8 with outcomes too rare to analyze, and 56 coded 'other'.", s: "Dataverse · Interpretation", l: "reconciliation.html#the-sample-reduction-flow"},
+  {c: "Data", q: "Where can I download the data?", k: "download data dataverse files csv", a: "The original files are on Harvard Dataverse (doi:10.7910/DVN/KJRWWM). Cleaned CSVs are on the raw data explorer and data dictionary pages, and the explorer can export any filtered view.", s: "Dataverse", l: "dataverse.html"},
+  {c: "Data", q: "Which studies are included?", k: "which studies list included papers find a study", a: "The study explorer lists every paper, dataset and effect size, with a summary for each. The library page has a searchable list and a CSV of all 223 included paper IDs.", s: "Dataverse", l: "studies.html"},
+  // ---- method
+  {c: "Method", q: "How did they find the studies?", k: "search databases literature found keyword", a: "Keyword searches in EBSCO, ScienceDirect, ProQuest Dissertations and Google Scholar, plus backward and forward citation searches, covering published and unpublished work up to 2024.", s: "Reported", l: "methods.html#step-by-step"},
+  {c: "Method", q: "How were studies coded?", k: "coded coding coders kappa reliability agreement", a: "Two coders coded each study independently, and a third resolved disagreements. Outcome agreement was κ = .857 and moderator agreement κ = .72–.94. Every coder's value is kept in the data file.", s: "Reported", l: "coding.html"},
+  {c: "Method", q: "What effect size did they use?", k: "effect size correlation r metric", a: "The correlation coefficient r. t, F, means and betas were converted to r, then corrected for measurement unreliability: ESW = r / √(RELI1 × RELI2).", s: "Reported · Calculated", l: "effect-sizes.html"},
+  {c: "Method", q: "What statistical model did they use?", k: "model multilevel three-level random effects metafor rma.mv", a: "A three-level random-effects model in R (metafor::rma.mv), with effect sizes nested in datasets, estimated by REML (ML for some smaller models), weighted by sampling variance.", s: "Reported · Reproduced", l: "methods.html#step-by-step"},
+  {c: "Method", q: "Did they check for publication bias?", k: "publication bias funnel fail-safe egger begg", a: "Yes, with fail-safe N, Egger's regression test, Begg's rank test and funnel plots. Fail-safe Ns are huge, but the asymmetry tests are significant for several success outcomes, so bias can't be ruled out.", s: "Reported", l: "results/additional.html#publication-bias"},
+  {c: "Method", q: "What is heterogeneity and is it high here?", k: "heterogeneity Q variation high", a: "Heterogeneity is real variation in effects between studies. It's extremely high here (e.g. Q = 1,144,770 for persuasion success), so individual studies can differ a lot from the average.", s: "Reported · Reproduced", l: "methods.html#step-by-step"},
+  // ---- results
+  {c: "Results", q: "Which outcomes does personalization affect most?", k: "strongest outcomes biggest effect credibility loyalty", a: "Credibility (r = .513), loyalty (.430), positive affect (.401), value (.393) and word of mouth (.376).", s: "Reported", l: "results/integration.html"},
+  {c: "Results", q: "Does personalization increase sales or actual purchases?", k: "sales purchase behavior actual buying clicks", a: "Not significantly on average. Actual purchase behavior shows r = .024 (p = .335) across 50 datasets, while purchase intention shows r = .218. The paper doesn't discuss this gap.", s: "Reported · Interpretation", l: "results/index.html#unexpected-or-nonsignificant-findings-worth-knowing"},
+  {c: "Results", q: "Does personalization cause privacy concerns?", k: "privacy concerns increase creepy intrusive", a: "Not significantly on average: privacy concerns r = .059 (p = .132), intrusiveness r = −.007. Only negative affect rises significantly (r = .140), and that comes from just 5 datasets.", s: "Reported", l: "results/integration.html"},
+  {c: "Results", q: "Which type of data works best for personalization?", k: "data type demographic psychographic behavioral geographic best", a: "Demographic, geographic and behavioral data give significantly weaker effects and more negative reactions. Psychographic and socioeconomic data aren't significantly different on their own; the paper reads the pattern as data closer to the self-concept working better.", s: "Reported · Interpretation", l: "results/moderators.html#key-moderators-explained"},
+  {c: "Results", q: "Is more personalization always better?", k: "more personalization level J shape inverted U tipping point", a: "No. Effects are weakest at moderate levels and strongest at high levels: a J-shape, not the popular inverted U. Half-measures do worst.", s: "Reported · Reproduced", l: "results/level.html"},
+  {c: "Results", q: "Does the channel matter, like social media or email?", k: "channel social media email online offline", a: "No significant differences by channel: social media, online and public display were all nonsignificant.", s: "Reported", l: "results/moderators.html"},
+  {c: "Results", q: "Does age or gender change the effect?", k: "age gender older younger receiver", a: "No. Age, gender and student samples were all nonsignificant, against the expectation that older consumers worry more about privacy.", s: "Reported", l: "results/moderators.html"},
+  {c: "Results", q: "Does transparency about data use help?", k: "transparency overt disclose tell data collection", a: "Overt data collection didn't change persuasion success but significantly reduced persuasion failure (B = −.212, p = .006).", s: "Reported", l: "results/moderators.html#key-moderators-explained"},
+  {c: "Results", q: "Why do imagined ads show bigger effects than real ads?", k: "imaginary actual stimulus imagined real", a: "Actual stimuli give smaller effects (B = −.187). The authors' explanation: imagined personalization feels closer and more personally relevant (construal-level theory). It also means lab scenarios may overstate real-world effects.", s: "Reported · Interpretation", l: "results/moderators.html#key-moderators-explained"},
+  {c: "Results", q: "How does personalization compare with advertising in general?", k: "compare advertising benchmark stronger table 9", a: "Personalization effects are 37% (behavior) to 179% (credibility) stronger than average advertising effects from Eisend & Tarrahi (2016).", s: "Reported · Reproduced", l: "results/integration.html#compared-with-advertising-in-general"},
+  {c: "Results", q: "Does personalization work by reducing negative reactions?", k: "mediation indirect path failure mechanism masem", a: "Barely. Only about 2.4–3.5% of the effect on success runs through persuasion failure.", s: "Reported · Calculated", l: "results/additional.html#does-personalization-work-through-failure"},
+  // ---- trust
+  {c: "Trust the results?", q: "Can the results be reproduced?", k: "reproduce reproducible replicate verify code", a: "Yes. Running the authors' R scripts on their data reproduces Tables 6, 7, 8 and 9 to the printed precision, apart from a few typos in the PDF.", s: "Reproduced", l: "reproducibility.html"},
+  {c: "Trust the results?", q: "Are there errors in the paper?", k: "errors typos mistakes discrepancies wrong", a: "Six misprints in Table 6 (e.g. satisfaction Q is 60.575, not 6.575), two dropped digits in Table 7 intercepts, a wrong n in a Table 8 header, and two sentences on p. 16 that describe moderator directions opposite to the coefficients. None changes a conclusion.", s: "Reproduced", l: "reproducibility.html#where-the-numbers-differ-and-why"},
+  {c: "Trust the results?", q: "What are the main limitations?", k: "limitations weaknesses caveats problems", a: "The authors note: fewer than 40% of studies report personalization level, many moderators couldn't be tested, and the design is correlational. On top of that: the J-curve models don't account for nesting, heterogeneity is extreme, and privacy cynicism wasn't measured.", s: "Reported · Interpretation", l: "limitations.html"},
+  {c: "Trust the results?", q: "Can I say personalization causes better attitudes?", k: "causal cause causation correlational", a: "For the average effect, many included studies are experiments, so the pooled effect rests partly on causal evidence. The moderator results are not causal: they compare studies, which can differ in many ways at once.", s: "Reported · Interpretation", l: "limitations.html"},
+  // ---- practice
+  {c: "Practice", q: "What should marketers do with this?", k: "marketers practical implications managers advice", a: "Personalize substantially or not at all, use data customers give you over name, location or browsing history, be open about data use, test across channels, and measure real behavior, not just intention.", s: "Reported · Interpretation", l: "applications.html"},
+  {c: "Practice", q: "Is using a customer's first name in an email a good idea?", k: "first name email subject line", a: "It's demographic personalization, which the meta-analysis links to weaker effects on average. A field study (Sahni et al., 2018) found name personalization raised opens, so it can help, but pair it with content based on stated interests.", s: "Reported · Interpretation", l: "applications.html#email-marketing"}
+]
+```
+
+```{ojs}
+//| echo: false
+viewof ask = Inputs.text({placeholder: "e.g. Does personalization increase sales?", width: 640, submit: "Ask"})
+```
+
+```{ojs}
+//| echo: false
+stop = new Set("a an the is are was were do does did of to in on for and or with what which who how why can i it this that be by at from about any there their they its".split(" "))
+tok = s => (s || "").toLowerCase().replace(/[^a-z0-9\-\s]/g, " ").split(/\s+/).filter(w => w.length > 1 && !stop.has(w))
+ranked = {
+  const qt = tok(ask);
+  if (!qt.length) return [];
+  return qa.map(d => {
+    const bag = tok(d.q + " " + d.k), body = tok(d.a);
+    let sc = 0;
+    for (const w of qt) {
+      if (bag.includes(w)) sc += 3;
+      else if (bag.some(b => b.startsWith(w.slice(0, 5)) && w.length > 4)) sc += 2;
+      if (body.includes(w)) sc += 1;
+    }
+    return {...d, sc};
+  }).filter(d => d.sc >= 3).sort((a, b) => b.sc - a.sc).slice(0, 3);
+}
+```
+
+```{ojs}
+//| echo: false
+{
+  if (!ask) return html`<p class="small">Ask a question above, or browse all ${qa.length} questions below.</p>`;
+  if (!ranked.length) return html`<div class="blk blk-warn"><div class="blk-title">No close match</div><p>Nothing in the question bank matches “${ask.replace(/</g, "&lt;")}”. Try other words, browse the questions below, or use the site search (top left).</p></div>`;
+  return html`${ranked.map((d, i) => html`<div class="blk ${i === 0 ? "blk-stats" : "blk-concept"}">
+    <div class="blk-title">${i === 0 ? "Best match" : "Also relevant"} · ${d.c}</div>
+    <p><strong>${d.q}</strong></p><p>${d.a}</p>
+    <p class="small">Source: ${d.s} · <a href="${d.l}">Read more →</a></p></div>`)}`;
+}
+```
+
+## Browse all questions
+
+```{ojs}
+//| echo: false
+html`${d3.groups(qa, d => d.c).map(([cat, items]) => html`<h3>${cat}</h3>${items.map(d => html`<details style="margin:.35rem 0;border:1px solid var(--c-line);border-radius:6px;padding:.45rem .8rem;background:var(--c-card)"><summary><strong>${d.q}</strong></summary><p style="margin:.5rem 0 .3rem">${d.a}</p><p class="small">Source: ${d.s} · <a href="${d.l}">Read more →</a></p></details>`)}`)}`
+```

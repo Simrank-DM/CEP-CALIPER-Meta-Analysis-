@@ -35,6 +35,8 @@ website:
     contents:
       - text: "1 · Overview"
         href: index.qmd
+      - text: "Ask anything"
+        href: ask.qmd
       - text: "2 · Concepts & expectations"
         href: concepts.qmd
       - text: "3 · Methodology"
@@ -67,7 +69,7 @@ website:
         contents:
           - glossary.qmd
   page-footer:
-    left: "Companion to Eisend, Niewiadomska & van Noort (2026), *Journal of Marketing*. Built by Simran Kaur for the CEP CALIPER project. Not affiliated with the authors."
+    left: "Companion to Eisend, Niewiadomska & van Noort (2026), *Journal of Marketing*. Built by Simran Kaur. Not affiliated with the authors."
     right: "Data: Harvard Dataverse [doi:10.7910/DVN/KJRWWM](https://doi.org/10.7910/DVN/KJRWWM)"
 
 format:

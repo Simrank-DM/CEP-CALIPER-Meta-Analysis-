@@ -2,7 +2,11 @@
 $font-family-sans-serif: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 $font-family-monospace: "JetBrains Mono", ui-monospace, monospace;
 $body-bg: #fbfbfa;
-$body-color: #1f2328;
+$body-color: #000000;
+$headings-color: #000000;
+$sidebar-fg: #000000;
+$toc-color: #000000;
+$text-muted: #000000;
 $primary: #1d4ed8;
 $link-color: #1d4ed8;
 $headings-font-weight: 700;
@@ -19,5 +23,13 @@ $table-border-color: #e3e3df;
   --c-data: #15803d;    --c-data-bg: #eef8f1;
   --c-stats: #0f766e;   --c-stats-bg: #ecf8f6;
   --c-warn: #c2410c;    --c-warn-bg: #fff3ec;
-  --c-muted: #5b6168;   --c-line: #e3e3df; --c-card: #ffffff;
+  --c-muted: #000000;   --c-line: #e3e3df; --c-card: #ffffff;
 }
+
+/* Light mode: all reading text in pure black. Links stay blue so they're findable. */
+body, p, li, td, th, dt, dd, summary, figcaption, .figure-caption, .subtitle, .lead, .small, .note,
+.quarto-title-meta, .sidebar-item-text, .sidebar nav[role="doc-toc"] a, #TOC a, .nav-link,
+.breadcrumb, .breadcrumb-item, .menu-text, .page-footer, .nav-footer, .crosslinks,
+.observablehq, .observablehq table, form label, .levels summary .tag, .kpi .l, .blk { color: #000 !important; }
+.sidebar-item-text.active, #TOC a.active { font-weight: 600; }
+.quarto-figure figcaption, .mermaid + p { color: #000 !important; }

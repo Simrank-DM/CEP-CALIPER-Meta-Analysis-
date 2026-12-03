@@ -8,7 +8,7 @@ using the authors' replication packet on Harvard Dataverse ([doi:10.7910/DVN/KJR
 
 **Live site:** https://simrank-dm.github.io/CEP-CALIPER-Meta-Analysis-/personalization-in-marketing/
 
-Built by Simran Kaur for the CEP CALIPER capstone (MSDM Group 8, Cal Poly Pomona). Not affiliated with the paper's authors.
+Built by Simran Kaur. Not affiliated with the paper's authors.
 
 ## What's inside
 
@@ -17,7 +17,7 @@ Built by Simran Kaur for the CEP CALIPER capstone (MSDM Group 8, Cal Poly Pomona
 | 1 | `index.qmd` | Overview, headline numbers, "understand this paper in 5 minutes" |
 | 2 | `concepts.qmd` | Framework diagram, concepts and theories, five paradox models, expectations vs. results |
 | 3 | `methods.qmd` | Research pipeline flowchart and step-by-step method |
-| 4 | `studies.qmd` | Searchable explorer: paper → dataset → effect size |
+| 4 | `studies.qmd` | Searchable explorer: paper → dataset → effect size, with summary bullets for every study |
 | 5 | `results/*.qmd` | Forest plot, moderator coefficient plot and heatmap, J-curve, funnel plots, mediation, robustness |
 | 6 | `dataverse.qmd`, `coding.qmd`, `explorer.qmd`, `reconciliation.qmd` | Repository, data dictionary, coding handbook, raw-data explorer with CSV export, sample reconciliation and data quality |
 | 7 | `effect-sizes.qmd` | Effect-size primer and calculator |
@@ -25,6 +25,7 @@ Built by Simran Kaur for the CEP CALIPER capstone (MSDM Group 8, Cal Poly Pomona
 | 9 | `applications.qmd` | Marketing applications, kept separate from the findings |
 | 10 | `limitations.qmd` | Authors' limitations and independent observations |
 | 11 | `library.qmd`, `glossary.qmd` | Sources, BibTeX/RIS, included studies, glossary |
+| — | `ask.qmd` | Ask anything: searchable bank of answered questions about the paper |
 
 Every number on the site carries a provenance label: Reported, Dataverse, Reproduced, Calculated, Interpretation, Not reported, or Unable to verify.
 
@@ -82,7 +83,7 @@ To deploy somewhere else (Netlify, Cloudflare Pages), run `quarto render` and pu
 
 ## Data and licensing
 
-- The Dataverse files are redistributed in `data/raw/` for reproducibility. The CEP project plan lists the dataset as CC0; confirm on the [Dataverse page](https://doi.org/10.7910/DVN/KJRWWM) before reuse.
+- The Dataverse files are redistributed in `data/raw/` for reproducibility. Check the license on the [Dataverse page](https://doi.org/10.7910/DVN/KJRWWM) before reuse.
 - The article PDF is **not** included (publisher copyright). Cite and link it instead.
 - Site code and text: MIT.
 
