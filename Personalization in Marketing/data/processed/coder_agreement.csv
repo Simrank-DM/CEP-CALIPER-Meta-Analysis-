@@ -1,0 +1,20 @@
+variable,coder1,coder2,n_both_coded,pct_disagree,kappa_independent
+DV (outcome category),DVcoder1,DVcoder2,1712,14.0,0.851
+Demographic,demographic1,demographic2,1597,9.5,0.793
+Psychographic,psychographic1,psychographic2,1597,11.6,0.752
+Socioeconomic,socioeconomic1,socioeconomic2,1589,2.4,0.803
+Geographic,geographic1,geographic2,1588,4.6,0.77
+Behavioral,behavioral1,behavioral2,1589,5.6,0.869
+Implicit/explicit,personalizationexplicity1DUMMY,personalizationexplicity2DUMMY,1418,16.9,0.671
+Service vs goods,servicegoods1,servicegoods2,1259,1.8,0.963
+Brand type,brandtype1,brandtype2,2088,10.5,0.856
+Nonprofit,nonprofit1,nonprofit2,1622,7.3,0.834
+Contractual,contractual1,contractual2,1516,12.3,0.771
+Data public,datapublic1,datapublic2,1659,6.2,0.881
+Channel,channel1Coded,channel2Coded,1592,13.8,0.827
+Online,online1,online2,1655,2.9,0.802
+Ad public,adpublic1,adpublic2,1621,2.0,0.947
+Actual vs imaginary stimulus,imaginarystimulus1DUMMY,imaginarystimulus2DUMMY,1731,5.8,0.74
+Active indication,indicationagent1DUMMY,indicationagent2DUMMY,1496,12.6,0.72
+Prior interaction,previousinteract1,previousinteract2,1659,15.4,0.763
+Overt retrieval,overtretrieval1,overtretrieval2,1620,9.3,0.78

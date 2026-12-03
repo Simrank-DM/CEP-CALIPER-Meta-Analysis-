@@ -1,0 +1,130 @@
+---
+title: "Marketing applications"
+subtitle: "Turning the findings into decisions, kept separate from the evidence"
+---
+
+::: {.blk .blk-warn}
+::: {.blk-title}
+Two kinds of content on this page
+:::
+**Finding** boxes restate what the meta-analysis found [Reported]{.src .src-rep}. **In practice** boxes are this site's suggestions for applying it [Interpretation]{.src .src-int}. **Real-world evidence** cites outside sources, which are *not* part of the paper.
+:::
+
+## From findings to a decision
+
+```{mermaid}
+%%| fig-cap: "A decision path built from the paper's findings. [Interpretation]"
+flowchart TD
+  A["Planning a personalized message"] --> B{"Can you personalize<br/>deeply and usefully?"}
+  B -- "No, only a token touch" --> C["Keep it light or generic.<br/>The moderate middle performs worst"]
+  B -- Yes --> D{"What data?"}
+  D -- "Name, age, location,<br/>browsing history only" --> E["Expect weaker effects<br/>and more pushback"]
+  D -- "Interests, values, preferences<br/>the customer shared" --> F["Strongest expected effects"]
+  E --> G["Add data the customer<br/>gives you (quiz, preferences)"]
+  F --> H{"Is data use visible?"}
+  G --> H
+  H -- "Collected covertly" --> I["Disclose it.<br/>Overt collection lowers failure"]
+  H -- "Disclosed" --> J["Test high vs. moderate<br/>levels with an A/B test"]
+  I --> J
+  J --> K["Measure real behavior,<br/>not only intention"]
+  classDef q fill:#eef3ff,stroke:#1d4ed8,color:#1f2328;
+  classDef g fill:#ecf8f6,stroke:#0f766e,color:#1f2328;
+  classDef w fill:#fff3ec,stroke:#c2410c,color:#1f2328;
+  class A,B,D,H q; class F,J,K g; class C,E,G,I w;
+```
+
+## By marketing area
+
+### Personalized advertising
+
+::: {.blk .blk-stats}
+::: {.blk-title}
+Finding
+:::
+Personalization lifts attitude toward the ad (r = .167) and toward advertising in general (r = .352), with no significant rise in intrusiveness (r = −.007) or privacy concerns (r = .059). Real ads give smaller effects than imagined ones (B = −.187).
+:::
+**In practice.** Plan with conservative numbers. Lab and survey studies, especially imagined scenarios, overstate what a live campaign will see.
+
+### Email marketing
+
+::: {.blk .blk-stats}
+::: {.blk-title}
+Finding
+:::
+Channel didn't moderate effects: social media, online and public display were all nonsignificant. Demographic data, which includes using someone's name, weakens effects (B = −.155).
+:::
+**In practice.** A first-name subject line is the most common "personalization", and it's exactly the weak, demographic kind. Pair it with content chosen from the reader's stated interests.
+
+**Real-world evidence.** In a field experiment, Sahni, Wheeler and Chintagunta (2018, *Marketing Science*) found that adding the recipient's name to email subject lines raised open rates, even though the name carried no new information. The meta-analysis includes this kind of study but finds name-based personalization weaker *on average*.
+
+### E-commerce recommendations
+
+::: {.blk .blk-warn}
+::: {.blk-title}
+Scope note
+:::
+Recommender-system mechanics are outside the paper's scope (p. 23). Findings apply to the *message*, such as how a recommendation is framed and addressed, not to the algorithm that picks products.
+:::
+**In practice.** "Because you liked X" framing uses behavioral data, which the paper links to weaker effects and more failure. Framing that refers back to stated preferences ("You told us you prefer…") uses data the customer actively provided, which is linked to stronger effects (B = .082).
+
+### Social media marketing
+
+::: {.blk .blk-stats}
+::: {.blk-title}
+Finding
+:::
+Social media didn't significantly change effect sizes (B = .059, p = .100), even though managers mostly personalize on social and email (Table 10).
+:::
+**In practice.** Don't assume social is where personalization pays. Spread tests across channels.
+
+### CRM and loyalty
+
+::: {.blk .blk-stats}
+::: {.blk-title}
+Finding
+:::
+Some of the largest effects are on relationship outcomes: loyalty (r = .430), credibility (.513), trust (.225) and word of mouth (.376).
+:::
+**In practice.** Personalization is a retention lever as much as an acquisition one. It fits naturally into CRM journeys where customers have shared preferences.
+
+### AI-driven personalization
+
+**In practice.** Generative AI makes high, individual-level personalization cheap, which pushes campaigns toward the high end of the J-curve, where the paper finds the strongest effects. The authors flag AI, immersive media and biometric data as open questions (p. 23). Those are also the data types most likely to feel invasive, so the J-curve shouldn't be extrapolated beyond the data [Interpretation]{.src .src-int}.
+
+### Privacy and consumer trust
+
+::: {.blk .blk-stats}
+::: {.blk-title}
+Finding
+:::
+Overt data collection reduced persuasion failure (B = −.212, p = .006). Public-source data increased it (B = +.331, p = .008).
+:::
+
+**Real-world evidence.** Kim, Barasz and John (2019, *Journal of Consumer Research*) showed that ad transparency can help or hurt: disclosing acceptable data flows on a trusted platform improved ad performance, while revealing unacceptable flows such as cross-website tracking reduced it. Their *Harvard Business Review* piece "Ads That Don't Overstep" (2018) turns this into guidelines for marketers.
+
+**Regulation.** The European Data Protection Board's urgent binding decision of October 27, 2023 instructed the Irish regulator to ban Meta from processing personal data for behavioral advertising on the legal bases of contract and legitimate interest across the EEA. The paper cites this as a constraint on future personalization (p. 23).
+
+### Consumer behavior and digital strategy
+
+**Real-world evidence.** McKinsey's *Next in Personalization 2021* survey reports that 71% of consumers expect personalized interactions and 76% get frustrated when they don't get them, and that companies that excel at personalization generate 40% more revenue from those activities than average players. That's an industry survey, not peer-reviewed evidence, but it agrees with the paper's main finding that personalization pays.
+
+**Real-world evidence.** Matz, Kosinski, Nave and Stillwell (2017, *PNAS*) matched ad appeals to personality inferred from Facebook likes and found higher clicks and purchases. That is the psychographic route the paper's authors favor. It's also an example of *implicit*, inferred data, which the meta-analysis links to weaker effects on average, a tension worth noticing.
+
+## One-page summary for a manager
+
+| Do | Avoid |
+|---|---|
+| Personalize substantially or keep it generic | Token personalization in the "creepy middle" |
+| Use preferences and interests customers give you | Relying only on name, location or browsing history |
+| Tell people how data is used | Covert collection and scraped public data |
+| Test across channels | Assuming social or email is special |
+| Track actual behavior and loyalty | Treating intention lifts as sales lifts |
+
+## Sources outside the paper
+
+- Kim, T., Barasz, K., & John, L. K. (2019). Why am I seeing this ad? The effect of ad transparency on ad effectiveness. *Journal of Consumer Research, 45*(5), 906–932. <https://doi.org/10.1093/jcr/ucy039>
+- John, L. K., Kim, T., & Barasz, K. (2018). Ads that don't overstep. *Harvard Business Review, 96*(1), 62–69.
+- McKinsey & Company (2021). The value of getting personalization right—or wrong—is multiplying. <https://www.mckinsey.com/capabilities/growth-marketing-and-sales/our-insights/the-value-of-getting-personalization-right-or-wrong-is-multiplying>
+- European Data Protection Board (2023). EDPB urgent binding decision on processing of personal data for behavioural advertising by Meta. <https://edpb.europa.eu/news/news/2023/edpb-urgent-binding-decision-processing-personal-data-behavioural-advertising-meta_en>
+- Matz, S. C., Kosinski, M., Nave, G., & Stillwell, D. J. (2017). Psychological targeting as an effective approach to digital mass persuasion. *PNAS, 114*(48), 12714–12719.
+- Sahni, N. S., Wheeler, S. C., & Chintagunta, P. (2018). Personalization in email marketing: The role of noninformative advertising content. *Marketing Science, 37*(2), 236–258.

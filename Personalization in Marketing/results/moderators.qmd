@@ -1,0 +1,149 @@
+---
+title: "Moderator effects"
+subtitle: "Table 7: what makes personalization work better or worse"
+---
+
+```{ojs}
+//| echo: false
+t7 = FileAttachment("../data/reported/table7_metaregression.csv").csv({typed: false})
+n = s => +String(s).replace("−", "-")
+modelKeys = ({"Persuasion success": "success", "Attitudes & behavior": "attbeh", "Attitudes": "att", "Behavior": "beh", "Persuasion failure": "fail"})
+```
+
+## Coefficient plot
+
+Pick an outcome family. Each bar is one moderator's coefficient (B) with its 95% confidence interval (B ± 1.96 × SE). Bars to the right of zero mean the moderator *increases* the personalization effect. Filled dots are significant at p < .05.
+
+```{ojs}
+//| echo: false
+viewof model = Inputs.radio(Object.keys(modelKeys), {label: "Outcome family", value: "Persuasion success"})
+```
+
+```{ojs}
+//| echo: false
+coefs = {
+  const k = modelKeys[model];
+  return t7.filter(d => d.moderator !== "Intercept" && !["Gender", "Age", "Year"].includes(d.moderator)).map(d => {
+    const b = n(d[k + "_b"]), se = n(d[k + "_se"]), p = n(d[k + "_p"]);
+    return {moderator: d.moderator, element: d.element, b, se, p, lo: b - 1.96 * se, hi: b + 1.96 * se, sig: p < .05};
+  });
+}
+Plot.plot({
+  height: 26 * coefs.length + 70, marginLeft: 170, marginRight: 40, grid: true,
+  x: {label: `B (change in r) for ${model} →`, domain: [-0.7, 0.7]},
+  y: {domain: coefs.map(d => d.moderator), label: null},
+  color: {domain: ["Message", "Source", "Channel", "Receiver", "Context", "Control"], range: ["#1d4ed8", "#6d28d9", "#0f766e", "#8a8f96", "#c2410c", "#555"], legend: true},
+  marks: [
+    Plot.ruleX([0], {stroke: "#888", strokeDasharray: "4,3"}),
+    Plot.ruleY(coefs, {y: "moderator", x1: "lo", x2: "hi", stroke: "element", strokeWidth: 2}),
+    Plot.dot(coefs, {y: "moderator", x: "b", stroke: "element", fill: d => d.sig ? d.element : "white", r: 5, strokeWidth: 2,
+      channels: {element: "element"}, tip: true, title: d => `${d.moderator}\nB = ${d.b.toFixed(3)} (SE ${d.se.toFixed(3)}), p = ${d.p.toFixed(3)}`})
+  ]
+})
+```
+
+<p class="small">Source: Table 7, p. 17 [Reported]{.src .src-rep}. All 120 moderator coefficients were reproduced exactly from <code>personalization-metareg.R</code> [Reproduced]{.src .src-repro}. Gender, age (per year) and year are left off the chart because they sit on a different scale; see the table below. Confidence intervals are computed here as B ± 1.96 SE [Calculated]{.src .src-calc}.</p>
+
+## Heatmap across all five models
+
+Read across a row to see whether a moderator behaves the same way for every outcome. Color shows direction and size; the number is B; an asterisk means p < .05.
+
+```{ojs}
+//| echo: false
+heat = t7.filter(d => d.moderator !== "Intercept").flatMap(d => Object.entries(modelKeys).map(([lab, k]) => ({moderator: d.moderator, model: lab, b: n(d[k + "_b"]), p: n(d[k + "_p"])})))
+Plot.plot({
+  height: 26 * 24 + 80, marginLeft: 170, marginBottom: 60, padding: 0.05,
+  x: {label: null, domain: Object.keys(modelKeys), tickRotate: -20}, y: {label: null, domain: t7.filter(d => d.moderator !== "Intercept").map(d => d.moderator)},
+  color: {type: "diverging", scheme: "BrBG", domain: [-0.35, 0.35], legend: true, label: "B"},
+  marks: [
+    Plot.cell(heat, {x: "model", y: "moderator", fill: "b", tip: true, title: d => `${d.moderator} → ${d.model}\nB = ${d.b}, p = ${d.p}`}),
+    Plot.text(heat, {x: "model", y: "moderator", text: d => `${d.b.toFixed(2)}${d.p < .05 ? "*" : ""}`, fontSize: 10, fill: d => Math.abs(d.b) > 0.2 ? "white" : "black"})
+  ]
+})
+```
+
+<p class="small">Source: Table 7 [Reported]{.src .src-rep}. For persuasion failure, a positive B means *more* negative reactions.</p>
+
+## Key moderators explained
+
+::: {.levels}
+<details open><summary><span class="tag">Message</span>Type of data used for personalization</summary>
+
+**Simple.** Personalizing with someone's name, age, location or browsing history works noticeably less well, and draws more pushback, than the other kinds of personalization in the sample.
+
+**Academic.** Demographic (B = −.155), geographic (−.154) and behavioral data (−.117) all reduce success effects and raise failure effects (+.139, +.321, +.208), consistent with the persuasion knowledge model: these data types are easy to spot, so consumers recognize the tactic. The authors read the pattern as support for self-congruence, with data tied to the self-concept doing better (p. 21).
+
+**Technical.** Each data type is a 0/1 dummy entered together with the others, so each B compares effects *with* that data type against effects *without* it, holding the other moderators constant. A study can use several types at once. Psychographic (+.012, p = .736) and socioeconomic (−.051, p = .518) are not significant. The claim that they "outperform" therefore rests on the other three being significantly weaker, not on a significant positive coefficient [Interpretation]{.src .src-int}.
+</details>
+
+<details><summary><span class="tag">Message</span>Implicit data and public data</summary>
+
+**Simple.** Guessing what people want from indirect clues works less well than using what they told you. Using publicly scraped data (like social profiles) raises negative reactions.
+
+**Academic.** Implicit data lowers success (B = −.096, p = .022), consistent with inferred assumptions being error-prone (p. 7). Public data raises failure (B = +.331, p = .008) but doesn't change success.
+
+**Technical.** Watch the wording on p. 16, which says public data "reduces the negative effect on persuasion failure". The coefficient is positive in a model where higher values mean *more* failure. Table 10's advice to shift from public to private data matches the coefficient, not that sentence [Interpretation]{.src .src-int}.
+</details>
+
+<details><summary><span class="tag">Context</span>Real versus imagined ads</summary>
+
+**Simple.** Studies that ask people to *imagine* a personalized ad find bigger effects than studies that show a real one.
+
+**Academic.** Actual stimuli reduce effects across all four success models (success B = −.187, p < .001). Construal-level theory predicted this: imagined ads feel closer and more personally relevant (p. 9). It also warns that lab scenarios may overstate real-world effects.
+
+**Technical.** The coding is `IMAGINARYSTIMULUS_DUMMY` (1 = actual exposure, 0 = imaginary, general or no stimulus), so the "imaginary" group also includes surveys with no stimulus at all [Dataverse]{.src .src-dv}.
+</details>
+
+<details><summary><span class="tag">Context</span>Consumers providing their own data</summary>
+
+**Simple.** When people choose to hand over their information (a quiz, a preference form), personalization works better.
+
+**Academic.** Active indication increases success effects (B = .082, p = .031), in line with perceived control (Kim, Barasz & John, 2019).
+
+**Technical.** Significant for success and attitudes & behavior; marginal for behavior (p = .079); not significant for attitudes or failure.
+</details>
+
+<details><summary><span class="tag">Context</span>Overt data collection (transparency)</summary>
+
+**Simple.** Telling people their data is being collected doesn't change how persuasive the message is, but it does reduce negative reactions.
+
+**Technical.** Overt retrieval: success B = .023 (ns); failure B = −.212 (p = .006). A negative coefficient on failure means *fewer* negative reactions. The text on p. 16 says overt retrieval "amplifies the negative effect on persuasion failure", which reads the other way. Table 10 ("transparency enhances effectiveness") matches the coefficient [Interpretation]{.src .src-int}.
+</details>
+
+<details><summary><span class="tag">Source</span>Services and nonprofits</summary>
+
+**Simple.** Personalization helps nonprofits less, especially for behavior like donating. Service ads get slightly smaller attitude boosts.
+
+**Technical.** Nonprofit: behavior B = −.152 (p = .033), success −.129 (p = .051). Service: attitudes −.102 (p = .024), which is the opposite of the expected direction.
+</details>
+
+<details><summary><span class="tag">Control</span>Year and unpublished studies</summary>
+
+**Simple.** Newer studies and unpublished studies find smaller effects.
+
+**Technical.** Year: attitudes B = −.012 per year (p = .014). Unpublished: success B = −.103 (p = .048), attitudes −.171 (p = .011). The variable in the file is named `PUBLISHED` but coded 1 = unpublished (89 effects), matching Table 5 [Dataverse]{.src .src-dv}. The unpublished gap is a common sign of publication bias.
+</details>
+:::
+
+## Full table
+
+```{ojs}
+//| echo: false
+Inputs.table(t7, {rows: 26, layout: "auto",
+  header: {moderator: "Moderator", element: "Element", success_b: "Success B", success_p: "p", attbeh_b: "Att&Beh B", attbeh_p: "p", att_b: "Attitudes B", att_p: "p", beh_b: "Behavior B", beh_p: "p", fail_b: "Failure B", fail_p: "p"},
+  columns: ["moderator", "element", "success_b", "success_p", "attbeh_b", "attbeh_p", "att_b", "att_p", "beh_b", "beh_p", "fail_b", "fail_p"]})
+```
+
+| Model statistic | Success | Att. & behavior | Attitudes | Behavior | Failure |
+|---|---|---|---|---|---|
+| Effect sizes / datasets | 937 / 244 | 685 / 227 | 333 / 145 | 352 / 152 | 188 / 93 |
+| Estimation | REML | REML | ML | ML | ML |
+| σ² within / τ² between | .053 / .026 | .055 / .027 | .040 / .020 | .078 / .007 | .035 / .027 |
+| Q moderators (df = 24) | 168.43 | 126.25 | 121.93 | 69.24 | 59.96 |
+| Max VIF | 2.647 | 2.693 | 3.355 | 2.787 | 4.744 |
+
+Reported in Table 7 [Reported]{.src .src-rep}; all reproduced to rounding [Reproduced]{.src .src-repro}. The PDF prints the attitudes & behavior intercept as 1.972 and the attitudes intercept SE as 1.053; the code gives 10.972 and 10.053. The intercepts are large because publication year enters uncentered.
+
+::: {.crosslinks}
+Related: [Expectations vs. results](../concepts.qmd#expectations-and-what-happened) · [Coding framework](../coding.qmd) · [Robustness](additional.qmd#robustness-checks)
+:::

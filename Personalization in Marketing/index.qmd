@@ -1,0 +1,176 @@
+---
+title: "Personalization in Marketing Communication"
+subtitle: "An interactive companion to Eisend, Niewiadomska & van Noort (2026), *Journal of Marketing*"
+toc: true
+---
+
+::: {.lead}
+This site walks through one meta-analysis end to end: the question, the theory, how 229 papers became 1,536 effect sizes, what the models found, and whether the published numbers can be rebuilt from the authors' own data and code. They can, almost exactly.
+:::
+
+::: {.blk .blk-data}
+::: {.blk-title}
+How to read the labels
+:::
+Every number on this site carries a source label.
+[Reported]{.src .src-rep} is printed in the paper.
+[Dataverse]{.src .src-dv} is counted directly from the replication files.
+[Reproduced]{.src .src-repro} came from rerunning the authors' R code here.
+[Calculated]{.src .src-calc} is a new calculation by this site.
+[Interpretation]{.src .src-int} is an explanation, not a finding.
+[Not reported]{.src .src-nr} and [Unable to verify]{.src .src-uv} mark gaps.
+:::
+
+## The paper
+
+Eisend, M., Niewiadomska, D., & van Noort, G. (2026). Personalization in marketing communication: A meta-analysis. *Journal of Marketing*, advance online publication. <https://doi.org/10.1177/00222429261460888>
+
+| | |
+|---|---|
+| Authors | Martin Eisend (University of Vienna), Dominika Niewiadomska (European University Viadrina), Guda van Noort (University of Amsterdam) |
+| Journal | *Journal of Marketing* (SAGE), pp. 1–27 |
+| Received / accepted | November 14, 2023 / May 29, 2026 |
+| Editors | Coeditor Cait Lamberton; Associate Editor Martin Mende |
+| Funding | German Research Foundation (DFG), grant EI 508/20-1 |
+| Data | Harvard Dataverse, [doi:10.7910/DVN/KJRWWM](https://doi.org/10.7910/DVN/KJRWWM) |
+| Keywords | personalization, personalization privacy paradox, persuasion, meta-analysis |
+
+## Headline numbers
+
+::: {.kpis}
+::: {.kpi}
+::: {.v}
+1,536
+:::
+::: {.l}
+effect sizes analyzed
+:::
+::: {.s}
+[Reported]{.src .src-rep} [Dataverse]{.src .src-dv}
+:::
+:::
+::: {.kpi}
+::: {.v}
+290
+:::
+::: {.l}
+studies (datasets)
+:::
+::: {.s}
+[Reported]{.src .src-rep}
+:::
+:::
+::: {.kpi}
+::: {.v}
+229
+:::
+::: {.l}
+papers
+:::
+::: {.s}
+[Reported]{.src .src-rep}
+:::
+:::
+::: {.kpi}
+::: {.v}
+r = .231
+:::
+::: {.l}
+effect on persuasion success (937 effects)
+:::
+::: {.s}
+[Reported]{.src .src-rep} [Reproduced .230]{.src .src-repro}
+:::
+:::
+::: {.kpi}
+::: {.v}
+r = .024
+:::
+::: {.l}
+effect on persuasion failure, not significant (188 effects)
+:::
+::: {.s}
+[Reported]{.src .src-rep} [Reproduced]{.src .src-repro}
+:::
+:::
+::: {.kpi}
+::: {.v}
+2,452
+:::
+::: {.l}
+rows in the raw coding file, before exclusions
+:::
+::: {.s}
+[Dataverse]{.src .src-dv}
+:::
+:::
+:::
+
+::: {.blk .blk-warn}
+::: {.blk-title}
+Counts don't line up perfectly
+:::
+The paper says 290 studies from 229 papers. In the released file, the rows kept for analysis (`exclude == 0`) carry 289 distinct dataset IDs and 223 distinct paper IDs [Dataverse]{.src .src-dv}. The effect-size count (1,536) matches exactly. The study and paper gaps probably come from how the authors merged duplicate reports (for example a thesis and the journal article from the same data), but the file doesn't say, so this stays [Unable to verify]{.src .src-uv}. Full detail on the [sample reconciliation](reconciliation.qmd) page.
+:::
+
+## Understand this paper in 5 minutes
+
+**The tension.** Personalized marketing (a name in an email, an ad based on your browsing, a recommendation that fits your taste) should feel more relevant, and relevance persuades. But it also reminds people that a company knows things about them, which can trigger privacy worries and push them away. Researchers call this the *personalization paradox*.
+
+**The problem.** Single studies disagree. Some find personalization lifts clicks and sales, others find backlash, and some find nothing. Nobody had pooled them to see which effect wins on average, when, and whether "too much" personalization really backfires.
+
+**What they did.** The authors collected every study they could find (published or not, up to 2024) that compared personalized with non-personalized marketing messages, or measured how personalized a message felt. They converted each result into a correlation, giving 1,536 effect sizes from 290 studies. Then they averaged them with a multilevel model and tested 24 possible moderators.
+
+**Finding 1: it works, and backlash is small.** Personalization reliably improves outcomes marketers want, such as attitudes, intentions, trust, credibility, loyalty and word of mouth (average r = .231). Its effect on negative reactions like privacy concerns or intrusiveness is close to zero (r = .024, not significant). Compared with advertising effects in general, personalization effects are 37% to 179% stronger.
+
+**Finding 2: the data you use matters.** Personalizing on demographic, geographic or behavioral data (name, location, browsing history) produces weaker effects and more negative reactions than other data. The authors argue that data closer to who people are, such as interests, values and personality, works better. Letting consumers actively provide their own data helps. Effects found with imagined ads are stronger than with real ads, and newer studies find smaller effects.
+
+**Finding 3: the paradox has a different shape.** The popular idea is an inverted U: some personalization helps, too much backfires. The data show the opposite. Effects are weakest at *moderate* personalization and strongest at the high end, a J-shape. The authors' explanation is *privacy cynicism*: people who assume their data is collected anyway stop resisting.
+
+**What it means for marketers.** Personalize properly or not at all. Half-measures look creepy without being useful. Favor data people give you willingly, be transparent about data use, and don't assume one channel is better than another.
+
+**What to keep in mind.** These are correlational patterns across studies, not causal proof for any single moderator. Fewer than 40% of studies reported how personalized the message felt, so the J-shape rests on a subset. Several moderator results described as "more effective" are relative comparisons, not significant positive effects on their own. See [limitations](limitations.qmd).
+
+## Background and problem
+
+Personalization means treating each recipient as an "audience of one," tailoring content to individual preferences or characteristics (Huh & Malthouse, 2020; Kalyanaraman & Sundar, 2006, cited on p. 1). Digital technology made it cheap to do at scale through emails, targeted social ads and website banners [Reported]{.src .src-rep}.
+
+The catch is that the same data that makes a message relevant can feel intrusive. Prior studies report persuasion success, such as less ad avoidance and higher click-through, sales and responses (Baek & Morimoto, 2012; Sahni, Wheeler & Chintagunta, 2018). They also report persuasion failure, such as privacy concerns and defensive reactions (Goldfarb & Tucker, 2011; Tucker, 2014) [Reported]{.src .src-rep}. Some backfire effects come with no explanation of why (p. 2).
+
+## Research gap
+
+Two earlier meta-analyses studied the *privacy* paradox (privacy concerns versus protective behavior), not the *personalization* paradox (benefits versus costs of personalization). Three others used personalization as one antecedent among many and never looked at privacy concerns. None tested the competing shapes of the paradox (Table 1, p. 3) [Reported]{.src .src-rep}. So there was no generalizable answer to whether, when, and how strongly personalization pays off.
+
+## Objectives and research questions
+
+The paper does not number its research questions. The three aims below are paraphrased from its stated contributions (p. 2) [Interpretation]{.src .src-int}:
+
+1. **Overall effect.** Does personalization lead more to persuasion success or to persuasion failure, and how large are the effects?
+2. **Boundary conditions.** Which message, source, channel, receiver and context factors change the size of those effects? (24 moderators)
+3. **Shape of the paradox.** As personalization increases, do effects rise steadily, cancel out, peak and fall (inverted U), or dip and then rise (J-shape)?
+
+## Main contributions
+
+| Contribution | What the paper claims | Where |
+|---|---|---|
+| Up-to-date synthesis | Strong success effects, weak and nonsignificant failure effects; 35%–180% stronger than general advertising effects | pp. 2, 16; Table 9 |
+| Moderators | Demographic, geographic and behavioral data are less effective than data tied to the self-concept; message and context factors matter, channel and receiver don't | pp. 2, 16; Table 7 |
+| Revised paradox model | A J-shaped pattern rather than an inverted U, linked to privacy cynicism | pp. 2, 16, 21; Figure 4 |
+
+[Reported]{.src .src-rep}
+
+## Managerial implications in one table
+
+| Question | What managers believe (survey, n = 198) | What the meta-analysis finds |
+|---|---|---|
+| Does personalization work? | Two-thirds expect positive effects | Strong effects, minimal downside |
+| Which data? | Mostly use demographic, geographic, behavioral | Psychographic and socioeconomic outperform; explicit and private data better |
+| Transparency? | Valued but underused | Associated with less backlash |
+| Channel? | Mostly social media and email | Channel made no significant difference |
+| How much personalization? | Often moderate, believe high is best | High beats moderate; avoid the middle |
+
+Source: Table 10, p. 22 [Reported]{.src .src-rep}. The survey's raw data is in the Dataverse packet (`manager-survey.sav`), but no analysis script is released, so the survey results are not reproduced here.
+
+::: {.crosslinks}
+Next: [Concepts & expectations](concepts.qmd) · [Methodology](methods.qmd) · [Results](results/index.qmd) · [Reproducibility](reproducibility.qmd)
+:::

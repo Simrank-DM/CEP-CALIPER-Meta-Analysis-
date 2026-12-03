@@ -1,0 +1,44 @@
+variable,label,n_nonmissing,value_labels
+exclude,variable not persuasion success/failure,270,{}
+IDES,ID effect size,270,{}
+IDD,ID data set,270,{}
+IDP,ID paper,270,{}
+ESW,,267,{}
+VAR,,267,{}
+ES_RAW,,270,{}
+VAR_RAW,,270,{}
+PERSUASIONSUCCESS,DVS = PERSUASIONSUCCESS,263,{}
+PERSUASIONFAILURE,DVS = PERSUASIONFAILURE,267,{}
+ATTITUDESBEHAVIOR,DVS = ATTITUDESBEHAVIOR,263,{}
+ATTITUDES,DVS = ATTITUDES,263,{}
+BEHAVIORCAT,DVS = BEHAVIORCAT,263,{}
+V1,PERSUASIONSUCCESS variable categories,270,"{""1.0"": ""attitude toward the ad"", ""2.0"": ""attitude toward advertised behavior"", ""3.0"": ""attitude toward advertising"", ""4.0"": ""attitude toward the brand"", ""5.0"": ""attitude toward company"", ""6.0"": ""attitude toward medium"", ""7.0"": ""attitude toward product"", ""8.0"": ""affect, positive"", ""9.0"": ""affect, negative"", ""10.0"": ""arousal"", ""11.0"": ""attention"", ""12.0"": ""avoidance"", ""13.0"": ""cognitions, positive"", ""14.0"": ""cognitions, negative"", ""15.0"": ""control"", ""16.0"": ""credibility"", ""17.0"": ""disclosure"", ""18.0"": ""ease of use"", ""19.0"": ""expectation"", ""20.0"": ""experience"", ""21.0"": ""innovativeness"", ""22.0"": ""involvement"", ""23.0"": ""interactivity"", ""24.0"": ""intrusiveness"", ""25.0"": ""knowledge"", ""26.0"": ""loyalty"", ""27.0"": ""novelty"", ""28.0"": ""personalization"", ""29.0"": ""privacy concerns"", ""30.0"": ""purchase/behavioral intentions"", ""31.0"": ""purchase/behavior"", ""32.0"": ""recall"", ""33.0"": ""recognition"", ""34.0"": ""risk"", ""35.0"": ""satisfaction"", ""36.0"": ""self"", ""37.0"": ""social"", ""38.0"": ""suspicion"", ""39.0"": ""trust"", ""40.0"": ""usefulness"", ""41.0"": ""value"", ""42.0"": ""word of mouth"", ""43.0"": ""motivation"", ""50.0"": ""OTHER""}"
+V2,PERSUASIONFAILURE variable categories,270,"{""1.0"": ""attitude toward the ad"", ""2.0"": ""attitude toward advertised behavior"", ""3.0"": ""attitude toward advertising"", ""4.0"": ""attitude toward the brand"", ""5.0"": ""attitude toward company"", ""6.0"": ""attitude toward medium"", ""7.0"": ""attitude toward product"", ""8.0"": ""affect, positive"", ""9.0"": ""affect, negative"", ""10.0"": ""arousal"", ""11.0"": ""attention"", ""12.0"": ""avoidance"", ""13.0"": ""cognitions, positive"", ""14.0"": ""cognitions, negative"", ""15.0"": ""control"", ""16.0"": ""credibility"", ""17.0"": ""disclosure"", ""18.0"": ""ease of use"", ""19.0"": ""expectation"", ""20.0"": ""experience"", ""21.0"": ""innovativeness"", ""22.0"": ""involvement"", ""23.0"": ""interactivity"", ""24.0"": ""intrusiveness"", ""25.0"": ""knowledge"", ""26.0"": ""loyalty"", ""27.0"": ""novelty"", ""28.0"": ""personalization"", ""29.0"": ""privacy concerns"", ""30.0"": ""purchase/behavioral intentions"", ""31.0"": ""purchase/behavior"", ""32.0"": ""recall"", ""33.0"": ""recognition"", ""34.0"": ""risk"", ""35.0"": ""satisfaction"", ""36.0"": ""self"", ""37.0"": ""social"", ""38.0"": ""suspicion"", ""39.0"": ""trust"", ""40.0"": ""usefulness"", ""41.0"": ""value"", ""42.0"": ""word of mouth"", ""43.0"": ""motivation"", ""50.0"": ""OTHER""}"
+authors,authors,270,{}
+pubyear,publication year,270,{}
+title,title of study,270,{}
+source,title of journal,270,{}
+sourcealternative,alternative source,270,{}
+V1description,"first variable (PERSUASIONSUCCESS), description",270,{}
+V1operationalization,"first variable (PERSUASIONSUCCESS), description of operationalization",270,{}
+V1items,"first variable (PERSUASIONSUCCESS), number of items",250,{}
+V1scale,"first variable (PERSUASIONSUCCESS), scale points",239,{}
+V1scaledirection,first variable (PERSUASIONSUCCESS); direction of measurement scale,270,"{""1"": ""increasing (e.g., 1 = lowest, 7 = highest)"", ""2"": ""decreasing (e.g., 1 = highest, 7 = lowest)""}"
+V1reliabilitycoefficient,"first variable (PERSUASIONSUCCESS), reliability coefficient",224,{}
+V1reliabilitydescription,"first variable (PERSUASIONSUCCESS), kind of reliability coefficient, description",270,{}
+V2description,"second variable (PERSUASIONFAILURE), description",270,{}
+V2operationalisation,"second variable (PERSUASIONFAILURE), description of operationalization",270,{}
+V2items,"second variable (PERSUASIONFAILURE), number of items",254,{}
+V2scale,"second variable (PERSUASIONFAILURE), scale points",240,{}
+V2scaledirection,"second variable (PERSUASIONFAILURE), direction of measurement scale",270,"{""1"": ""increasing (e.g., 1 = lowest, 7 = highest)"", ""2"": ""decreasing (e.g., 1 = highest, 7 = lowest)""}"
+V2reliabilitcoefficient,"second variable (PERSUASIONFAILURE), reliability coefficient",233,{}
+V2reliabilitydescription,"second variable (PERSUASIONFAILURE), kind of reliability coefficient, description",270,{}
+statspage,"stats information in article, page number",244,{}
+correlation,"effect size, correlation",270,{}
+correlationtype,"effect size, type of correlation",270,"{""1.0"": ""pearson product-moment"", ""2.0"": ""biserial"", ""3.0"": ""phi coefficient"", ""4.0"": ""Spearman"", ""5.0"": ""beta from bivariate regression""}"
+SAMPLE,sample size,270,{}
+rc_valence,"when constructs were reverse-coded, was the reported valence adapted?",270,{}
+annotation,comments,270,{}
+filter_$,exclude = 0 AND PERSUASIONSUCCESS= 1 AND PERSUASIONFAILURE = 1 (FILTER),270,"{""0.0"": ""Not Selected"", ""1.0"": ""Selected""}"
+RELI1,,270,{}
+RELI2,,267,{}

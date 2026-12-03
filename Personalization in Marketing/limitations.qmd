@@ -1,0 +1,84 @@
+---
+title: "Limitations & future directions"
+subtitle: "What the authors acknowledge, and what an independent reading adds"
+---
+
+```{mermaid}
+%%| fig-cap: "Where uncertainty enters, stage by stage. Orange = acknowledged by the authors; purple = observed by this site."
+flowchart LR
+  A["Primary studies<br/>lab-heavy, imagined ads,<br/>few report personalization level"]:::a --> B["Coding<br/>judgment calls on outcomes<br/>κ = .857; implicit/explicit κ ≈ .67"]:::b
+  B --> C["Effect sizes<br/>reliability imputed with means;<br/>r pooled untransformed"]:::b
+  C --> D["Models<br/>correlational moderators;<br/>Table 8 ignores nesting"]:::m
+  D --> E["Interpretation<br/>privacy cynicism untested;<br/>'more effective' data types not significant"]:::b
+  classDef a fill:#fff3ec,stroke:#c2410c,color:#1f2328;
+  classDef b fill:#f4efff,stroke:#6d28d9,color:#1f2328;
+  classDef m fill:#fff3ec,stroke:#c2410c,color:#1f2328;
+```
+
+## Acknowledged by the authors
+
+[Reported]{.src .src-rep} (p. 23 unless noted)
+
+1. **Missing level-of-personalization data.** Fewer than 40% of studies report a measure of how personalized the message was. That reduces precision for the J-shape analysis.
+2. **Untestable moderators.** Many potentially important moderators, especially individual-level ones, couldn't be tested because primary studies didn't report them.
+3. **No causal claims.** Results are averages and regression-based moderator effects, so alternative explanations can't be excluded (also p. 16).
+4. **Publication bias can't be ruled out** for persuasion success (p. 16).
+5. **Scope.** Recommender and web-personalization systems were excluded, and new media (VR, AR, the metaverse, AI-powered billboards) had too few studies to compare.
+
+## Independent observations
+
+[Interpretation]{.src .src-int}. These come from reading the paper alongside the data and code. They are not the authors' conclusions.
+
+::: {.blk .blk-theory}
+::: {.blk-title}
+Methodological
+:::
+- **Table 8 doesn't model dependence.** The curve models are two-level (`rma()` ignores the `random` argument), so effects from the same dataset are treated as independent. The J-shape p-values are likely too optimistic. Refitting with `rma.mv` would be the natural next check.
+- **The J-shape rests on a selected subset.** Studies that report manipulation checks or perceived-personalization means may differ systematically from those that don't.
+- **Very high heterogeneity, no prediction intervals.** With Q in the hundreds of thousands, the range of plausible effects for a new campaign is wide. A prediction interval would show that better than the mean alone.
+- **Older publication-bias tools.** Fail-safe N is largely discredited, and Egger's test here ignores nesting. Selection models or PET-PEESE would be stronger checks.
+- **Correlations pooled without Fisher's z.** The sampling variance is the large-sample variance of r. That's defensible for medium samples but less accurate for extreme r or small N.
+:::
+
+::: {.blk .blk-theory}
+::: {.blk-title}
+Interpretive
+:::
+- **"Psychographic and socioeconomic data outperform"** is stronger than the coefficients. Neither is significant on its own; the evidence is that demographic, geographic and behavioral data are significantly weaker.
+- **Two sentences on p. 16 read against the coefficients.** Public data *increases* failure (B = +.331), and overt retrieval *decreases* it (B = −.212). Table 10's advice matches the coefficients.
+- **Purchase behavior shows no effect** (r = .024, ns) while intention does (r = .218). The paper doesn't discuss this, but it matters most to practitioners measuring sales.
+- **Privacy cynicism is an explanation, not a finding.** No included study measured it. Message quality rising with personalization depth would also produce a J-shape.
+- **Implicit data and psychographic data overlap.** Psychographic targeting such as Matz et al. (2017) often relies on *inferred* traits, which the paper links to weaker effects. The recommendation to favor psychographic data while avoiding implicit data needs care.
+:::
+
+::: {.blk .blk-warn}
+::: {.blk-title}
+Dataset and reporting
+:::
+- Paper and study counts in the file (223 papers, 289 datasets) don't exactly match the reported 229 and 290.
+- The p. 12 counts (943 / 190) disagree with Table 6 (937 / 188).
+- Several Table 6–8 numbers are misprinted in the PDF (see [reproducibility](reproducibility.qmd#where-the-numbers-differ-and-why)).
+- One robustness script refers to a variable not in the released file.
+- Web Appendices A–K (search strings, PRISMA, study list, funnel plots, sensitivity results) aren't in the Dataverse packet, so the search and screening can't be audited from the packet alone.
+:::
+
+## Generalizability
+
+Of the 1,125 success and failure effects, 34% come from US samples (382); the rest spread across Europe and Asia (the Netherlands, China, Germany, Pakistan, South Korea and others). About 30% come from student samples (342), and all are from 2004–2024 publications. It covers online channels much more than offline ones (1,047 vs. 78 effects). Results may not carry over to markets with different privacy norms, to offline personalization, or to newer AI-generated personalization [Dataverse]{.src .src-dv}.
+
+## Open research questions
+
+- Does the J-shape survive a three-level model and a prediction-interval view?
+- Is privacy cynicism the mechanism? A study that measures cynicism and manipulates personalization depth could test it.
+- Why do intentions move but behavior doesn't?
+- How do generative-AI, biometric and immersive personalization behave on the J-curve (authors' call, p. 23)?
+- How do regulations like the GDPR and the EDPB's 2023 Meta decision change which data types are usable and effective?
+
+## Implications for AI-assisted meta-analysis
+
+This paper is the anchor for an AI-assisted coding project, so its coding is worth looking at closely.
+
+- **The human benchmark isn't perfect.** Coders 1 and 2 disagreed on 14% of outcome codes (κ = .851 recomputed) and on 17% of implicit/explicit codes (κ = .671) [Calculated]{.src .src-calc}. An AI coder compared against the *final* codes is being compared against adjudicated, not certain, ground truth.
+- **Small coding choices change which effects enter which model.** The outcome category decides family membership, and failure-model estimates rest on only 93 datasets.
+- **Transcription errors exist even in a top-journal table.** Reproducing from data and code caught six misprints in Table 6 alone. Automated checks from data to manuscript are worth building into any AI pipeline.
+- **Everything needed to check the paper's numbers is in the packet**, apart from the web appendices. That makes the paper a good benchmark: each AI-extracted value can be scored against a known answer.

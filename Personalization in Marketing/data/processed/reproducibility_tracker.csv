@@ -1,0 +1,53 @@
+result,table,status,detail
+Table 6: Persuasion success,Table 6,Successfully reproduced,"7/7 values match (k, r, SE, CI, raw r)"
+Table 6: Attitudes & behavior,Table 6,Successfully reproduced,"7/7 values match (k, r, SE, CI, raw r)"
+Table 6: Attitudes,Table 6,Successfully reproduced,"7/7 values match (k, r, SE, CI, raw r)"
+Table 6: Behavior,Table 6,Successfully reproduced,"7/7 values match (k, r, SE, CI, raw r)"
+Table 6: Attitude toward the ad,Table 6,Successfully reproduced,"7/7 values match (k, r, SE, CI, raw r)"
+Table 6: Attitude toward advertising,Table 6,Successfully reproduced,"7/7 values match (k, r, SE, CI, raw r)"
+Table 6: Attitude toward the brand,Table 6,Successfully reproduced,"7/7 values match (k, r, SE, CI, raw r)"
+Table 6: Attitude toward company,Table 6,Partially reproduced,"6/7 values match (k, r, SE, CI, raw r)"
+Table 6: Attitude toward product,Table 6,Successfully reproduced,"7/7 values match (k, r, SE, CI, raw r)"
+Table 6: Purchase/behavioral intention,Table 6,Successfully reproduced,"7/7 values match (k, r, SE, CI, raw r)"
+Table 6: Purchase/behavior,Table 6,Successfully reproduced,"7/7 values match (k, r, SE, CI, raw r)"
+"Table 6: Affect, positive",Table 6,Successfully reproduced,"7/7 values match (k, r, SE, CI, raw r)"
+"Table 6: Cognitive responses, positive",Table 6,Successfully reproduced,"7/7 values match (k, r, SE, CI, raw r)"
+Table 6: Credibility,Table 6,Successfully reproduced,"7/7 values match (k, r, SE, CI, raw r)"
+Table 6: Loyalty,Table 6,Successfully reproduced,"7/7 values match (k, r, SE, CI, raw r)"
+Table 6: Satisfaction,Table 6,Successfully reproduced,"7/7 values match (k, r, SE, CI, raw r)"
+Table 6: Trust,Table 6,Successfully reproduced,"7/7 values match (k, r, SE, CI, raw r)"
+Table 6: Value,Table 6,Successfully reproduced,"7/7 values match (k, r, SE, CI, raw r)"
+Table 6: Word of mouth,Table 6,Successfully reproduced,"7/7 values match (k, r, SE, CI, raw r)"
+Table 6: Persuasion failure,Table 6,Successfully reproduced,"7/7 values match (k, r, SE, CI, raw r)"
+"Table 6: Affect, negative",Table 6,Successfully reproduced,"7/7 values match (k, r, SE, CI, raw r)"
+Table 6: Avoidance,Table 6,Successfully reproduced,"7/7 values match (k, r, SE, CI, raw r)"
+"Table 6: Cognitive responses, negative",Table 6,Successfully reproduced,"7/7 values match (k, r, SE, CI, raw r)"
+Table 6: Intrusiveness,Table 6,Successfully reproduced,"7/7 values match (k, r, SE, CI, raw r)"
+Table 6: Privacy concerns,Table 6,Successfully reproduced,"7/7 values match (k, r, SE, CI, raw r)"
+Table 6: Suspicion,Table 6,Successfully reproduced,"7/7 values match (k, r, SE, CI, raw r)"
+Table 7: success model,Table 7,Successfully reproduced,24/24 moderator coefficients match on B and SE
+Table 7: attbeh model,Table 7,Successfully reproduced,24/24 moderator coefficients match on B and SE
+Table 7: att model,Table 7,Successfully reproduced,24/24 moderator coefficients match on B and SE
+Table 7: beh model,Table 7,Successfully reproduced,24/24 moderator coefficients match on B and SE
+Table 7: fail model,Table 7,Successfully reproduced,24/24 moderator coefficients match on B and SE
+"Table 8: Persuasion success, score",Table 8,Partially reproduced,6/7 coefficients match on B and SE
+"Table 8: Persuasion success, manipulation",Table 8,Successfully reproduced,7/7 coefficients match on B and SE
+"Table 8: Attitudes & behavior, score",Table 8,Successfully reproduced,7/7 coefficients match on B and SE
+"Table 8: Attitudes & behavior, manipulation",Table 8,Successfully reproduced,7/7 coefficients match on B and SE
+"Table 8: Attitudes, score",Table 8,Successfully reproduced,7/7 coefficients match on B and SE
+"Table 8: Attitudes, manipulation",Table 8,Successfully reproduced,7/7 coefficients match on B and SE
+"Table 8: Behavior, score",Table 8,Successfully reproduced,7/7 coefficients match on B and SE
+"Table 8: Behavior, manipulation",Table 8,Successfully reproduced,7/7 coefficients match on B and SE
+"Table 8: Persuasion failure, score",Table 8,Successfully reproduced,7/7 coefficients match on B and SE
+"Table 8: Persuasion failure, manipulation",Table 8,Partially reproduced,5/7 coefficients match on B and SE
+Table 9: Attitude,Table 9,Successfully reproduced,"published .325, reproduced 0.325"
+Table 9: Behavior,Table 9,Successfully reproduced,"published .272, reproduced 0.272"
+Table 9: Emotion,Table 9,Successfully reproduced,"published .375, reproduced 0.375"
+Table 9: Cognition,Table 9,Successfully reproduced,"published .374, reproduced 0.373"
+Table 9: Credibility,Table 9,Successfully reproduced,"published .513, reproduced 0.513"
+Mediation via persuasion failure (Web Appendix J),"Text, p. 16",Partially reproduced,published 2.6%–3.5% of total effect; recomputed 2.4%–3.5% from the released correlation matrices (AMOS not run)
+"Manager survey (Table 10, Web Appendix K)",Table 10,Insufficient information,"Raw survey file is released, but no analysis script is; summary only"
+Literature search and PRISMA flow (Web Appendices A-C),Web Appendix,Insufficient information,Web appendices are not in the Dataverse packet
+Power analysis (footnote 4),Footnote 4,Not reproduced,Code is released (metapower::subgroup_power) but the package was not available in this build environment
+Sensitivity: excluding imaginary stimuli (footnote 5),Footnote 5,Partially reproduced,"Script filters on IMAGINARYSTIMULUS_NEW, which is not in the released file; rerun with `imaginarystimulus` (83 of the 113 effects)"
+Sensitivity: dropping gender and age (Web Appendix H),Web Appendix H,Insufficient information,"Rerun here; the published Web Appendix H values are not in the packet, so there is nothing to compare against"

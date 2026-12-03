@@ -1,0 +1,12 @@
+file,bytes,rows,columns
+JM-24-0673.R3_replication_packet_readme.pdf,119618,,
+attitudes.amw,8573,,
+attitudesbehavior.amw,8556,,
+behavior.amw,8558,,
+corrmatrix.xls,152576,success-failure: 6x5; success-failure overview: 13x5; attbehav-failure: 6x5; attbehav-failure overview: 13x5; attitudes-failure: 6x5; attitudes-failure overview: 13x5; behavior-failure: 6x5; behavior-failure overview: 13x5,
+manager-survey.sav,798677,201,112
+personalization-integration.R,29307,,
+personalization-metareg.R,38708,,
+personalization.sav,76423489,2452,237
+personalizationcorrelation.sav,3034618,270,43
+persuasionsuccess.amw,8560,,

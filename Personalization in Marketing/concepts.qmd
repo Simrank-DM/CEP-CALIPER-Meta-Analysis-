@@ -1,0 +1,208 @@
+---
+title: "Concepts, theories & expectations"
+subtitle: "The ideas the paper is built on, and what the authors expected to find"
+---
+
+::: {.lead}
+Start with the framework diagram, then open any concept for the full explanation. The paper states *expectations* for each moderator rather than numbered hypotheses, so the hypothesis table below tracks those expectations.
+:::
+
+## The conceptual framework
+
+This is a redrawn version of the paper's Figure 1 (p. 5). Personalization is the input, consumer responses are the outcome, and five groups of moderators can strengthen or weaken the link. The level of personalization sits on top, because the paper asks whether *more* personalization keeps helping.
+
+```{mermaid}
+%%| fig-cap: "Conceptual framework, redrawn from Figure 1 (p. 5). Signs show the expected direction for persuasion success. [Reported]"
+flowchart TB
+  M1["<b>Message</b><br/>data type (+/−)<br/>implicit (−) · public data (−)"]
+  M2["<b>Source</b><br/>service (+) · fictitious brand (−)<br/>nonprofit (−) · noncontractual (−)"]
+  M3["<b>Channel</b><br/>social media (+) · online (+)<br/>public ad (−)"]
+  M4["<b>Receiver</b><br/>gender (?) · age (−)<br/>student (+)"]
+  M5["<b>Context</b><br/>actual stimulus (−) · active indication (+)<br/>prior interaction (+) · overt retrieval (+) · US (?)"]
+  P["<b>Personalization</b><br/>personalized vs. non-personalized message,<br/>or perceived personalization"]
+  L(["<b>Level of personalization</b><br/>mean score or manipulation strength"])
+  S["<b>Persuasion success</b><br/>attitudes · behavior · trust ·<br/>credibility · loyalty · WOM …"]
+  F["<b>Persuasion failure</b><br/>privacy concerns · intrusiveness ·<br/>avoidance · suspicion …"]
+  M1 & M2 & M3 & M4 & M5 -. moderate .-> P
+  L -. shapes .-> P
+  P --> S
+  P --> F
+  classDef c fill:#eef3ff,stroke:#1d4ed8,color:#1f2328;
+  classDef s fill:#ecf8f6,stroke:#0f766e,color:#1f2328;
+  classDef w fill:#fff3ec,stroke:#c2410c,color:#1f2328;
+  classDef t fill:#f4efff,stroke:#6d28d9,color:#1f2328;
+  class P,L c; class S s; class F w; class M1,M2,M3,M4,M5 t;
+```
+
+## Core concepts
+
+Each card gives a definition, a plain explanation, an example, and the concept's job in the paper. Page numbers refer to the published PDF.
+
+::: {.levels}
+<details open><summary><span class="tag">Concept</span>Personalization in marketing communication</summary>
+
+**Academic definition.** Treating each recipient as an "audience of one" by tailoring content to individual preferences or characteristics (Huh & Malthouse, 2020; Kalyanaraman & Sundar, 2006). The paper builds on Vesanen's (2007) process view: interaction, data collection and processing, then delivery of personalized output (pp. 1, 3).
+
+**Simple explanation.** Changing a marketing message so it fits one specific person, using something you know about them.
+
+**Marketing example.** An email that says "Hi Priya, your size in the boots you viewed is back in stock."
+
+**Role in the research.** The independent variable. Studies either compared personalized with non-personalized messages (experiments) or measured how personalized a message felt (surveys) (p. 11).
+
+**Related variables.** `IDES`, `ESW`, `personalization`, `personalizationmeasure`, `MEANPERSO`, `ESWPERSO`.
+
+**Scope note.** Recommender systems and algorithmic delivery are excluded. The paper is about the message, not the machinery (pp. 1, 11, 23).
+</details>
+
+<details><summary><span class="tag">Concept</span>Personalization paradox</summary>
+
+**Academic definition.** The tension between the relevance consumers perceive in personalization and the privacy concerns that data use raises at the same time (Aguirre et al., 2015; Awad & Krishnan, 2006) (p. 2).
+
+**Simple explanation.** The thing that makes an ad feel "for me" is the same thing that makes it feel "how do they know that?"
+
+**Marketing example.** A retargeted ad for the exact jacket you looked at can remind you to buy it, or make you feel followed.
+
+**Role in the research.** The central puzzle. The paper tests five shapes it could take (see the models below).
+
+**Distinct from** the *privacy paradox*, which is about privacy attitudes versus privacy behavior, like saying you care but not deleting cookies (note 1, p. 23).
+</details>
+
+<details><summary><span class="tag">Concept</span>Persuasion success and persuasion failure</summary>
+
+**Academic definition.** Persuasion success is the intended positive outcome of a persuasive effort (purchase intention, likes, clicks). Persuasion failure is consumer resistance such as ad avoidance or negative attitudes (Eisend & Tarrahi, 2022b; Perloff, 2017) (p. 2).
+
+**Simple explanation.** Two scoreboards: one counts what the marketer wanted, the other counts pushback.
+
+**Role in the research.** The two families of dependent variables. 15 outcome categories feed success, 6 feed failure (Table 3, p. 6). The authors analyze each family on its own, not as one net score.
+
+**Related variables.** `DV`, `PERSUASIONSUCCESS`, `PERSUASIONFAILURE`, `ATTITUDESBEHAVIOR`, `ATTITUDES`, `BEHAVIORCAT`.
+</details>
+
+<details><summary><span class="tag">Theory</span>Self-congruency theory and self-referencing</summary>
+
+**Academic definition.** People respond more positively to messages that match their beliefs, values and attitudes (Aaker, 1999). Such messages trigger self-referencing and deeper processing (Wheeler, Petty & Bizer, 2005) (p. 4).
+
+**Simple explanation.** We pay more attention to, and like, things that sound like us.
+
+**Marketing example.** An ad framed around adventure works better on someone high in openness (Hirsh, Kang & Bodenhausen, 2012; Matz et al., 2017).
+
+**Role in the research.** Explains why personalization helps at all, and why data closer to the self (psychographics) should help more (pp. 4, 7, 21).
+</details>
+
+<details><summary><span class="tag">Theory</span>Persuasion knowledge model</summary>
+
+**Academic definition.** People learn how persuasion works and use that knowledge to cope with persuasion attempts (Friestad & Wright, 1994) (pp. 7, 21).
+
+**Simple explanation.** Once you notice the trick, it stops working as well.
+
+**Role in the research.** Explains why easy-to-spot data types (name, location, browsing history) produce weaker effects: consumers recognize them and put their guard up.
+</details>
+
+<details><summary><span class="tag">Theory</span>Privacy calculus</summary>
+
+**Academic definition.** Consumers weigh the benefits of sharing data (relevance, convenience, discounts) against its risks, and favor personalization when benefits exceed risks (note 1, p. 23).
+
+**Role in the research.** The logic behind Model 1, the positive linear pattern (p. 5).
+</details>
+
+<details><summary><span class="tag">Theory</span>Privacy cynicism</summary>
+
+**Academic definition.** A state in which consumers, aware of widespread data collection, feel resignation, mistrust and powerlessness (Van Ooijen, Segijn & Opree, 2024) (p. 6).
+
+**Simple explanation.** "They already have my data anyway, so why fight it?"
+
+**Role in the research.** The explanation the authors offer for the J-shaped result: at high personalization, resignation lowers resistance (pp. 6, 21). The meta-analysis does not measure cynicism directly, so this is an interpretation of the pattern, not a tested mechanism.
+</details>
+
+<details><summary><span class="tag">Theory</span>Construal-level theory</summary>
+
+**Academic definition.** Psychological distance changes how abstractly people think about things (Trope & Liberman, 2010) (p. 9).
+
+**Role in the research.** The reason the authors expected imagined stimuli to feel more personally relevant than real ones. The data agree: actual stimuli give smaller effects.
+</details>
+
+<details><summary><span class="tag">Framework</span>Communication process model</summary>
+
+**Academic definition.** Communication broken into message, source, channel, receiver and context (Shannon, 1948) (p. 4).
+
+**Role in the research.** The organizing scheme for the 24 moderators, so every part of the communication is represented even though moderator choice was limited by what primary studies reported.
+</details>
+:::
+
+## Five competing models of the paradox
+
+The paper sketches five shapes the relationship could take (Figure 2, p. 10). These panels are schematic drawings of those shapes, not data [Interpretation]{.src .src-int}. Teal is persuasion success, orange is persuasion failure, and the horizontal axis is the level of personalization.
+
+```{ojs}
+//| echo: false
+models = {
+  const x = d3.range(0, 1.001, 0.02);
+  const m = [
+    {id: "1 · Positive linear", note: "Benefits outweigh costs (privacy calculus)", s: t => 0.1 + 0.7*t, f: t => 0.05 + 0.3*t},
+    {id: "2 · Negative net", note: "Costs outweigh benefits", s: t => 0.05 + 0.3*t, f: t => 0.1 + 0.7*t},
+    {id: "3 · Cancel out", note: "Equal rise, null net effect", s: t => 0.1 + 0.55*t, f: t => 0.08 + 0.55*t},
+    {id: "4 · Inverted U (tipping point)", note: "Too much backfires", s: t => 0.1 + 1.6*t - 1.1*t*t, f: t => t < 0.55 ? 0.08 : 0.08 + 2.2*(t-0.55)**2*2.2},
+    {id: "5 · J-shape (reversed tipping point)", note: "Moderate is worst; supported by the data", s: t => 0.35 - 1.1*t + 1.45*t*t, f: t => 0.1 + 1.5*t - 1.45*t*t}
+  ];
+  return m.flatMap(d => x.flatMap(t => [{model: d.id, note: d.note, t, y: d.s(t), line: "Persuasion success"}, {model: d.id, note: d.note, t, y: d.f(t), line: "Persuasion failure"}]));
+}
+Plot.plot({
+  width: 900, height: 230, marginLeft: 10, marginBottom: 30,
+  fx: {label: null, domain: [...new Set(models.map(d => d.model))]},
+  x: {label: "level of personalization →", ticks: []}, y: {label: null, ticks: [], domain: [0, 1]}, clip: true,
+  color: {domain: ["Persuasion success", "Persuasion failure"], range: ["#0f766e", "#c2410c"], legend: true},
+  marks: [
+    Plot.frame({stroke: "#d0d0cb"}),
+    Plot.line(models, {fx: "model", x: "t", y: "y", stroke: "line", strokeWidth: 2.5})
+  ]
+})
+```
+
+| Model | Prediction | Origin | What the data showed |
+|---|---|---|---|
+| 1 Positive linear | Success and failure both rise, success faster | Privacy calculus; Baek & Morimoto (2012); Bleier & Eisenbeiss (2015) | Not the best-fitting form |
+| 2 Negative net | Failure rises faster | Bol et al. (2018); Farman et al. (2020) | Not supported |
+| 3 Cancel out | Equal rise, null net effect | Implied by mixed findings | Not supported: success is clearly positive |
+| 4 Inverted U | Success peaks, then failure takes over | Boerman et al. (2017); De Keyzer et al. (2018, 2022) | Not supported |
+| 5 J-shape | Success dips at moderate levels then climbs; failure peaks in the middle | Van Ooijen et al. (2024), privacy cynicism | **Best match** (Table 8, p. 18) |
+
+See the actual curves on the [level of personalization](results/level.qmd) page.
+
+## Expectations and what happened
+
+The paper attaches an expected direction to every moderator (Table 4, pp. 7–10). The Verdict column compares that expectation with the persuasion success model in Table 7 [Reported]{.src .src-rep}. "Not supported" means the coefficient was not significant at p < .05. For the five data-type dummies, the comparison group is everything else, not one specific data type.
+
+```{ojs}
+//| echo: false
+t7 = FileAttachment("data/reported/table7_metaregression.csv").csv({typed: false})
+t5 = FileAttachment("data/reported/table5_moderators.csv").csv({typed: false})
+hyp = {
+  const map = {"Demographic":"Demographic data","Psychographic":"Psychographic data","Socioeconomic":"Socioeconomic data","Geographic":"Geographic data","Behavioral":"Behavioral data","Actual stimulus":"Actual","Active indication":"Indication","Prior interaction":"Previous interaction"};
+  const num = s => +String(s).replace("−","-");
+  return t5.map(r => {
+    const row = t7.find(x => x.moderator === (map[r.moderator] || r.moderator));
+    const b = num(row.success_b), p = num(row.success_p);
+    const fb = num(row.fail_b), fp = num(row.fail_p);
+    const exp = r.expectation_success;
+    const sig = p < .05;
+    let verdict;
+    if (exp === "none") verdict = sig ? "Significant (no prior expectation)" : "Not significant (no prior expectation)";
+    else if (!sig) verdict = p < .10 ? "Marginal (p < .10), in " + ((b>0) === exp.startsWith("+") ? "expected" : "opposite") + " direction" : "Not supported";
+    else verdict = (b > 0) === exp.startsWith("+") ? "Supported" : "Opposite direction";
+    return {Moderator: r.moderator, Element: r.element, Expected: exp.startsWith("−") ? "−" : exp,
+            Verdict: verdict, "B success": b, "p": row.success_p, "B failure": fb, "p ": row.fail_p};
+  });
+}
+Inputs.table(hyp, {rows: 30, layout: "auto", format: {"B success": d => d.toFixed(3), "B failure": d => d.toFixed(3)}})
+```
+
+::: {.blk .blk-warn}
+::: {.blk-title}
+Read the data-type rows carefully
+:::
+The paper's summary says psychographic and socioeconomic data are "more effective" (Table 10). In the model, though, the psychographic coefficient is +.012 (p = .736) and socioeconomic is −.051 (p = .518): neither differs significantly from the rest of the sample. What's significant is that demographic, geographic and behavioral data are *less* effective. "Psychographic works best" is a reasonable reading of that pattern, but the evidence is the weakness of the other three, not a positive psychographic effect [Interpretation]{.src .src-int}.
+:::
+
+::: {.crosslinks}
+Related: [Moderator results](results/moderators.qmd) · [Coding framework](coding.qmd) · [Glossary](glossary.qmd)
+:::

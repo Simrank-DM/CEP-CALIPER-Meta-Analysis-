@@ -1,0 +1,143 @@
+---
+title: "Sample reconciliation & data quality"
+subtitle: "From 2,452 coded rows to the 1,536 effect sizes in the models"
+---
+
+```{ojs}
+//| echo: false
+es = FileAttachment("data/processed/effect_sizes.csv").csv({typed: true})
+dict = FileAttachment("data/processed/data_dictionary.csv").csv({typed: true})
+recon = FileAttachment("data/processed/reconciliation.json").json()
+inA = d => d.in_analysis === true || d.in_analysis === "True"
+```
+
+## The sample-reduction flow
+
+```{mermaid}
+%%| fig-cap: "How the coding file narrows to the analytic sample. Counts from personalization.sav [Dataverse]; the meaning of each exclude code is inferred from the rows it covers [Interpretation]."
+flowchart TD
+  A["<b>Coding file</b><br/>2,452 rows · 309 paper IDs · 407 dataset IDs"] --> B1 & B2 & B3 & B4 & K
+  B1["<b>exclude = 1</b> · 413 rows (67 papers)<br/>out of scope: political ads, location-based,<br/>recommendation agents, personalization as DV…"]:::x
+  B2["<b>exclude = 3</b> · 439 rows (92 papers)<br/>no usable effect size:<br/>only 22 have an r, 17 of them |r| > 1"]:::x
+  B3["<b>exclude = 2</b> · 8 rows<br/>outcomes in too few studies:<br/>novelty, recall, risk, expectation, recognition"]:::x
+  B4["<b>exclude = 5</b> · 56 rows<br/>outcome coded 'OTHER'"]:::x
+  K["<b>exclude = 0 · analytic sample</b><br/>1,536 effect sizes · 289 datasets · 223 paper IDs<br/>(paper reports 290 studies, 229 papers)"]:::k
+  K --> S["<b>Persuasion success</b><br/>937 effects · 244 datasets"]:::s
+  K --> F["<b>Persuasion failure</b><br/>188 effects · 93 datasets"]:::f
+  K --> O["<b>Other outcomes</b> (Web Appendix I)<br/>411 effects"]:::o
+  S --> S1["Attitudes 333 · Behavior 352<br/>Attitudes & behavior 685"]:::s
+  S --> L1["With level measure<br/>score 335 · manipulation 235"]:::s
+  F --> L2["With level measure<br/>score 71 · manipulation 39"]:::f
+  classDef x fill:#fff3ec,stroke:#c2410c,color:#1f2328;
+  classDef k fill:#eef8f1,stroke:#15803d,color:#1f2328;
+  classDef s fill:#ecf8f6,stroke:#0f766e,color:#1f2328;
+  classDef f fill:#fff3ec,stroke:#c2410c,color:#1f2328;
+  classDef o fill:#f3f3f1,stroke:#8a8f96,color:#1f2328;
+```
+
+## Reconciliation table
+
+| Quantity | Paper | Released file | Status |
+|---|---|---|---|
+| Effect sizes analyzed | 1,536 (abstract, p. 11) | 1,536 rows with `exclude == 0` | Match [Dataverse]{.src .src-dv} |
+| Studies / datasets | 290 | 289 distinct `IDD` | Off by 1 [Unable to verify]{.src .src-uv} |
+| Papers | 229 | 223 distinct `IDP` | Off by 6 [Unable to verify]{.src .src-uv} |
+| Success / failure effects | 937 / 188 (Table 6) | 937 / 188 | Match |
+| Success / failure effects | "943" / "190" (p. 12) | 937 / 188 | Text disagrees with Table 6 |
+| Effects in meta-regression | 1,125 (Table 5) | 937 + 188 = 1,125 | Match |
+| Success effects with level measure | 335 score, 235 manipulation | 335 / 235 | Match |
+| Attitude effects with manipulation measure | 87 (Table 8 header) | 99 in the linear and quadratic models, 87 in the log model | The header shows the log model's n; the published linear and quadratic coefficients match the 99-effect fit [Reproduced]{.src .src-repro} |
+| Effects assigned to Table 3 outcomes | 1,125 (p. 11) | 1,125 | Match |
+| Raw coded effect sizes | not reported | 2,452 rows | [Not reported]{.src .src-nr} |
+
+**What's still unresolved.** The paper-count gap (229 vs. 223) and study-count gap (290 vs. 289) can't be settled from the file. One plausible reason is that the paper counts every document (a thesis and its journal version separately) while `IDP` merges duplicate reports of the same data. The paper's own definition (p. 11) points that way, but the file doesn't record the merges, so this is [Unable to verify]{.src .src-uv}.
+
+**About the exclude codes.** The SPSS file labels `exclude` only as "exclude final including 2nd round of coding", with no value labels. The meanings in the flow diagram are inferred from the rows each code covers and from the coders' free-text `relevance` notes [Interpretation]{.src .src-int}.
+
+## Data quality dashboard
+
+### Completeness of key variables
+
+```{ojs}
+//| echo: false
+keyVars = ["IDES", "IDD", "IDP", "exclude", "ESW", "VAR", "ES_RAW", "SAMPLE", "DV", "MEANPERSO", "ESWPERSO", "AGE", "GENDER", "DEMOGRAPHIC_LEV2", "PSYCHOGRAPHIC_LEV2", "PERSOIMPL_LEV2", "SERVICE", "BRANDTYPE_DUMMY", "NONPROFIT", "NONCONTRACTUAL", "SOCIAL_MEDIA", "ONLINE", "ADPUBLIC", "STUDENT", "IMAGINARYSTIMULUS_DUMMY", "INDICATIONAGENT_NEW", "PREVIOUSINTERACT_DUMMY", "OVERTRETRIEV_LEV2", "DATAPUBLIC", "USA", "YEAR", "samplesize", "statspage", "V2reliabilitcoefficient", "personalizationreliabilitycoefficient"]
+comp = keyVars.map(v => dict.find(d => d.variable === v)).filter(Boolean)
+Plot.plot({
+  height: 20 * comp.length + 50, marginLeft: 260, x: {label: "% of 2,452 rows with a value →", domain: [0, 100]}, y: {label: null, domain: comp.map(d => d.variable)},
+  marks: [Plot.barX(comp, {y: "variable", x: "pct_complete", fill: d => d.pct_complete > 90 ? "#15803d" : d.pct_complete > 50 ? "#7fbf94" : "#c2410c", tip: true, title: d => `${d.variable}: ${d.pct_complete}% (${d.n_nonmissing})\n${d.label}`}), Plot.ruleX([0])]
+})
+```
+
+<p class="small">Across all rows, including excluded ones. Within the analytic sample, the 24 meta-regression moderators have no missing values. Age and gender gaps were filled with the mean (<code>AGE_1</code>, <code>GENDER_1</code>): age is missing for ${recon.missing_age_exclude0} and gender for ${recon.missing_gender_exclude0} of the 1,536 analysis rows [Dataverse]{.src .src-dv}.</p>
+
+### Missing-data heatmap by exclusion group
+
+```{ojs}
+//| echo: false
+{
+  const cols = ["ESW", "VAR", "ES_RAW", "SAMPLE", "DV", "MEANPERSO", "ESWPERSO", "channel", "statspage", "DEMOGRAPHIC_LEV2", "SERVICE", "SOCIAL_MEDIA", "IMAGINARYSTIMULUS_DUMMY", "DATAPUBLIC"];
+  const groups = d3.groups(es, d => `exclude = ${d.exclude}`);
+  const cells = groups.flatMap(([g, rows]) => cols.map(c => ({group: g, col: c, pct: 100 * rows.filter(r => r[c] == null || r[c] === "").length / rows.length, n: rows.length})));
+  return Plot.plot({
+    height: 240, marginLeft: 90, marginBottom: 90, x: {label: null, tickRotate: -40}, y: {label: null},
+    color: {scheme: "oranges", domain: [0, 100], legend: true, label: "% missing"},
+    marks: [Plot.cell(cells, {x: "col", y: "group", fill: "pct", tip: true, title: d => `${d.group} (n=${d.n})\n${d.col}: ${d.pct.toFixed(1)}% missing`}), Plot.text(cells, {x: "col", y: "group", text: d => d.pct.toFixed(0), fontSize: 10, fill: d => d.pct > 60 ? "white" : "black"})]
+  });
+}
+```
+
+### Consistency checks
+
+| Check | Result | Note |
+|---|---|---|
+| Duplicate `IDES` | ${recon.duplicate_IDES} duplicates | Each row has a unique ID |
+| Correlations outside [−1, 1] | ${recon["ESW_outside_-1_1"]} rows | All in excluded rows (16 with code 3, 1 with code 1); reliability correction can push r past 1 when reliabilities are low |
+| Outliers, Tukey outer fence (3 × IQR) | ${recon.tukey_outer_fence_outliers} in the analytic sample | Matches "we did not find any" (p. 13) |
+| Outliers, Tukey inner fence (1.5 × IQR) | ${recon.tukey_inner_fence_outliers} in the analytic sample | The paper doesn't say which fence it used |
+| `VAR` missing where `ESW` present | 0 in the analytic sample | Every analyzed effect has a weight |
+| Moderator 0/1 counts vs. Table 5 | 24 of 24 match | Checked by script |
+
+[Calculated]{.src .src-calc} from `reconciliation.json`.
+
+### Effect-size distribution
+
+```{ojs}
+//| echo: false
+Plot.plot({
+  height: 260, marginLeft: 50, x: {label: "Corrected r (ESW) →"}, y: {label: "↑ Effect sizes", grid: true},
+  color: {domain: ["Persuasion success", "Persuasion failure", "Other outcome (Web Appendix I)"], range: ["#0f766e", "#c2410c", "#a3a8ae"], legend: true},
+  marks: [Plot.rectY(es.filter(inA), Plot.binX({y: "count"}, {x: "ESW", fill: "outcome_group", thresholds: 50})), Plot.ruleX([0], {stroke: "#555"}), Plot.ruleY([0])]
+})
+```
+
+### Effect sizes per dataset
+
+Most datasets contribute a handful of effect sizes, but a few contribute dozens. That's why the model needs the dataset level.
+
+```{ojs}
+//| echo: false
+{
+  const per = d3.rollups(es.filter(inA), v => v.length, d => d.IDD).map(([k, n]) => ({IDD: k, n}));
+  return Plot.plot({height: 230, marginLeft: 50, x: {label: "Effect sizes contributed by one dataset →"}, y: {label: "↑ Datasets", grid: true},
+    marks: [Plot.rectY(per, Plot.binX({y: "count"}, {x: "n", thresholds: d3.range(0, 50, 2), fill: "#15803d"})), Plot.ruleY([0])],
+    caption: `Median ${d3.median(per, d => d.n)}, max ${d3.max(per, d => d.n)} effect sizes per dataset (analysis rows).`});
+}
+```
+
+### Category frequencies
+
+```{ojs}
+//| echo: false
+viewof catVar = Inputs.select(["channel", "method", "pubtype", "country", "DV_label", "data_types"], {label: "Variable"})
+```
+
+```{ojs}
+//| echo: false
+{
+  const counts = d3.rollups(es.filter(inA), v => v.length, d => d[catVar] || "(missing)").map(([k, n]) => ({k, n})).sort((a, b) => b.n - a.n).slice(0, 25);
+  return Plot.plot({height: 22 * counts.length + 40, marginLeft: 260, x: {label: "Effect sizes (analysis rows) →", grid: true}, y: {domain: counts.map(d => d.k), label: null},
+    marks: [Plot.barX(counts, {y: "k", x: "n", fill: "#15803d", tip: true}), Plot.text(counts, {y: "k", x: "n", text: "n", dx: 4, textAnchor: "start", fontSize: 10})]});
+}
+```
+
+<p class="small">Original data are never modified. Every derived table is rebuilt from <code>data/raw/</code> by the scripts in <code>scripts/</code> and stored in <code>data/processed/</code>.</p>

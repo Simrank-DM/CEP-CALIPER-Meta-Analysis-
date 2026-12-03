@@ -1,0 +1,62 @@
+---
+title: "Raw data explorer"
+subtitle: "Search, filter, group and export the effect-size records"
+toc: false
+---
+
+::: {.lead}
+A spreadsheet view of `effect_sizes.csv`, a cleaned copy of the key columns from `personalization.sav`. The original file is untouched. Select a row to see a plain-language reading of it.
+:::
+
+```{ojs}
+//| echo: false
+es = FileAttachment("data/processed/effect_sizes.csv").csv({typed: true})
+allCols = Object.keys(es[0])
+```
+
+::: {.ojs-in-a-box}
+```{ojs}
+//| echo: false
+viewof s = Inputs.search(es, {placeholder: "Search any column…"})
+viewof cols = Inputs.checkbox(allCols, {label: "Columns", value: ["IDP", "IDD", "IDES", "exclude", "authors", "year", "DV_label", "outcome_group", "V2description", "ESW", "VAR", "SAMPLE", "data_types", "channel"]})
+viewof incl = Inputs.radio(["All rows", "Analysis rows (exclude = 0)", "Excluded rows"], {label: "Rows", value: "All rows"})
+viewof missingCol = Inputs.select(["(none)", ...allCols], {label: "Show only rows missing"})
+viewof grouping = Inputs.radio(["Effect sizes", "Group by dataset (IDD)", "Group by paper (IDP)"], {label: "Level", value: "Effect sizes"})
+```
+:::
+
+```{ojs}
+//| echo: false
+inA = d => d.in_analysis === true || d.in_analysis === "True"
+rowsF = s.filter(d => (incl === "All rows" || (incl.startsWith("Analysis") ? inA(d) : !inA(d))) && (missingCol === "(none)" || d[missingCol] == null || d[missingCol] === ""))
+view = grouping === "Effect sizes" ? rowsF : d3.rollups(rowsF, v => ({
+  [grouping.includes("IDD") ? "IDD" : "IDP"]: grouping.includes("IDD") ? v[0].IDD : v[0].IDP,
+  authors: v[0].authors, year: v[0].year, title: v[0].title,
+  rows: v.length, in_analysis: v.filter(inA).length,
+  outcomes: [...new Set(v.map(d => d.DV_label).filter(Boolean))].join("; "),
+  mean_ESW: d3.mean(v.filter(inA), d => d.ESW)
+}), d => grouping.includes("IDD") ? d.IDD : d.IDP).map(d => d[1])
+html`<p><strong>${view.length.toLocaleString()}</strong> ${grouping === "Effect sizes" ? "rows" : "groups"} · ${DOM.download(() => new Blob([d3.csvFormat(view, grouping === "Effect sizes" ? cols : undefined)], {type: "text/csv"}), "eisend2026_filtered.csv", "Download CSV")}</p>`
+```
+
+```{ojs}
+//| echo: false
+viewof row = Inputs.table(view, {columns: grouping === "Effect sizes" ? cols : undefined, rows: 18, multiple: false, required: false,
+  format: {ESW: x => x == null ? "" : x.toFixed(4), ES_RAW: x => x == null ? "" : x.toFixed(4), mean_ESW: x => x == null ? "" : x.toFixed(3)},
+  width: {title: 300, V2description: 220, personalization: 260}})
+```
+
+```{ojs}
+//| echo: false
+{
+  if (!row || grouping !== "Effect sizes") return html`<p class="small">Select an effect-size row to read it in plain language.</p>`;
+  const d = row, esc = s => (s ?? "").toString().replace(/</g, "&lt;");
+  const dir = d.ESW == null ? "has no computed effect size" : d.ESW > 0.1 ? "shows that personalization <strong>increased</strong>" : d.ESW < -0.1 ? "shows that personalization <strong>decreased</strong>" : "shows <strong>almost no difference</strong> from personalization on";
+  return html`<div class="blk blk-data"><div class="blk-title">Row IDES ${d.IDES} · plain reading</div>
+  <p>In <em>${esc(d.title)}</em> by ${esc(d.authors)} (${d.year}), dataset ${d.IDD}, this result ${html([dir])} the outcome <strong>${esc(d.V2description)}</strong>, which the coders classified as <em>${esc(d.DV_label) || "uncoded"}</em> (${esc(d.outcome_group)}).</p>
+  <p>Corrected r = ${d.ESW?.toFixed(3) ?? "n/a"} (raw ${d.ES_RAW?.toFixed(3) ?? "n/a"}), sampling variance ${d.VAR?.toFixed(5) ?? "n/a"}, N = ${d.SAMPLE ?? "n/a"}. Statistics on page ${d.statspage ?? "n/a"} of the original.</p>
+  <p>${inA(d) ? "This row <strong>is used</strong> in the published models." : `This row is <strong>not used</strong> (exclude code ${d.exclude}). See <a href="reconciliation.html">sample reconciliation</a>.`} Personalization: ${esc(d.personalization)}. Data types: ${esc(d.data_types) || "n/a"}. Channel: ${esc(d.channel) || "n/a"}.</p></div>`;
+}
+```
+
+<p class="small">Source: <code>data/processed/effect_sizes.csv</code>, built from <code>personalization.sav</code> by <code>scripts/01_audit_dataverse.py</code> [Dataverse]{.src .src-dv}. The plain reading is generated from the row's own fields [Interpretation]{.src .src-int}.</p>

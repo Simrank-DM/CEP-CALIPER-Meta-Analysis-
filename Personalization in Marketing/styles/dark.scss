@@ -1,0 +1,24 @@
+/*-- scss:defaults --*/
+$font-family-sans-serif: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+$font-family-monospace: "JetBrains Mono", ui-monospace, monospace;
+$body-bg: #15171a;
+$body-color: #e6e6e3;
+$primary: #8fb0ff;
+$link-color: #8fb0ff;
+$headings-font-weight: 700;
+$font-size-root: 16px;
+$line-height-base: 1.6;
+$sidebar-bg: #1b1e22;
+$border-radius: 6px;
+$table-border-color: #2c3036;
+$code-bg: #1e2227;
+
+/*-- scss:rules --*/
+:root {
+  --c-concept: #8fb0ff; --c-concept-bg: #1a2338;
+  --c-theory: #b9a2ff;  --c-theory-bg: #241d38;
+  --c-data: #6fd69a;    --c-data-bg: #15291e;
+  --c-stats: #5fd3c6;   --c-stats-bg: #12292a;
+  --c-warn: #ffa071;    --c-warn-bg: #33201a;
+  --c-muted: #a3a8ae;   --c-line: #2c3036; --c-card: #1b1e22;
+}

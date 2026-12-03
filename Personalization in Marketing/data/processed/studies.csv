@@ -1,0 +1,793 @@
+IDD,IDP,authors,year,title,country,method,samplesize,channel,data_types,n_rows,n_in_analysis,mean_ESW,included
+1,1,Baek/Morimoto,2012,Stay Away From Me: Examining the Deteriminants of Consumer Avoidance of Personalized Advertising,USA,online survey,442.0,,none coded,4,4,-0.464,True
+2,2,Xu,2006,The Influence of Personalization in Affecting Consumer Attitudes Toward Mobile Advertising in China,China,paper-and-pencil survey,135.0,"""mobile ad""",none coded,6,6,0.456,True
+3,3,Bang/Choi/Wojdynski/Lee,2019,"How the level of personalization affects the
+effectiveness of personalized ad messages: the
+moderating role of narcissism",USA,"eye-tracking study, lab",130.0,website,"demographic, socioeconomic, geographic",4,4,-0.201,True
+4,4,Kim/Han,2014,"Why smartphone advertising attracts customers: A model of Web
+advertising, flow, and personalization",South Korea,"paper-and-pencil survey, online survey (?) Empirical data was mainly collected at
+university campuses located in Seoul and the provinces of Chungnam
+and Kyunggi in South Korea. In addition, we use Google Docs
+and email to collect survey data.",256.0,"""mobile ad""",none coded,8,8,0.46,True
+5,5,Aguirre/Mahr/Grewal/de Ruyter/Wetzels - prestudy 1,2015,Unraveling the Personalization Paradox: The Effect of Information Collection and Trust-Building Strategies on Online Advertisement Effectiveness,presumably Netherlands?,field experiment on facebook,,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",,6,0,,False
+6,5,Aguirre/Mahr/Grewal/de Ruyter/Wetzels - study 1,2015,Unraveling the Personalization Paradox: The Effect of Information Collection and Trust-Building Strategies on Online Advertisement Effectiveness,presumably Netherlands?,online experiment,120.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",,7,5,0.171,True
+7,5,Aguirre/Mahr/Grewal/de Ruyter/Wetzels - study 2,2015,Unraveling the Personalization Paradox: The Effect of Information Collection and Trust-Building Strategies on Online Advertisement Effectiveness,presumably Netherlands?,online experiment,194.0,,,10,1,0.67,True
+8,6,Komiak/Benbasat,2006,The Effects of Personalization and Familiarity on Trust and Adoption of Recommendation Agents,North America,lab experiment,100.0,online recommendation agent,,7,0,,False
+9,7,Aydin,2018,Role of Personalization in Shaping Attitudes Towards Social Media Ads,Turkey,online survey,281.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",none coded,7,7,0.452,True
+10,8,Li/Liu,2017,"A name alone is not enough: A reexamination of web-based
+personalization effect",USA,lab experiment,163.0,website,demographic,3,3,0.098,True
+11,9,Chau/Ho,2008,"Developing Consumer-Based Service Brand Equity via the Internet: The Role of
+Personalization and Trialability",Hong Kong,lab experiment,171.0,website,,5,0,,False
+12,10,Cheng/Sharma/Sharma/Kulathunga,2020,Role of Personalization in Continuous Use Intention of Mobile News Apps in India: Extending the UTAUT2 Model,India,online survey and paper-and-pencil survey,309.0,app,,7,0,,False
+13,11,Feng/Fu/Qin,2016,"Determinants of consumers’ attitudes toward mobile advertising: The
+mediating roles of intrinsic and extrinsic motivations",China,online survey and paper-and-pencil survey,218.0,"""mobile ad""",none coded,7,7,0.711,True
+14,12,Arora/Agarwal,2019,"Empirical Study on Perceived Value and
+Attitude of Millennials Towards Social
+Media Advertising: A Structural Equation
+Modelling Approach",India,online survey,478.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",none coded,7,7,0.339,True
+15,13,Ball/Coelho/Vilares,2006,Service personalization and loyalty,Portugal,online survey,2500.0,,,3,0,,False
+16,14,Chau/Ho/Ho/Yao,2013,Examining the effects of malfunctioning personalized services on online users' distrust and behaviors,China,online experiment,245.0,online recommendation agent,"demographic, psychographic",13,13,0.185,True
+17,15,Chau/Ho/Yao,2011,"The Effects Of Malfunctioning Personalized
+Services On Users’ Trust And Behaviors",China,online experiment,143.0,"offline (e.g., print)","demographic, psychographic",8,8,0.29,True
+18,16,Gaber/Wright/Kooli,2019,"Consumer attitudes towards Instagram
+advertisements in Egypt: The role of the perceived
+advertising value and personalization",Egypt,online survey,412.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",none coded,1,1,0.234,True
+19,17,Haq/Ghouri,2017,Distinctive Characteristics of Mobile Advertising in Measuring Consumers' Attitude: An Empirical Study,Pakistan,online survey,401.0,"""mobile ad""",none coded,4,4,0.481,True
+20,18,Moon - study 1,2002,Personalization and Personality: Some Effects of Customizing Message Style Based on Consumer Personality,(presumably) USA,lab experiment,48.0,online recommendation agent,,3,0,,False
+21,18,Moon - study 2,2002,Personalization and Personality: Some Effects of Customizing Message Style Based on Consumer Personality,(presumably) USA,lab experiment,48.0,online recommendation agent,,5,0,,False
+22,19,Tran,2017,"Personalized ads on Facebook: An effective marketing tool for online
+marketers","63,5% USA, 33,72% India, 2,78% other",online survey,613.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",none coded,5,4,0.174,True
+23,20,Smutkupt/Krairit/DoBaKhang,2011,The Impact of Permission-Based Mobile Advertising on Consumer Brand Knowledge,Thailand,field experiment,200.0,SMS/MMS,demographic,4,4,0.414,True
+24,21,Stiglbauer/Kovacs,2019,Need for Uniqueness Determines Reactions to Web-Based Personalized Advertising,"Germany, Austria",online survey,256.0,"""online ad""",none coded,21,21,0.107,True
+25,22,Noor,2019,An Integrated Model of Perceived Personalization and Its Outcomes: Mediating Role of Online Advertising Engagement and Moderating Role of Users’ Privacy and Modes,Pakistan,online survey,409.0,website,none coded,6,6,0.356,True
+26,23,Karwatzki/Dytynko/Trenz/Veit,2017,"Beyond the Personalization–Privacy Paradox:
+Privacy Valuation, Transparency Features, and
+Service Personalization",Germany,online experiment,286.0,website,,1,0,,False
+27,24,Xu/Luo/Carroll/Rosson,2011,"The personalization privacy paradox: An exploratory study of decision making
+process for location-aware marketing",(presumably) USA,lab experiment,545.0,,none coded,16,16,0.305,True
+28,25,Tran/vanSolt/Zemanek - study 1,2020,"How does personalization affect brand
+relationship in social commerce? A mediation
+perspective","65,05% USA, 32,36% India, 2,59% other",online survey,309.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",none coded,3,3,0.435,True
+29,25,Tran/vanSolt/Zemanek - study 2,2020,"How does personalization affect brand
+relationship in social commerce? A mediation
+perspective","no info, USA? - MTurk",online survey,343.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",none coded,2,2,0.522,True
+30,26,DeKeyzer/Dens/dePelsmacker - study 1,2015,Is this for me? How consumers respond to personalized advertising on social network sites,Belgium,online experiment,155.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",demographic,4,3,0.554,True
+31,26,DeKeyzer/Dens/dePelsmacker - study 2,2015,Is this for me? How consumers respond to personalized advertising on social network sites,Belgium,online experiment,153.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",demographic,4,3,0.463,True
+32,27,DePechpeyrou,2009,How consumers value online personalization: a longitudinal experiment,France,online experiment,371.0,website,behavioral,11,4,-0.005,True
+33,28,Wei/Kang/Schmierbach - study 1,2019,Memory at Play: Personalizing Online Advertisements Based on Consumers' Autobiographical Memory,USA,online experiment,129.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",psychographic,7,7,0.113,True
+34,28,Wei/Kang/Schmierbach - study 2,2019,Memory at Play: Personalizing Online Advertisements Based on Consumers' Autobiographical Memory,USA,online experiment,131.0,website,none coded,24,24,0.165,True
+35,29,Lee/Lehto,2010,"E-personalization and online privacy features: the case with
+travel websites",South Korea,,238.0,website,,3,0,,False
+36,30,Li - study 1,2016,When does web-based personalization really work? The distinction between actual personalization and perceived personalization,USA,online experiment,225.0,"""online ad""",psychographic,5,5,0.389,True
+37,30,Li - study 2,2016,When does web-based personalization really work? The distinction between actual personalization and perceived personalization,USA,lab experiment,142.0,"""online ad""",demographic,5,5,0.398,True
+38,30,Li - study 3,2016,When does web-based personalization really work? The distinction between actual personalization and perceived personalization,USA,lab experiment,83.0,"""online ad""",demographic,5,5,0.391,True
+39,31,Li,2019,The placebo effect in web-based personalization,USA,online experiment,223.0,"""online ad""",demographic,3,1,0.494,True
+40,32,Li,2019,Message‐to‐person versus person‐to‐message: An alternative way to conceptualize personalized advertising,USA,online experiment,597.0,,psychographic,3,2,0.332,True
+41,33,Youn/Shin,2019,"Adolescents' responses to social media newsfeed advertising: the interplay of persuasion
+knowledge, benefit-risk assessment, and ad
+scepticism in explaining information disclosure",USA,online survey,305.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",none coded,4,4,-0.049,True
+42,34,Youn/Shin,2019,"Teens’ Responses to Facebook Newsfeed Advertising: The Effects of Cognitive
+Appraisal and Social Influence on Privacy Concerns and Coping Strategies",USA,online survey,305.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",none coded,11,11,0.079,True
+43,35,Lee/Kim/Noh,2011,"Psychological Benefits of One-to-One Marketing in Apparel E-Commerce - An Approach with Perceived Usefulness, Pleasure, Arousal, and Attitude toward the E-store",USA,online survey,195.0,website,,4,0,,False
+44,36,Li/Huang,2016,The Research of Influence Factors of Online Behavioral Advertising Avoidance,China,online and offline survey,231.0,"""online ad""",none coded,4,3,0.618,True
+45,37,Sutanto/Palme/Tan/Phang,2013,Addressing the Personalization-Privacy Paradox: An Empirical Assessment from a Field Experiment on Smartphone Users,"""one European country"" - Switzerland?",field experiment,629.0,app,,8,3,-0.159,True
+46,38,Wessel/Thies,2015,"The Effects of Personalization on Purchase
+Intentions for Online News: An Experimental
+Study of Different Personalization Increments",Germany ? (authors are from Darmstadt),field experiment,190.0,website,,2,0,,False
+47,39,Li/Wang,2013,"Social Influence from Personalized Recommendations
+to Trusting Beliefs of Websites: Intermediate Role
+of Social Presence",China,,114.0,online recommendation agent,behavioral,3,2,0.611,True
+48,40,Li/Unger,2012,"Willing to pay for quality personalization?
+Trade-off between quality and privacy",no info,online quasi-experiment,169.0,website,behavioral,9,9,0.212,True
+49,41,Li/Liu/Hong,2018,The Effect of Preference Stability and Extremity on Personalized Advertising,USA,online experiment,227.0,website,psychographic,4,4,0.299,True
+50,42,Kim/Song/Lee - study 1,2019,When are personalized promotions effective? The  role of consumer control,(presumably) South Korea,,90.0,website,psychographic,15,15,0.305,True
+51,42,Kim/Song/Lee - study 2,2019,When are personalized promotions effective? The  role of consumer control,(presumably) South Korea,,98.0,website,psychographic,15,15,-0.065,True
+52,43,Maslowska/Smit/van den Putte,2011,Examining the (in) Effectiveness of Personalized Communication,Netherlands,online experiment,289.0,email/newsletter,demographic,10,10,0.029,True
+53,44,van den Putte/Smit/Maslowska,2011,Is Personalized Communication Superior? the Effectiveness of Personalization and the Role of Consumers’ Characteristics,Netherlands,online experiment,124.0,email/newsletter,demographic,1,1,0.0,True
+54,45,Maslowska/van den Putte/Smit,2011,"The Effectiveness of Personalized E-mail Newsletters
+and the Role of Personal Characteristics",Netherlands,online experiment,105.0,email/newsletter,demographic,10,10,0.066,True
+55,46,Maslowska/Smit/van den Putte - Netherlands sample,2013,"Assessing the cross-cultural applicability of
+tailored advertising",Netherlands,online experiment,57.0,"""online ad""","demographic, psychographic",8,8,0.109,True
+56,46,Maslowska/Smit/van den Putte - Poland sample,2013,"Assessing the cross-cultural applicability of
+tailored advertising",Poland,online experiment,59.0,"""online ad""","demographic, psychographic",8,8,0.384,True
+57,47,Perez/Steinhart - study 1,2014,"Not so personal: The benefits of social identity ad
+appeals with activation in advertising",Israel?,online experiment,90.0,"""online ad""",demographic,6,6,0.102,True
+58,47,Perez/Steinhart - study 2,2014,"Not so personal: The benefits of social identity ad
+appeals with activation in advertising",Israel?,online experiment,115.0,"offline (e.g., print)","demographic, socioeconomic",1,1,0.397,True
+59,47,Perez/Steinhart - study 3,2014,"Not so personal: The benefits of social identity ad
+appeals with activation in advertising",Israel?,online experiment,115.0,"""online ad""",demographic,9,4,0.178,True
+60,48,Song/Kim/Kim/Lee/Lee - study 1,2016,"Effects of personalized e-mail messages on privacy risk:
+Moderating roles of control and intimacy",South Korea,online experiment,102.0,email/newsletter,none coded,4,4,0.336,True
+61,48,Song/Kim/Kim/Lee/Lee - study 2,2016,"Effects of personalized e-mail messages on privacy risk:
+Moderating roles of control and intimacy",South Korea,online experiment,110.0,email/newsletter,none coded,2,2,0.246,True
+62,48,Song/Kim/Kim/Lee/Lee - study 3,2016,"Effects of personalized e-mail messages on privacy risk:
+Moderating roles of control and intimacy",South Korea,online experiment,168.0,email/newsletter,none coded,1,0,,False
+63,49,van Reijmersdal/Rozendaal/Smink/van Noort/Buijzen,2017,Processes and effects of targeted online advertising among children,Netherlands,online experiment,231.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",psychographic,30,28,0.4,True
+64,50,Pfiffelmann/Dens/Soulez,2020,Personalized advertisements with integration of names and photographs: Aneye-tracking experimen,Belgium,lab experiment (eye-tracking study),72.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",demographic,29,28,0.183,True
+65,51,Sam/Chatwin,2019,"Understanding WeChat Users' Motivations, Attitudes, and Intention of Reading Promotional Material",China,,364.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",none coded,11,11,0.411,True
+66,52,Nyheim/Xu/Zhang/Mattila,2014,Predictors of avoidance towards personalization of restaurant smartphone advertising: A study from the Millennials’ perspective,(presumably) USA,,140.0,app,none coded,4,4,-0.211,True
+67,53,Serino/Furner/Smatt,2005,Making it personal: How personalization affects trust over time,(presumably) USA,online experiment,61.0,app,,8,3,0.143,True
+68,54,Pappas/Kourouthanassis/Giannakos/Chrissikopoulos,2014,Shiny happy people buying: the role of emotionson personalized e-shopping,Greece,,182.0,"""online ad""",none coded,3,3,0.342,True
+69,55,Pappas/Kourouthanassis/Giannakos/Chrissikopoulos,2017,Sense and sensibility in personalized e-commerce: Howemotions rebalance the purchase intentions of persuadedcustomers,Greece,online survey,582.0,"""online ad""",none coded,4,4,0.669,True
+70,56,Pappas/Kourouthanassis/Giannakos/Lekakos,2017,The interplay of online shopping motivations and experiential factors on personalized e-commerce: a complexity theory approach,Greece,online survey,401.0,"""online ad""",none coded,8,8,0.442,True
+71,57,Winter/Maslowska/Vos,2021,The effects of trait-based personalization in social media advertising,no info - USA? MTurk,online experiment,936.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",psychographic,27,27,0.163,True
+72,58,Zalova/Karaduman,2018,The Effects of Personalized Online Promotions on Consumer Loyalty - A Study in Turkey,Turkey,,147.0,,none coded,1,1,0.635,True
+73,59,Park,2014,"The effects of personalization on user continuance
+in social networking sites",USA,online survey,677.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",none coded,3,3,0.339,True
+74,60,Puzakova/Rocereto/Kwak - study 1,2013,Ads are watching me - A view from the interplay between anthropomorphism and customisation,USA,lab experiment,91.0,website,,7,0,,False
+75,60,Puzakova/Rocereto/Kwak - study 2,2013,Ads are watching me - A view from the interplay between anthropomorphism and customisation,USA,lab experiment,98.0,website,,9,0,,False
+76,61,Liu/Shan/Pigneur,2016,"The role of personalized services and control:
+An empirical evaluation of privacy calculus and
+technology acceptance model in the mobile
+context",(presumably) Switzerland ?,online experiment,308.0,app,geographic,8,8,0.152,True
+77,62,Liang/Li/Turban,2009,Personalized Services as Empathic Responses: the Role of intimacy,Taiwan,online experiment,463.0,email/newsletter,"demographic, psychographic",10,7,0.477,True
+78,63,Stoecklin-Serino,2005,"Building Trust: An Examination of the Impacts of Brand Equity, Security, and Personalization on Trust Processes",USA,lab experiment,182.0,online recommendation agent,,13,0,,False
+79,64,Yu/Hudders/Cauberghe,2016,"Luxury Brands in the Digital Era: A Cross-Cultural Comparison of the
+Effectiveness and Underlying Mechanisms of Personalized Advertising","China, Netherlands",online experiment,240.0,email/newsletter,,5,1,-0.18,True
+80,65,Xu/Liao/Li - survey,2008,"Combining empirical experimentation and modeling techniques:
+A design research approach for personalized mobile
+advertising applications",China,,135.0,"""mobile ad""",none coded,1,1,0.249,True
+81,65,Xu/Liao/Li - experiment,2008,"Combining empirical experimentation and modeling techniques:
+A design research approach for personalized mobile
+advertising applications",China,,183.0,"""mobile ad""","demographic, psychographic",3,3,0.198,True
+82,66,Daems/de Keyzer/de Pelsmacker/Moons,2019,Personalized and Cued Advertising aimed at Children,Belgium,online experiment,167.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",psychographic,3,3,0.08,True
+83,67,Dodoo/Wen,2019,"A Path to Mitigating SNS Ad Avoidance: Tailoring
+Messages to Individual Personality Traits",USA,online experiment,350.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",psychographic,5,5,0.08,True
+84,68,Dodoo/Wu,2019,"Exploring the anteceding impact of personalised
+social media advertising on online impulse buying
+tendency",USA,online survey,249.0,,none coded,5,4,0.32,True
+85,69,Kim/Gambino,2016,Do we trust the crowd or information system? Effects ofpersonalization and bandwagon cues on users' attitudes andbehavioral intentions toward a restaurant recommendation website,USA,online experiment,267.0,website,psychographic,6,6,0.232,True
+86,70,Hsu/Fu,2018,"Enhancing the influence of pop-up advertisements
+on advertising effects from the perspective of
+personalization and placement",Taiwan,online experiment,296.0,website,,2,0,,False
+87,71,Huang/Krasonikolakis/Bazaki,2014,"Chinese Customers Preferences' towards different types of
+Location-Based Advertising (LBA)",China,online survey,224.0,,none coded,2,2,0.151,True
+88,72,Wijenayake/Pathirana,2019,"A study on factors influencing online behavioral advertising avoidance (Oba): Special reference
+to Sri Lankan online advertising",Sri Lanka,,384.0,,none coded,4,4,0.557,True
+89,73,Hassan/Fatima/Akram/Abbas/Hasnain,2013,"Determinants of Consumer Attitude Towards Social-Networking Sites
+Advertisement: Testing the Mediating Role of Advertising Value",Pakistan,face-to-face survey,310.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",none coded,18,18,0.401,True
+90,74,van Doorn/Hoekstra - study 1,2013,"Customization of online advertising: The role
+of intrusiveness",Netherlands,online experiment,223.0,website,"demographic, behavioral",4,4,0.393,True
+91,74,van Doorn/Hoekstra - study 2,2013,"Customization of online advertising: The role
+of intrusiveness",Netherlands,online experiment,467.0,website,"demographic, behavioral",4,4,0.301,True
+92,75,Wong/Guan,2018,Personalisation in Location-based Advertising: The  Moderating Effect of Brand Familiarity,Singapore,online experiment,100.0,app,"demographic, psychographic, geographic",2,2,0.364,True
+93,76,Matz/Kosinski/Nave/Stillwell - study 1,2017,Psychological targeting as an effective approach to digital mass persuasion,USA? Facebook,online field experiment,3129993.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",,6,0,,False
+94,76,Matz/Kosinski/Nave/Stillwell - study 2,2017,Psychological targeting as an effective approach to digital mass persuasion,USA? Facebook,online field experiment,84176.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",,6,0,,False
+95,76,Matz/Kosinski/Nave/Stillwell - study 3,2017,Psychological targeting as an effective approach to digital mass persuasion,USA? Facebook,online field experiment,534250.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",,2,0,,False
+96,77,White/Zahay/Thorbjornsen/Shavitt - study 1,2008,Getting too personal: Reactance to highly personalized email solicitations,(presumably) USA but one author from Norway),,86.0,email/newsletter,"demographic, psychographic, geographic",5,0,,False
+97,77,White/Zahay/Thorbjornsen/Shavitt - study 2,2008,Getting too personal: Reactance to highly personalized email solicitations,(presumably) USA but one author from Norway),,331.0,email/newsletter,"demographic, psychographic, geographic",9,1,0.0,True
+98,78,Gazley/Hunt/McLaren,2015,"The effects of location-basedservices
+on consumer purchase
+intention at point of purchase",New Zealand,online experiment,422.0,SMS/MMS,psychographic,5,5,0.345,True
+99,79,Barnard,2014,"Are Consumers Put off by Retargeted Ads on Social
+Media? Evidence for Perceptions of Marketing
+Surveillance and Decreased Ad Effectiveness",USA,lab experiment,280.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",behavioral,9,9,0.155,True
+100,80,Bartsch/Kloß,2019,"Personalized charity advertising. Can personalized
+prosocial messages promote empathy, attitude
+change, and helping intentions toward stigmatized
+social groups?",Germany,online experiment,150.0,,,6,5,0.127,True
+101,81,Zarouali/Poels/Walrave/Ponnet - study 2,2018,"The impact of regulatory focus on adolescents’
+evaluation of targeted advertising on social
+networking sites",Belgium,classroom experiment conducted at the school,72.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)","demographic, psychographic, geographic",5,1,0.321,True
+102,82,Zarouali/Ponnet/Walrave/Poels,2017,"""Do you like cookies?"" Adolescents' skeptical processing of retargeted Facebook-ads and the moderating role of privacy concern and a textual debriefing",Belgium,classroom experiment conducted at the school,362.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",behavioral,7,2,0.39,True
+103,83,Tran/Lin/Baalbaki/Guzmán - study 1 (survey),2020,How personalized advertising affects equity of brands advertised on Facebook? A mediation mechanism,(presumably) USA,online survey,390.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",,6,3,0.75,True
+104,83,Tran/Lin/Baalbaki/Guzmán - study 2 (experiment),2020,How personalized advertising affects equity of brands advertised on Facebook? A mediation mechanism,(presumably) USA,online experiment,160.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)","psychographic, behavioral",5,5,0.521,True
+105,84,Walrave/Poels/Antheunis/van den Broeck/van Noort,2018,Like or dislike? Adolescents’ responses to personalized social network site advertising,Belgium (?),online experiment,40.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",demographic,10,5,0.443,True
+106,85,Ahn/Bailenson - study 1,2011,Self-Endorsing Versus Other-Endorsing in Virtual Environments: The Effect on Brand Attitude and Purchase Intention,(presumably) USA,online experiment,80.0,"""online ad""",demographic,2,2,0.264,True
+107,86,Bellman/Murphy/Treleaven-Hassard/O'Farrell/Qiu/Varan,2013,Using Internet Behavior to Deliver Relevant Television Commercials,Australia,lab experiment,211.0,TV,behavioral,18,18,0.009,True
+108,87,Sanz-Blas/Ruiz-Mafé/Martí-Parreño,2015,Message-driven factors influencing opening and forwarding of mobile advertising messages,Spain,in-class survey,355.0,"""mobile ad""",none coded,7,7,0.491,True
+109,88,Brinson/Eastin,2016,"Juxtaposing the persuasion knowledge model and privacy paradox: An experimental look at advertising personalization, public policy and public understanding",USA,online experiment,382.0,website,,1,0,,False
+110,89,Brinson/Eastin/Cicchirillo,2018,Reactance to Personalization: Understanding the Drivers Behind the Growth of Ad Blocking,USA,online survey,779.0,"""online ad""",,5,0,,False
+111,90,Brinson/Eastin/Bright,2018,"Advertising in a Quantified World: A Proposed Model of Consumer Trust, Attitude Toward Personalized Advertising And Outcome Expectancies",USA,online survey,403.0,app,,7,0,,False
+112,91,Bleier/Eisenbeiss - pilot study,2015,The Importance of Trust for Personalized Online Advertising,Germany,field experiment,72.0,"""online ad""",behavioral,2,2,-0.003,True
+113,91,Bleier/Eisenbeiss - main study,2015,The Importance of Trust for Personalized Online Advertising,Germany,online experiment,252.0,website,,18,11,0.184,True
+114,92,Li/Lin/Chiu,2014,Enhancing Targeted Advertising with Social Context Endorsement,(presumably) Taiwan,online experiment,284.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",,10,0,,False
+115,93,Samat/Acquisti/Babcock - evaluation study,2017,Raise the Curtains: The Effect of Awareness About Targeting on Consumer Attitudes and Purchase Intentions - Evaluation Study,"(presumably) USA (MTurk, authors from USA)",online experiment,697.0,"""online ad""",behavioral,4,4,0.081,True
+116,94,Wu/Hsiao,2017,"Involvement, Content, and Interactivity Drivers for Consumer Loyalty in Mobile Advertising: The Mediating Role of Advertising Value",Taiwan,online survey,456.0,"""mobile ad""",none coded,12,12,0.287,True
+117,95,McCorkle/Jurkus/Auruskeviciene/Reardon,2013,The Antecedent Effects of SMS Marketing on Consumer Intentions,Lithuania,online survey,196.0,"""mobile ad""",none coded,1,1,0.093,True
+118,96,Dogruel,2019,"Too much information!? Examining
+the impact of different levels of
+transparency on consumers’
+evaluations of targeted advertising",Germany,online experiment,174.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)","geographic, behavioral",15,15,0.1,True
+119,97,Semeradova/Weinlich,2019,Computer Estimation of Customer Similarity with Facebook Lookalikes - Advantages and Disadvantages of Hyper-Targeting,Czech Republic,online experiment,,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",,1,0,,False
+120,98,Schrage/Hubert/Linzmajer - main experiment,2019,"Content is King? The Effectiveness of Message Content, Personalization, and Location in Mobile In-Store Advertising",Germany,online experiment,625.0,app,none coded,2,1,-0.103,True
+121,99,Sahni/Wheeler/Chintagunta - experiment 1,2018,"Personalization in Email Marketing: The Role of
+Noninformative Advertising Content",no info,field experiment,68088.0,email/newsletter,demographic,5,5,-0.006,True
+122,99,Sahni/Wheeler/Chintagunta - experiment 2,2018,"Personalization in Email Marketing: The Role of
+Noninformative Advertising Content",Latin America (?),field experiment,1111130.0,email/newsletter,demographic,5,5,0.004,True
+123,99,Sahni/Wheeler/Chintagunta - experiment 3,2018,"Personalization in Email Marketing: The Role of
+Noninformative Advertising Content",USA,field experiment,5000.0,email/newsletter,demographic,5,5,0.006,True
+124,99,Sahni/Wheeler/Chintagunta - experiment 4,2018,"Personalization in Email Marketing: The Role of
+Noninformative Advertising Content",no info,field experiment,1411510.0,email/newsletter,demographic,10,10,0.0,True
+125,100,Tam/Ho - study 1,2006,Understanding the Impact of Web Personalization on User Information Processing and Decision Outcomes,Hong Kong,lab experiment,207.0,website,demographic,8,6,0.132,True
+126,101,Ünal/Ercis/Keser,2011,Attitudes Towards Mobile Advertising - A Research to Determine the Differences between the Attitudes of Youth and Adults,Turkey,face-to-face survey,377.0,"""mobile ad""",none coded,1,1,0.817,True
+127,102,Shareef/Dwivedi/Kumar/Kumar,2017,"Content design of advertisement for consumer exposure:
+Mobile marketing through short messaging service.",Bangladesh,mail-in survey,221.0,SMS/MMS,none coded,9,8,0.374,True
+128,103,Riquelme/Rios/Enezi,2012,Drivers of three SMS ad responses,Kuwait,,232.0,SMS/MMS,none coded,8,7,0.553,True
+129,104,Gutierrez/O'Leary/Rana/Dwivedi/Calle,2018,Using privacy calculus theory to explore entrepreneurial directions in mobile location-based advertising,various in Europe and the Americas,online survey,252.0,,none coded,1,1,0.228,True
+130,105,Rajala/Westerlund,2010,Antecedents to Consumers' Acceptance of Mobile Advertisements - A Hierarchical Construct PLS Structural Equation Model,Finland and Netherlands,online survey,103.0,"""mobile ad""",none coded,8,7,0.322,True
+131,106,Bang/Wojdynski,2016,Tracking Users' Visual Attention and Responses to Personalized Advertising Based on Task Cognitive Demand,USA,eye-tracking experiment,93.0,website,"demographic, socioeconomic, geographic",11,9,0.135,True
+132,107,Wierich/Zielke,2014,"How retailer coupons increase
+attitudinal loyalty – the impact of
+three coupon design elements",Germany,online experiment,772.0,,demographic,2,2,0.26,True
+133,108,Lee/Kim/Sundar,2015,"Customization in location-based advertising: Effects of tailoring source,
+locational congruity, and product involvement on ad attitudes",South Korea,lab experiment,115.0,SMS/MMS,"psychographic, geographic",2,2,-0.013,True
+134,109,Bol/Dienlin/Kruikemeier/Sax/Boerman/Strycharz/Helberger/deVreese,2018,"Understanding the Effects of Personalization as a
+Privacy Calculus: Analyzing Self-Disclosure Across
+Health, News, and Commerce Contexts",Netherlands,online experiment,1131.0,website,,26,24,-0.009,True
+135,110,Frick/Li,2016,Personalization in Social Retargeting - A Field Experiment,Europe,field experiment,3476626.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",,4,0,,False
+136,111,Kang/Shin/Tam,2016,Differential responses of loyal versus habitual consumers towardsmobile site personalization on privacy management,USA,online experiment,73.0,website,"psychographic, geographic",4,4,0.288,True
+137,112,Köster/Rüth/Hamborg/Kaspar,2015,Effects of Personalized Banner Ads on Visual Attention and Recognition Memory,Germany,lab experiment,48.0,website,"demographic, socioeconomic, geographic",15,10,0.066,True
+139,114,Saadeghvaziri/Hosseini,2011,"Mobile advertising: An investigation of factors creating
+positive attitude in Iranian customers",Iran,pen and paper survey,652.0,"""mobile ad""",,5,0,,False
+140,115,Frick - chapter 3,2018,Social Influence and Visual Attention in the Personalization Privacy Paradox: An Eye Tracking Study,Europe,lab experiment - eye-tracking,187.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",,7,4,0.3,True
+141,116,Lee/Hill,2013,"Utilitarian and hedonic perceptions of short message
+service mobile marketing",USA,online experiment,1396.0,SMS/MMS,,2,0,,False
+142,117,Lee/Cho,2017,An empirical investigation on the antecedents ofconsumers’ cognitions of and attitudes towardsdigital signage advertising,South Korea,field survey,269.0,other,none coded,14,13,0.376,True
+143,118,Hamby/Ilyuk - study 3,2019,"A Wolf in Sheep's Clothing - How Humanized, Retargeted Ads Intrude in Social Contexts",USA,online experiment,168.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",behavioral,6,6,0.028,True
+144,119,van den Broeck/Poels/Walrave,2017,A Factorial Survey Study on the Influence of Advertising Place and the Use of Personal Data on User Acceptance of Facebook Ads,presumably Belgium,online experiment,409.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",,8,0,,False
+145,120,Malheiros/Jennett/Patel/Brostoff/Sasse,2012,Too Close for Comfort: A Study of the Effectiveness and Acceptability of Rich-Media Personalized Advertising,presumably UK,online experiment,30.0,website,demographic,22,7,0.193,True
+146,121,Zhang/Lu/Gupta/Zhao - RenRen sample,2014,"What motivates customers to participate in social commerce?
+The impact of technological environments and virtual customer
+experiences",China,online survey,563.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",none coded,7,7,0.531,True
+147,121,Zhang/Lu/Gupta/Zhao - Weibo sample,2014,"What motivates customers to participate in social commerce?
+The impact of technological environments and virtual customer
+experiences",China,online survey,446.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",none coded,7,7,0.562,True
+148,122,Shanahan/Tran/Taylor,2019,"Getting to know you: Social media personalization as a means of enhancing
+brand loyalty and perceived quality",presumably USA (American service brands used),online survey,242.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",none coded,8,6,0.72,True
+149,123,Shaheen/Loghi/Mahmood/Abid,2017,"Factors Influencing Consumers’ Attitude,
+Intention and Behavior Towards Short Message
+Service-Based Mobile Advertising in Pakistan",Pakistan,online and in-person survey,245.0,SMS/MMS,none coded,8,8,0.13,True
+150,124,Sari/Rhamadan/Shihab,2016,"The Effects of Customization and Permission on
+Location-Based Advertising toward Consumer
+Behavioural Intention",Indonesia,online survey,835.0,,none coded,1,1,0.446,True
+151,125,Summers/Smith/Reczek - study 1,2016,"An Audience of One: Behaviorally Targeted
+Ads as Implied Social Labels",USA,lab experiment,188.0,"""online ad""",,16,9,0.143,True
+152,125,Summers/Smith/Reczek - study 2,2016,"An Audience of One: Behaviorally Targeted
+Ads as Implied Social Labels",USA,lab session followed by online survey,147.0,"""online ad""",,17,9,0.243,True
+153,125,Summers/Smith/Reczek - study 3,2016,"An Audience of One: Behaviorally Targeted
+Ads as Implied Social Labels",USA,lab experiment,178.0,"""online ad""",behavioral,6,4,0.158,True
+154,125,Summers/Smith/Reczek - study 4,2016,"An Audience of One: Behaviorally Targeted
+Ads as Implied Social Labels",USA,online experiment,269.0,"""online ad""",behavioral,4,1,0.355,True
+155,126,Summers - study 2A,2016,Behaviorally Targeted Ads as Implied Social Labels,USA,lab experiment,154.0,"""online ad""",,15,7,0.171,True
+156,126,Summers - study 3,2016,Behaviorally Targeted Ads as Implied Social Labels,USA,lab experiment,234.0,"""online ad""",behavioral,3,1,0.248,True
+157,126,Summers - study 6,2016,Behaviorally Targeted Ads as Implied Social Labels,USA,online experiment,196.0,"""online ad""","psychographic, behavioral",4,1,0.137,True
+158,127,Postma/Brokke,2002,"Personalisation in practice: The
+proven effects of personalisation",Netherlands? (authors),field experiment,,email/newsletter,,3,0,,False
+159,128,Briers/Dewitte/van den Bergh,2006,E-zines Silence the Brand Detractors,Belgium,"first survey in person, then e-zines and 2nd survey online",555.0,email/newsletter,,3,0,,False
+160,129,Choeh/Lee,2008,Mobile push personalization and user experience,South Korea,field experiment,456.0,"""mobile ad""",,1,0,,False
+161,130,Štroch/Stoklasa - geeting study,2017,Methods for Creating Personalized Marketing Content in B2B Online Communication,Czech Republic,field experiment (A/B testing),25000.0,email/newsletter,demographic,2,0,,False
+162,130,Štroch/Stoklasa - content study,2017,Methods for Creating Personalized Marketing Content in B2B Online Communication,Czech Republic,field experiment (A/B testing),25000.0,email/newsletter,behavioral,2,0,,False
+163,131,Zou/Xu/Fang/Li,2016,"The effectiveness of location-based advertising:
+when, where, and to whom",China,field experiment,11744.0,SMS/MMS,demographic,1,1,0.361,True
+164,132,Chen/Su/Yen,2014,"Location-based advertising in an emerging market:
+a study of Mongolian mobile phone users",Mongolia,online experiment,464.0,email/newsletter,demographic,2,2,-0.19,True
+165,133,Steinmann/Mau/Schramm-Klein,2015,"Brand Communication Success in
+Online Consumption Communities: An
+Experimental Analysis of the Effects of
+Communication Style and Brand
+Pictorial Representation",Germany,online experiment,108.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",demographic,12,12,-0.035,True
+166,134,Bues/Steiner/Stafflage/Krafft,2017,"How Mobile In-Store Advertising
+Influences Purchase Intention:
+Value Drivers and Mediating Effects
+from a Consumer Perspective",Germany,online experiment,1394.0,SMS/MMS,,4,1,0.081,True
+167,135,Lee,2010,Factors Influencing Attitudes towards Mobile Location-based Advertising,Taiwan,,374.0,SMS/MMS,none coded,1,1,0.232,True
+168,136,Lee,2015,Factors influencing effects of location-based EMS advertising: different situational contexts for both genders,Taiwan,,387.0,other,none coded,1,1,0.269,True
+169,137,Ma/Suntornpithug/Karaatli,2009,Mobile Advertising: Does it work for Everyone?,USA,online survey,239.0,"""mobile ad""",none coded,7,7,0.404,True
+170,138,Kir/Altinbasak,2016,How to Increase the Participation of Customers to Location-Based Mobile Marketing: The Case of an Emerging Country,Turkey?,online survey,364.0,,none coded,9,9,0.444,True
+171,139,Lee/Lee,2009,Psychological reactance to online recommendation services,South Korea,online experiment,205.0,website,"demographic, behavioral",8,8,0.378,True
+172,140,Zhao/Lu/Gupta,2012,Disclosure Intention of Location-Related Information in Location-Based Social Network Services,China,online survey,368.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",none coded,8,8,0.369,True
+173,141,Windels/Heo/Jeong/Porter/Jung/Wang,2018,My friend likes this brand: Do ads with social context attract more attention on social networking sites?,USA,lab experiment (eye-tracking study),113.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",behavioral,3,3,-0.325,True
+174,142,Kramer/Spolter-Weisfeld/Thakkar - study 1,2007,The Effect of Cultural Orientation on Consumer Responses to Personalization,USA,lab experiment,121.0,website,psychographic,3,2,0.291,True
+175,142,Kramer/Spolter-Weisfeld/Thakkar - study 2,2007,The Effect of Cultural Orientation on Consumer Responses to Personalization,USA,lab experiment (?),236.0,website,psychographic,5,1,0.555,True
+176,142,Kramer/Spolter-Weisfeld/Thakkar - study 3,2007,The Effect of Cultural Orientation on Consumer Responses to Personalization,USA,lab experiment (?),231.0,website,psychographic,5,5,0.156,True
+177,143,Lambrecht/Tucker - confirmatory lab study,2013,"When Does Retargeting Work? Information
+Specificity in Online Advertising",USA,online experiment,162.0,website,,4,1,-0.715,True
+178,143,Lambrecht/Tucker - appendix study 1,2013,"When Does Retargeting Work? Information
+Specificity in Online Advertising",USA,online experiment,186.0,website,,4,0,,False
+179,144,Tucker - main study,2014,"Social Networks, Personalized Advertising,
+and Privacy Controls",USA,online field experiment,1200000.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)","psychographic, socioeconomic",1,1,-0.014,True
+180,144,Tucker - appendix study,2014,"Social Networks, Personalized Advertising,
+and Privacy Controls",USA,online experiment,156.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",,4,0,,False
+183,147,Yi - study 1a,2020,When Personalization Backfires,presumably USA,online experiment,302.0,offline - salesperson encounter,"demographic, behavioral",2,2,-0.193,True
+184,147,Yi - study 1b,2020,When Personalization Backfires,presumably USA,online experiment,398.0,offline - salesperson encounter,"demographic, behavioral",2,2,-0.005,True
+185,147,Yi - study 1c,2020,When Personalization Backfires,presumably USA,online experiment,300.0,offline - salesperson encounter,behavioral,2,2,-0.173,True
+186,147,Yi - study 2,2020,When Personalization Backfires,presumably USA,online experiment,520.0,online recommendation agent,psychographic,2,2,-0.146,True
+187,147,Yi - study 3,2020,When Personalization Backfires,presumably USA,online experiment,261.0,online recommendation agent,psychographic,2,2,-0.017,True
+188,147,Yi - study 4,2020,When Personalization Backfires,presumably USA,online experiment,302.0,offline - salesperson encounter,"demographic, behavioral",4,4,-0.043,True
+189,147,Yi - study 5,2020,When Personalization Backfires,presumably USA,online experiment,109.0,online recommendation agent,"demographic, behavioral",7,4,-0.196,True
+190,147,Yi - study 6,2020,When Personalization Backfires,presumably USA,online experiment,362.0,online recommendation agent,psychographic,4,4,-0.073,True
+191,147,Yi - study 7,2020,When Personalization Backfires,presumably USA,online experiment,370.0,"""online ad""",none coded,6,4,0.236,True
+192,148,Lee/Cranage,2011,"Personalisationeprivacy paradox: The effects of personalisation and privacy
+assurance on customer responses to travel Web sites",USA,online experiment,120.0,website,,6,0,,False
+193,149,Le/Wang,2019,"Integrative perceived values
+influencing consumers’ attitude
+and behavioral responses toward
+mobile location-based advertising:
+an empirical study in Vietnam",Vietnam,,459.0,,none coded,11,11,0.376,True
+194,150,Koch/Benlian,2015,Promotional tactics for online viral marketing campaigns: How scarcity and personalization affect seed stage referrals,Germany,online field experiment,119.0,website,,3,0,,False
+195,151,Dhanya/Jaidev,2019,"Perceived Personalization, Privacy
+Concern, e-WOM and Consumers’ Click
+Through Intention in Social Advertising",India,online survey,292.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",none coded,3,1,0.767,True
+196,152,Setyani/Zhu/Hidayanto/Sandhyaduhita/Hsiao,2019,Exploring the psychological mechanisms from personalized advertisements to urge to buy impulsively on social media,Indonesia,online survey,862.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",none coded,7,7,0.373,True
+197,153,Jackson,2018,A perfect fit - Personalization versus privacy,(presumably) USA,online experiment,223.0,,,6,0,,False
+198,154,Rony - study 1,2018,"Online Behavioral Advertising (OBA): The Influence of Reciprocity, Personalization, and Ad Content Type on Consumers' Attitude and Intention",USA,online experiment,403.0,website,"demographic, behavioral",18,14,0.018,True
+199,154,Rony - study 2,2018,"Online Behavioral Advertising (OBA): The Influence of Reciprocity, Personalization, and Ad Content Type on Consumers' Attitude and Intention",USA,online experiment,402.0,website,"demographic, behavioral",18,14,0.021,True
+200,155,Ahn/Phua/Shan - study 1,2017,"Self-endorsing in digital advertisements: Using virtual selves to
+persuade physical selves",USA,online experiment,63.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",demographic,7,6,0.199,True
+201,155,Ahn/Phua/Shan - study 2,2017,"Self-endorsing in digital advertisements: Using virtual selves to
+persuade physical selves",USA,online experiment,75.0,website,demographic,12,9,0.275,True
+202,156,Hess/Kelley/Scott/Mende/Schumann - study 1,2020,Getting Personal in Public!? How Consumers Respond to Public Personalized Advertising in Retail Stores - study 1,USA?,online experiment,176.0,other,,4,0,,False
+203,156,Hess/Kelley/Scott/Mende/Schumann - follow-up study,2020,Getting Personal in Public!? How Consumers Respond to Public Personalized Advertising in Retail Stores - Follow-up study,USA?,online experiment,83.0,other,,1,0,,False
+204,157,Wirtz/Göttel/Daiser,2017,Social Networks - Usage Intensity and Effects on Personalized Advertising,Germany,online survey,201.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",,6,1,0.991,True
+205,158,Čaić/Mahr/Aguirre/deRuyter/Wetzels,2015,"""Too Close for Comfort"": The Negative Effects of Location-Based Advertising",no info - Netherlands?,,79.0,"""mobile ad""",geographic,4,2,0.395,True
+206,159,Tran/Muldrow/Ho - study 1,2020,Understanding drivers of brand love - the role of personalized ads on social media,no info - USA?,online survey,275.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",,4,3,0.659,True
+207,159,Tran/Muldrow/Ho - study 2,2020,Understanding drivers of brand love - the role of personalized ads on social media,no info - USA?,online survey,242.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",,12,9,0.47,True
+208,160,Bleier/Eisenbeiss - field exp 1,2015,"Personalized Online Advertising Effectiveness: The
+Interplay of What, When, and Where",Germany,field experiment,439123.0,website,behavioral,6,6,0.015,True
+209,160,Bleier/Eisenbeiss - field exp 2,2015,"Personalized Online Advertising Effectiveness: The
+Interplay of What, When, and Where",Germany,field experiment,641136.0,website,behavioral,2,2,0.013,True
+210,160,Bleier/Eisenbeiss - lab exp 1,2015,"Personalized Online Advertising Effectiveness: The
+Interplay of What, When, and Where",Germany,lab experiment,355.0,website,,6,0,,False
+211,160,Bleier/Eisenbeiss - lab exp 2,2015,"Personalized Online Advertising Effectiveness: The
+Interplay of What, When, and Where",Germany,lab experiment,312.0,website,,6,0,,False
+212,161,Tsekouras/Frick/Li,2016,Don't Take It Personally: The Effect of Explicit Targeting in Advertising Personalization,Western Europe,field experiment,127677.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",,11,0,,False
+213,162,Maslowska - chapter 4,2013,"""Just for you!"" A study into the effectiveness and the mechanism of customized
+communication",presumably Netherlands,online experiment,208.0,,none coded,6,6,0.25,True
+214,163,Munz/Jung/Alter,2020,"Name Similarity Encourages Generosity: A Field
+Experiment in Email Personalization",USA,field experiment,30297.0,,demographic,5,4,0.053,True
+215,164,Ruhrberg/Kirstein/Baran,2017,"User Acceptance of Personalized and
+Context-Specific Online Advertising",Germany,online experiment,1001.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",none coded,32,8,-0.289,True
+216,165,Kang/Namkung,2019,The role of personalization on continuance intention in food service mobile apps: A privacy calculus perspective,South Korea,online survey,348.0,app,none coded,6,6,0.623,True
+217,166,Howard/Kerin - study 1,2004,"The Effects of Personalized Product
+Recommendations on Advertisement Response Rates:
+The ""Try This. It Works!"" Technique",USA,field experiment,2000.0,"offline (e.g., print)",demographic,2,2,0.005,True
+218,166,Howard/Kerin - study 2,2004,"The Effects of Personalized Product
+Recommendations on Advertisement Response Rates:
+The ""Try This. It Works!"" Technique",USA,field experiment,183.0,"offline (e.g., print)",demographic,4,4,0.091,True
+219,166,Howard/Kerin - study 3,2004,"The Effects of Personalized Product
+Recommendations on Advertisement Response Rates:
+The ""Try This. It Works!"" Technique",USA,field experiment,2000.0,"offline (e.g., print)",demographic,8,2,0.094,True
+220,167,DeKeyzer/Dens/DePelsmacker - study 1,2021,"How and When Personalized Advertising Leads to Brand Attitude, Click, and
+WOM Intention",presumably Belgium,online experiment,202.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",none coded,4,4,0.247,True
+221,167,DeKeyzer/Dens/DePelsmacker - study 2,2021,"How and When Personalized Advertising Leads to Brand Attitude, Click, and
+WOM Intention",presumably Belgium,online experiment,264.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",none coded,7,7,0.233,True
+222,168,Murillo-Zegarra/Ruiz-Mafe/Sanz-Blas,2020,The Effects of Mobile Advertising Alerts and Perceived Value on Continuance Intention for Branded Mobile Apps,Spain,online survey,340.0,"""mobile ad""",,11,0,,False
+223,169,Reena/Udita,2020,Impact of Personalized Social Media Advertisements on Consumer Purchase Intention,India,online survey,110.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",none coded,1,1,0.054,True
+224,170,Nandi/Dample,2020,Marketing Effectiveness via Persuasive Advertising in the Digital Age,India,online survey,207.0,"""online ad""",none coded,1,1,0.273,True
+225,171,Rhee/Choi,2020,"Effects of personalization and social role in voice shopping: An
+experimental study on product recommendation by a conversational
+voice agent",South Korea,lab experiment,122.0,other,"demographic, psychographic",4,4,0.337,True
+226,172,Segijn/vanVoorfeld/Vakeel,2021,"The Role of Ad Sequence and Privacy Concerns in
+Personalized Advertising: An Eye-Tracking Study
+into Synced Advertising Effects",USA,eye-tracking lab experiment,118.0,app,,9,0,,False
+227,173,Zhang/Wakefield/Huang/Li,2020,"Exploring determinants of
+consumers’ attitudes toward
+real-time bidding (RTB) advertising",authors from China (including 1st author) and USA,online survey,437.0,website,none coded,7,6,0.276,True
+228,174,Morimoto,2020,"Privacy concerns about personalized advertising across
+multiple social media platforms in Japan: the relationship
+with information control and persuasion knowledge",Japan,online survey,600.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",,5,0,,False
+229,175,Shan/Chin/Dyana,2020,Determinants the Behavioral Intention of Malaysian Mobile Users in Mobile Advertising,Malaysia,,269.0,"""mobile ad""",none coded,1,1,0.732,True
+230,176,Bermes/Hartmann/Danckwerts,2020,Crossing the Line between Cool and Creepy – Non-Linearity of Personalization in Online Retailing,Germany,online survey,278.0,online recommendation agent,none coded,3,3,0.042,True
+231,177,Indrabrata/Balqiah,2020,Effect of Perceived Personalization and Self Expressive Brand towards Perceived Quality and Brand Loyalty of Local Footwear Brands on Instagram,Indonesia,online survey,386.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",none coded,2,2,0.413,True
+233,179,Pal/Arpnikanondt/Razzaque,2020,"Personal Information Disclosure via Voice Assistants: The
+Personalization–Privacy Paradox",authors from Thailand and UK,online survey,427.0,,none coded,9,9,0.256,True
+234,180,Maslowska/Smit/van den Putte,2016,"It Is All in the Name: A Study of Consumers’
+Responses to Personalized Communication",Netherlands,online experiment,285.0,email/newsletter,none coded,34,34,0.076,True
+235,181,Tyrväinen/Karjaluoto/Saarijärvi - Finland sample,2020,"Personalization and hedonic motivation in creating customer experiences
+and loyalty in omnichannel retail",Finland,online survey,2084.0,,,8,5,0.549,True
+236,181,Tyrväinen/Karjaluoto/Saarijärvi - Sweden sample,2020,"Personalization and hedonic motivation in creating customer experiences
+and loyalty in omnichannel retail",Sweden,online survey,2334.0,,,8,5,0.651,True
+237,182,Zafar/Shen/Shahzad/Islam,2020,Relation of impulsive urges and sustainable purchase decisions in the personalized environment of social media,China,online survey,713.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",,6,1,0.711,True
+238,183,Eigenbrod/Janson/Leimeister,2018,How Digital Nudges Influence Consumers – Experimental Investigation in the Context of Retargeting,no info (presumably Germany or Switzerland),online experiment,195.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",socioeconomic,4,4,0.102,True
+239,184,Fatima/Abbas,2016,"Impact of Advertising Beliefs and Personalization on Attitude towards Advertising;
+Mediating Role of Advertising Value",Pakistan,"""questionnaire survey""",245.0,"""mobile ad""",none coded,6,6,0.319,True
+240,185,Rask/Bellman/Schweda/Treleaven-Hassard/Varan,2008,Beyond : 30 Study 19,Australia,lab experiment,201.0,TV,psychographic,4,4,-0.008,True
+241,186,Bellman/Rask/Robinson/Varan,2008,Beyond : 30 Study 25,Australia,lab experiment,200.0,TV,psychographic,8,8,0.019,True
+242,187,Bellman/Reid/Robinson/Varan,2010,Beyond : 30 Study 37,USA,lab experiment,201.0,TV,psychographic,8,8,0.064,True
+243,188,Pfiffelmann/Soulez/Dens - study 1,2019,Personalization Effects in Recruitment Advertising: The Mediating Role of Considerateness,France,online experiment,101.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",demographic,3,3,-0.008,True
+244,188,Pfiffelmann/Soulez/Dens - study 2,2019,Personalization Effects in Recruitment Advertising: The Mediating Role of Considerateness,France,online experiment,95.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",demographic,3,3,0.061,True
+245,189,Pfiffelmann,2021,Understanding Personalized Recruitment Ads Effectiveness: The Role of Personalization Level and Message Involvement,(presumably) France,online experiment,197.0,"""online ad""",demographic,9,9,0.019,True
+246,190,Pfiffelmann/Soulez,2021,"Persuasive effect of potential employees' names and
+photographs in a recruitment advertisement",France,online experiment,236.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",demographic,8,8,-0.041,True
+247,191,Kim/Wojdynski/Kim/Jun,2019,Getting a little too personal? Positive and negative effects of personalized advertising on online multitaskers,USA,lab experiment,219.0,website,"demographic, geographic",2,2,-0.307,True
+248,192,Hirsh/Kang/Bodenhausen,2012,"Personalized Persuasion: Tailoring
+Persuasive Appeals to Recipients’
+Personality Traits",(presumably) Canada?,online experiment,324.0,"""online ad""",,1,0,,False
+249,193,Matz/Segalin/Stillwell/Müller/Bos - study 3,2019,"Predicting the Personal Appeal of Marketing Images Using Computational
+Methods",USA,online experiment,399.0,"""online ad""",psychographic,2,0,,False
+250,194,Bodoff/Ho,2015,"Effectiveness of Website Personalization: Does
+the Presence of Personalized Recommendations
+Cannibalize Sampling of Other Items?",USA,online field experiment,236.0,online recommendation agent,socioeconomic,15,14,-0.053,True
+251,195,Ho/Davern/Tam,2008,"Personalization
+and Choice
+Behavior:
+The Role
+of Personality Traits",Hong Kong,online experiment,2212.0,online recommendation agent,,2,0,,False
+252,196,Arora/Bawa,2021,"Response to Personalized Marketing Communication:
+An Empirical Investigation Comparing Users and Non
+Users of Surrogate Shoppers",India,online survey,216.0,,none coded,3,3,0.428,True
+253,197,Benritter/Ketelaar/Sotgiu -study 1,2021,Behaviorally targeted location-based mobile marketing - study 1,Western Europe,lab experiment,120.0,"""mobile ad""",,6,0,,False
+254,197,Benritter/Ketelaar/Sotgiu -study 2,2021,Behaviorally targeted location-based mobile marketing - study 2,Western Europe,online experiment,296.0,"""mobile ad""",,2,0,,False
+255,198,Boerman/Kruikemeier/Bol,2021,"When is personalized advertising crossing personal boundaries? How type
+of information, data sharing, and personalized pricing influence consumer
+perceptions of personalized advertising",Netherlands,online experiment,1244.0,website,,4,0,,False
+256,199,Chen/Sun/Liu,2021,"Balancing web personalization and consumer privacy concerns:
+Mechanisms of consumer trust and reactance",China,online survey,270.0,website,,6,4,-0.05,True
+257,200,Christian/Karissa/Handoyo/Antonio,2021,"The Effect of Perceived Ads Personalization Toward Online
+Impulse Buying Tendency with Mediating and Moderating
+Variables, Evidence from Indonesian Millennial E-Commerce
+Customers",Indonesia,,,,,5,0,,False
+258,201,Grigorios/Magrizios/Kostopoulos/Drossos/Santos - study 1,2022,"Overt and covert customer data collection in online personalized
+advertising: The role of user emotions",Greece,lab experiment,139.0,"""online ad""",psychographic,8,8,0.633,True
+259,202,Jamalluddin/Azman,2020,Understanding Online Ads Personalization Using Online Behavioral Advertising (OBA) on Malaysian Consumers,Malaysia,,351.0,"""online ad""",,1,0,,False
+260,203,Li/Luo/Lu/Moriguchi - study 1 - email,2021,"The Double-Edged Effects of E-Commerce
+Cart Retargeting: Does Retargeting
+Too Early Backfire?",Japan,field experiment,33234.0,email/newsletter,behavioral,16,11,-0.015,True
+261,203,Li/Luo/Lu/Moriguchi - study 2 - SMS,2021,"The Double-Edged Effects of E-Commerce
+Cart Retargeting: Does Retargeting
+Too Early Backfire?",Japan,field experiment,23914.0,SMS/MMS,behavioral,4,0,,False
+262,204,Nguyen/Emberger-Klein/Menrad,2021,"Some like it tailor-made:
+The effectiveness of personalized
+coupons for lower-calorie
+food choices at a university canteen",Germany,quasi-natural experiment,165.0,other,,9,6,0.309,True
+263,205,Roza/Sriayudha/Khalik/Octavia,2021,CONSUMER ATTITUDE TOWARDS ADVERTISING ON INSTAGRAM: THE ROLE OF ADS PERSONALIZATION AND CONSUMER EXPERIENCE,Indonesia,online survey,200.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",none coded,1,1,0.248,True
+264,206,Song/Lim/Oh - study 1,2020,"“We think you may like this”: An investigation of electronic
+commerce personalization for privacy‐conscious consumers",USA,online experiment,205.0,app,,3,1,0.365,True
+265,206,Song/Lim/Oh - study 2,2020,"“We think you may like this”: An investigation of electronic
+commerce personalization for privacy‐conscious consumers",USA,online experiment,274.0,app,,4,0,,False
+266,207,Abedi/Koslow,2022,Can Personalization or Creativity Reduce Banner Blindness?,Australia,lab experiment,96.0,website,behavioral,5,1,0.254,True
+267,208,Aljohani,2023,"Utilization of Data Science Analytics on Mobile
+Commerce Applications Marketing Strategies:
+An Example of the Influence of Personalized Offers
+on the Usage Intentions of Saudi Consumers",Saudi Arabia,online survey,367.0,,,3,0,,False
+268,209,Antonio/DelaCruz/Jimenez/Pantoja,2022,Invasion or Personalization: An Overview on User Attitudes towards the Privacy Issues in Targeted Advertising in NCR and Its Effect in Consumer Purchase Behavior,,,,,,1,0,,False
+269,210,Ameen/Hosany/Paul - UAE sample,2022,"The personalisation-privacy paradox: Consumer interaction with smart
+technologies and shopping mall loyalty",UAE,face-to-face survey,586.0,,,5,0,,False
+270,210,Ameen/Hosany/Paul - UK sample,2022,"The personalisation-privacy paradox: Consumer interaction with smart
+technologies and shopping mall loyalty",UK,face-to-face survey,553.0,,,5,0,,False
+271,211,Baum/Abramova/Meißner/Krasnova - study 1,2023,"The effects of targeted political advertising on user privacy concerns
+and digital product acceptance: A preference‑based approach",,online experiment,300.0,,,16,0,,False
+272,211,Baum/Abramova/Meißner/Krasnova - study 2 (DCE),2023,"The effects of targeted political advertising on user privacy concerns
+and digital product acceptance: A preference‑based approach",,online discrete choice experiment,262.0,"""mobile ad""",behavioral,6,0,,False
+273,212,Binder/Stubenvoll/Hirsch/Matthes,2022,"Why Am I Getting This Ad? How the Degree of Targeting Disclosures and
+Political Fit Affect Persuasion Knowledge, Party Evaluation, and Online
+Privacy Behaviors",Austria,online experiment,430.0,,,14,0,,False
+274,213,Baviskar/Chowdhury/Deisenroth/Li/Sokol,2024,"ATT vs. Personalized Ads: User’s Data Sharing Choices
+Under Apple’s Divergent Consent Strategies",US and UK,online experiment,11000.0,,,1,0,,False
+275,214,Brinson/Holiday/George,2024,"Response to Advertising Delivered by Voice
+Assistants: The Mediating Role of Persuasion
+Knowledge, Perceived Control, Social Presence,
+and Privacy Concerns",US,online experiment,,,,13,0,,False
+276,215,Cai/Mardani,2023,"Research on the impact of consumer privacy and intelligent personalization
+technology on purchase resistance",,online survey,268.0,"""online ad""",none coded,2,2,-0.234,True
+277,216,Chen/Zhang/Huang,2024,Exploring Predictors of PersonalizedAdvertising Avoidance from the Perspectiveof Consumer Privacy and Control Agency,(presumably) China,online survey,502.0,"""online ad""",none coded,1,1,-0.36,True
+278,217,Chu/Deng/Mundel,2022,"The impact of personalization on viral behavior
+intentions on TikTok: The role of perceived
+creativity, authenticity, and need for uniqueness",US,online survey,413.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",none coded,3,3,0.401,True
+279,218,Chap,2022,"How Machine Learning Artificial Intelligence Improves Users’ Perceptions of Facebook
+Ads: A Model of Personalization, Advertising Value and Purchase Intention",US,online survey,731.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",none coded,8,8,0.254,True
+280,219,Dampérat/Jongmans/Jeannot/Giuffrida,2022,"Studying the influence of
+e-personalisation on the online
+experience of consumers with
+disabilities: Ease of use as
+a source of pleasure",France,online survey,117.0,,,1,0,,False
+281,220,Defau/Zauner - experiment 1,2023,Personalized subject lines in email marketing,Germany,online experiment,3521.0,email/newsletter,demographic,3,3,-0.004,True
+282,220,Defau/Zauner - experiment 2,2023,Personalized subject lines in email marketing,Germany,online experiment,3700.0,email/newsletter,demographic,3,3,0.022,True
+283,221,DeGroot,2022,"The Personalization Paradox in Facebook Advertising: The Mediating Effect
+of Relevance on the Personalization–Brand Attitude Relationship and the
+Moderating Effect of Intrusiveness",Netherlands,online experiment,209.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",psychographic,3,3,0.224,True
+284,222,DeKeyzer/vanNoort/Kruikemeier - main study,2022,Going Too Far? How Consumers Respond to Personalized Advertising from Different Sources,Netherlands,online experiment,619.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)","demographic, socioeconomic",6,6,0.062,True
+285,223,DeKeyzer/Buzeta/Lopes,2024,"The role of well‐being in consumer's responses to
+personalized advertising on social media",Netherlands and Belgium,online experiment,794.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)","psychographic, behavioral",3,2,0.491,True
+286,224,Desimpelaere/Hudders/VandeSompel - pretest,2024,"Children’s Hobbies as Persuasive Strategies: The Role of Literacy Training in
+Children’s Responses to Personalized Ads","Flanders, Belgium",lab experiment,51.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",psychographic,1,1,0.646,True
+287,224,Desimpelaere/Hudders/VandeSompel - main study,2024,"Children’s Hobbies as Persuasive Strategies: The Role of Literacy Training in
+Children’s Responses to Personalized Ads","Flanders, Belgium",lab experiment (at the school),166.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",psychographic,4,2,0.262,True
+288,225,Elrizal/Astuti,2024,The impact of personalized advertising on instagram toward brand loyalty: a study of gen z consumers,Indonesia,online survey,310.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",none coded,4,3,0.384,True
+289,226,Fan/Han/Gao/Li,2022,"How AI chatbots have reshaped the
+frontline interface in China:
+examining the role of sales–service
+ambidexterity and the
+personalization–privacy paradox",China,online survey,507.0,,,15,0,,False
+290,227,Felka/Mihale-Wilson/Hinz,2022,"Understanding mediators in location-based mobile marketing and
+why commuting hubs are so effective—a mediation analysis of
+a randomized field experiment",Germany,field experiment,413.0,,,12,0,,False
+291,228,Ghanbarpour/Sahabeh/Gustafsson - manipulation check / pre-test study 1,2022,"Consumer response to online behavioral advertising in a social
+media context: The role of perceived ad complicity",,online experiment,121.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",none coded,1,1,0.244,True
+292,229,Gouthier/Nennstiel/Kern/Wendel,2022,"The more the better? Data disclosure between the conflicting priorities of
+privacy concerns, information sensitivity and personalization in
+e-commerce",Germany,online experiment,299.0,email/newsletter,psychographic,3,3,0.424,True
+293,230,Gumilevskaya,2023,"Addressable TV Advertising Enhances
+Advertising Effectiveness",UK,online experiment,78.0,,,1,0,,False
+294,231,Guo/Jiang - experiment 1,2023,"Influence of personalised advertising copy on consumer
+engagement: a field experiment approach",China,field online experiment,352.0,website,none coded,2,2,0.096,True
+295,231,Guo/Jiang - experiment 2,2023,"Influence of personalised advertising copy on consumer
+engagement: a field experiment approach",China,field online experiment,352.0,website,none coded,2,2,-0.018,True
+296,232,Hallikainen/Luongo/Dhir/Laukkanen,2022,"Consequences of personalized product recommendations and price
+promotions in online grocery shopping",Finland,online survey,356.0,,,4,0,,False
+297,233,Holiday/Brinson,2022,"The Influence of Perceived Personalization in
+TV Advertising Targeting Children on Parental
+Advertising Mediation: Implications for
+Addressable TV Advertising",USA,online survey,157.0,TV,psychographic,27,13,0.251,True
+298,234,Hu/Wise - study 1,2024,"Disentangling Control and Personalization:
+Exploring the Effects of Ad Choice and Ad
+Personalization in Digital Advertising Effectiveness",USA,lab experiment,127.0,website,"demographic, psychographic",6,6,0.214,True
+299,234,Hu/Wise - study 2,2024,"Disentangling Control and Personalization:
+Exploring the Effects of Ad Choice and Ad
+Personalization in Digital Advertising Effectiveness",USA,online experiment,130.0,website,demographic,6,6,0.089,True
+300,235,Huang/Huang/Zhao/Liu - pilot study,2024,"Absence makes the heart grow fonder: The interactive effect of crowding
+information and spatial distance on consumers’ patronage intention",China,field experiment,14120.0,,,3,0,,False
+301,236,Irene,2023,The Influence of Personalized Ads in E-Commerce Applications in Indonesia on User Satisfaction Levels,Indonesia,survey,,website,none coded,1,0,,False
+302,237,Jansen/vanOoijen,2024,"For Your Eyes Only?: An Eye-Tracking Experiment Investigating
+Microtargeting Transparency, Visual Attention, and Critical Processing",Netherlands,lab experiment,134.0,,,3,0,,False
+303,238,Jansen/Krämer,2022,"Empty Transparency? The effects on credibility and trustworthiness of
+targeting disclosure labels for micro-targeted political advertisements",Germany,online experiment,227.0,,,8,0,,False
+304,239,Jansen/Krämer,2023,"Balancing perceptions of targeting: An
+investigation of political microtargeting
+transparency through a calculus approach",Germany,online experiment,450.0,,,6,0,,False
+305,240,Jansen/Meier/Krämer,2024,"Time for transparent targeting: an investigation of targeting disclosures, coping
+mechanisms, credibility, and political attitude",Germany,online experiment,547.0,,,6,0,,False
+306,241,Khemiri/Jallouli,2024,Impact of Technology-Enabled Personalization on the Adoption of Mobile Banking,,online experiment,986.0,app,demographic,10,10,-0.006,True
+307,242,Kim/Ryoo/Lee/Lee - study 1,2023,"Chatbot Advertising As a Double-Edged Sword: The Roles of Regulatory
+Focus and Privacy Concerns",USA,online experiment,178.0,chatbot,"demographic, geographic",4,4,0.233,True
+308,242,Kim/Ryoo/Lee/Lee - study 2,2023,"Chatbot Advertising As a Double-Edged Sword: The Roles of Regulatory
+Focus and Privacy Concerns",USA,online experiment,430.0,chatbot,"demographic, geographic",9,7,0.071,True
+309,243,Kim/Ryoo/Choi - study 1,2024,"That uncanny valley of mind: when
+anthropomorphic AI agents disrupt personalized
+advertising",USA,online experiment,340.0,chatbot,"demographic, socioeconomic, geographic",6,6,-0.008,True
+310,243,Kim/Ryoo/Choi - study 2,2024,"That uncanny valley of mind: when
+anthropomorphic AI agents disrupt personalized
+advertising",USA,online experiment,375.0,chatbot,"demographic, psychographic, geographic",8,8,0.125,True
+311,244,Kim/Jeong - study 1,2023,"‘It’s my virtual space’: the effect of personalized
+advertising within social media",USA,online experiment,179.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)","demographic, geographic",8,8,-0.154,True
+312,244,Kim/Jeong - study 2,2023,"‘It’s my virtual space’: the effect of personalized
+advertising within social media",USA,online experiment,130.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)","socioeconomic, geographic",6,6,-0.032,True
+313,245,Kumar/Kapoor,2024,Generative AI and Personalized Video Advertisements,India,field experiment,21328.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",,2,1,0.075,True
+314,246,Lambillotte/Bart/Poncin - study 1,2022,"When Does Information Transparency
+Reduce Downside of Personalization? Role of
+Need for Cognition and Perceived Control",Europe,online experiment,156.0,website,behavioral,2,2,0.185,True
+315,246,Lambillotte/Bart/Poncin - study 2,2022,"When Does Information Transparency
+Reduce Downside of Personalization? Role of
+Need for Cognition and Perceived Control",Europe,online experiment,167.0,website,behavioral,2,2,0.422,True
+316,247,Lavado-Nalvaiz/Lucia-Palacios/Pérez-López,2022,"The role of the humanisation of smart home speakers in the
+personalisation–privacy paradox",,online survey,360.0,,,2,0,,False
+317,248,Le,2024,"A hedonic value-based consumer
+continuance intention model
+toward location-based advertising",Vietnam,online survey,486.0,"""mobile ad""",none coded,1,1,0.092,True
+318,249,Laban/Araujo,2022,"Don’t Take It Personally: Resistance to
+Individually Targeted Recommendations from Conversational Recommender
+Agents.",,online experiment,266.0,,,4,0,,False
+319,250,Lee/Kim/Lee,2022,"Exploring the personalization-intrusiveness-intention framework to
+evaluate the effects of personalization in social media",South Korea,online survey,800.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",none coded,2,1,0.714,True
+320,251,Legros/Han/Park - Korean sample,2024,"The Impact of Online Behavioral Advertising on
+Consumer Attitude and Impulse Buying: The
+Moderating Role of Privacy Concerns",South Korea,,125.0,"""online ad""",none coded,2,2,0.517,True
+321,251,Legros/Han/Park - French sample,2024,"The Impact of Online Behavioral Advertising on
+Consumer Attitude and Impulse Buying: The
+Moderating Role of Privacy Concerns",France,,50.0,"""online ad""",none coded,2,2,0.221,True
+322,252,Lei/Chan/Tang/Ye,2022,"Will tourists take mobile travel advice? Examining the
+personalization-privacy paradox",China,online experiment,202.0,SMS/MMS,"demographic, geographic",7,2,0.454,True
+323,253,Mo/Zhang/Lin/Yuan/Peng,2023,"Consumers’ Attitudes towards Online Advertising: A Model of
+Personalization, Informativeness, Privacy Concern and
+Flow Experience",China,online survey,472.0,"""online ad""",none coded,2,2,0.365,True
+324,254,Lim/Gupta/Aggarwal/Paul/Sadhna,2024,"How do digital natives perceive and react toward
+online advertising? Implications for SMEs",India,online survey,380.0,"""online ad""",none coded,11,11,0.07,True
+325,255,Luan/Phan - study 1,2024,"Immersive technology and cause-related marketing: The role
+of personalization and value co-creation",,online and lab survey,501.0,,,1,0,,False
+326,256,Loureiro/Hollebeek/Rather/Ruivo/Kaljund/Guerreiro,2023,"Engaging with (vs. avoiding) personalized
+advertising on social media",,online survey,429.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",none coded,2,2,0.197,True
+327,257,Madhushanka/Nishadi,2024,Impact of Online Video Advertisement on Impulsive Buying Tendency with the Mediating Effect of Attitudes (Evidence from University Students in Sri Lanka),Sri Lanka,online survey,200.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",none coded,2,2,0.156,True
+328,258,Mohan/Zakkariya/Bobby,2023,Technology Readiness Motivators and Online Behavioural Advertising: A Perceived Benefits-Risk Assessment Using Privacy Calculus Theory,India,online survey,610.0,"""online ad""",none coded,1,1,0.401,True
+329,259,Lv/Huang - study 1,2024,Can Personalized Recommendations in Charity Advertising Boost Donation? The Role of Perceived Autonomy,US,online experiment,119.0,website,none coded,2,2,0.034,True
+330,259,Lv/Huang - study 2,2024,Can Personalized Recommendations in Charity Advertising Boost Donation? The Role of Perceived Autonomy,China,online experiment,70.0,website,behavioral,2,2,0.183,True
+331,259,Lv/Huang - study 3,2024,Can Personalized Recommendations in Charity Advertising Boost Donation? The Role of Perceived Autonomy,China,online experiment,203.0,website,"psychographic, behavioral",3,3,0.049,True
+332,259,Lv/Huang - study 4,2024,Can Personalized Recommendations in Charity Advertising Boost Donation? The Role of Perceived Autonomy,China,online experiment,140.0,website,behavioral,3,3,-0.064,True
+333,259,Lv/Huang - study 5,2024,Can Personalized Recommendations in Charity Advertising Boost Donation? The Role of Perceived Autonomy,China,online experiment,110.0,website,"demographic, psychographic, behavioral",1,1,0.238,True
+334,260,Mark/Dhar/Verhoef/Lemon,2024,"How is retargeting related to purchase incidence, channel
+choice, and purchase quantity?",North America,field experiment,10000.0,"""online ad""",behavioral,4,1,-0.019,True
+335,261,Maroely/Munichor - study 2,2023,"Music to the individual consumer’s ears: how and why
+does personalizing music in advertising enhance
+viewing duration and ad effectiveness?",US,online experiment,183.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",psychographic,6,4,0.106,True
+336,262,Matz/Teeny/Vaid/Peters/Harari/Cerf - study 1a,2024,"The potential of generative AI
+for personalized persuasion at scale",US,online experiment,120.0,,,4,0,,False
+337,262,Matz/Teeny/Vaid/Peters/Harari/Cerf - study 1b,2024,"The potential of generative AI
+for personalized persuasion at scale",US,online experiment,471.0,,,4,0,,False
+338,262,Matz/Teeny/Vaid/Peters/Harari/Cerf - study 2 - Nike ad portion,2024,"The potential of generative AI
+for personalized persuasion at scale",US,online experiment,192.0,,,4,0,,False
+339,262,Matz/Teeny/Vaid/Peters/Harari/Cerf - study 3a,2024,"The potential of generative AI
+for personalized persuasion at scale",US,online experiment,192.0,,,4,0,,False
+340,262,Matz/Teeny/Vaid/Peters/Harari/Cerf - study 3c - iPhone ad portion,2024,"The potential of generative AI
+for personalized persuasion at scale",US,online experiment,320.0,,,2,0,,False
+341,262,Matz/Teeny/Vaid/Peters/Harari/Cerf - study 4 - Nike,2024,"The potential of generative AI
+for personalized persuasion at scale",US,online experiment,297.0,other,psychographic,4,4,0.075,True
+342,263,Meguellati/Han/Bernstein/Sadiq/Demartini,2024,How Good are LLMs in Generating Personalized Advertisements?,,online experiment,400.0,,,12,0,,False
+343,264,McKee/Dahl/Peltier,2024,"Gen Z's personalization paradoxes: A privacy calculus
+examination of digital personalization and brand behaviors",US,online survey,414.0,,,12,0,,False
+344,265,Meier/Oeldorf-Hirsch/Krämer,2024,"Who Is Targeting Me? Privacy Perceptions of and
+Responses to Commercial and Political Targeted
+Advertising on Social Media",Germany,online experiment,1248.0,,,5,0,,False
+345,266,Nguyen/Nguyen-Viet/Nguyen/Le,2022,"Understanding online purchase intention: the
+mediating role of attitude towards advertising",Vietnam,paper-and-pencil survey,477.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",none coded,2,2,0.104,True
+346,267,Nguyen/Nguyen-Viet/Nguyen,2024,"Attitudes towards gamification advertising in
+Vietnam: a social commerce context",Vietnam,online survey,386.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",none coded,2,2,0.395,True
+347,268,Nguyen-Viet/Nguyen/Le/Do,2022,"Factors Driving Consumers’ Attitudes
+towards Facebook Advertisements
+in an Emerging Market: A Case
+Study of Vietnam",Vietnam,paper-and-pencil survey,477.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",none coded,3,3,0.472,True
+348,269,Noetzel/Binder/Matthes,2024,"The more you know…? How disclosures, persuasion
+knowledge training, and political fit impact Cognitive
+processing of targeted political ads",Germany,online experiment,513.0,,,6,0,,False
+349,270,Lee/Huh/Kim,2023,Personalization-privacy paradox in social media ads: Role of consumer-brand relationships,US,online experiment,193.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)","geographic, behavioral",6,0,,False
+350,271,Noor/Mansoor/Shamim - control group,2024,"Customers create customers!–
+Assessing the role of perceived
+personalization, online advertising
+engagement and online users’
+modes in generating positive
+e-WOM",Pakistan,online experiment,376.0,website,behavioral,2,0,,False
+351,271,Noor/Mansoor/Shamim - treatment group,2024,"Customers create customers!–
+Assessing the role of perceived
+personalization, online advertising
+engagement and online users’
+modes in generating positive
+e-WOM",Pakistan,online experiment,489.0,website,behavioral,2,0,,False
+352,272,Panggati/Sasmoko/Simatupang/Abdinagoro,2023,"Does digital influencer endorsement contribute
+to building consumers’ attitude toward digital
+advertising during COVID-19 pandemic? mediating
+role of brand attitude",Indonesia,online survey,461.0,"""online ad""",none coded,1,1,0.138,True
+353,273,Lee/Moon/Song - study 1,2024,"Is It Transparent or Surveillant? The Effects of
+Personalized Advertising and Privacy Policy on
+Advertising Effectiveness",US,online experiment,298.0,website,behavioral,5,3,0.399,True
+354,273,Lee/Moon/Song - study 2,2024,"Is It Transparent or Surveillant? The Effects of
+Personalized Advertising and Privacy Policy on
+Advertising Effectiveness",US,online experiment,123.0,website,behavioral,6,2,0.188,True
+355,274,Pfiffelmann/Pfeuffer/Dens/Soulez - study 1,2024,"Unique… like everyone else: effects and
+mechanisms of personalization appeals in
+recruitment advertising",France,online experiment,95.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",demographic,6,6,0.348,True
+356,274,Pfiffelmann/Pfeuffer/Dens/Soulez - study 2,2024,"Unique… like everyone else: effects and
+mechanisms of personalization appeals in
+recruitment advertising",France,online experiment,95.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",demographic,6,6,0.375,True
+357,274,Pfiffelmann/Pfeuffer/Dens/Soulez - study 3,2024,"Unique… like everyone else: effects and
+mechanisms of personalization appeals in
+recruitment advertising",France,online experiment,320.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",demographic,17,9,0.067,True
+358,275,Pradipta/Santoso/Nelloh,2022,Revisiting Integrated Mobile Advertising Model in Indonesia: A Replication Study,Indonesia,offline survey,210.0,"""mobile ad""",none coded,7,2,-0.013,True
+359,276,Rana/Arora,2022,"Predicting User Response Behaviour
+towards Social Media Advertising and
+e-WoM Antecedents",India,survey,484.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",none coded,1,1,0.352,True
+360,277,Riegger/Merfeld/Klein/Henkel - study 1,2022,"Technology-enabled personalization: Impact of smart technology choice on
+consumer shopping behavior",(presumably) Germany or Netherlands,online experiment,529.0,other,behavioral,4,4,0.08,True
+361,277,Riegger/Merfeld/Klein/Henkel - study 2,2022,"Technology-enabled personalization: Impact of smart technology choice on
+consumer shopping behavior",(presumably) Germany or Netherlands,online experiment,1572.0,other,behavioral,7,5,0.328,True
+362,278,Saha/Sengupta/Gupta,2024,"Influence of personality traits on generation Z consumers’
+click-through intentions towards personalized advertisements: A
+mixed-methods study",India,online survey,324.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",none coded,7,2,0.345,True
+363,279,Sahli/Zhai,2024,"Cultivating consumer resilience:
+understanding and navigating
+adolescents’ responses to
+intrusive advertising",Tunisia,online survey,170.0,"""mobile ad""",none coded,1,1,0.132,True
+364,280,Shi/Lu/Zhou - study 1a,2023,"Reconciling the personalization–privacy paradox
+via DoctorBots: The roles of service robot acceptance
+model elements and technology anxiety",China,online experiment,200.0,,,5,0,,False
+365,280,Shi/Lu/Zhou - study 2,2023,"Reconciling the personalization–privacy paradox
+via DoctorBots: The roles of service robot acceptance
+model elements and technology anxiety",China,online survey,400.0,,,15,0,,False
+366,281,Chen/Feng/Liu/Tian,2019,"‘Understanding consumers’ reactance of online personalized advertising: A
+new scheme of rational choice from a perspective of negative effects",China,online survey,281.0,,,5,0,,False
+367,282,Shukla/Gupta,2022,"Effect of Social Media Personalization
+on Brand Strength:
+A Study of the Brand Advertised on Facebook",India,online survey,,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",none coded,1,0,,False
+368,283,Su/Nguyen/Nguyen/Luu/Nguyen-Phuoc,2022,"Modeling consumers’ trust in mobile food delivery
+apps: perspectives of technology acceptance
+model, mobile service quality and personalizationprivacy
+theory",Vietnam,online survey,494.0,,,2,0,,False
+369,284,Segijn/vanOoijen,2022,"Differences in consumer knowledge and perceptions of
+personalized advertising: Comparing online behavioural
+advertising and synced advertising",US,online survey,1008.0,,,3,0,,False
+370,285,Sifaoui/Segijn - main study,2024,"Surveillance in the Advertising Landscape:
+Application of the DEAL Framework to Investigate
+Online Behavioral Advertising, Surveillance, and
+Users’ Responses on Instagram",US,online experiment,236.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",behavioral,2,2,0.162,True
+371,286,Strycharz/Segijn - study 2,2024,"Ethical side-effect of dataveillance in advertising: Impact of data collection,
+trust, privacy concerns and regulatory differences on chilling effects",US and Netherlands,online experiment,604.0,,,11,0,,False
+372,287,Simchon/Edwards/Lewandowsky - study 1a,2024,"The persuasive effects of political microtargeting in the
+age of generative artificial intelligence",UK,online experiment,440.0,,,1,0,,False
+373,287,Simchon/Edwards/Lewandowsky - study 1b,2024,"The persuasive effects of political microtargeting in the
+age of generative artificial intelligence",UK,online experiment,804.0,,,1,0,,False
+374,287,Simchon/Edwards/Lewandowsky - study 2a,2024,"The persuasive effects of political microtargeting in the
+age of generative artificial intelligence",UK,online experiment,803.0,,,1,0,,False
+375,287,Simchon/Edwards/Lewandowsky - study 2b,2024,"The persuasive effects of political microtargeting in the
+age of generative artificial intelligence",UK,online experiment,804.0,,,1,0,,False
+376,288,Tahat/Almasri/Tahat/Ismail/Al-Ahmad,2024,"Assessing the influence of mobile direct social
+media advertising on consumer attitudes: a study
+of Kuwaiti consumers",Kuwait,online survey,162.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",none coded,6,6,0.465,True
+377,289,Vlaskamp,2023,"How to Improve the
+Continuous Usage
+of Mobility Apps
+The Effects of Personalisation and
+Privacy on the Use of Mobility
+Applications in German Urban Areas",Germany,online survey,332.0,,,5,0,,False
+378,290,Zaheer/Kashif/Kropivnik,2024,Exploring Factors Affecting Pakistani Students' Intentions to Accept and Use Mobile Advertising: A UTAUT2 Perspective,Pakistan,online survey,446.0,"""mobile ad""",none coded,1,1,0.378,True
+379,291,Thapa/Guzmán/Paswan - study 1,2024,"We are just 10 feet away! How does location-based advertising affect
+consumer-brand engagement?",US,online experiment,281.0,"""mobile ad""",none coded,6,2,0.171,True
+380,291,Thapa/Guzmán/Paswan - study 2,2024,"We are just 10 feet away! How does location-based advertising affect
+consumer-brand engagement?",US,online experiment,322.0,"""mobile ad""",none coded,6,2,0.155,True
+381,291,Thapa/Guzmán/Paswan - study 3,2024,"We are just 10 feet away! How does location-based advertising affect
+consumer-brand engagement?",US,online survey,324.0,"""mobile ad""",behavioral,2,1,0.778,True
+382,292,Thapa - essay 3 - study 1,2022,Increasing the Effectiveness of Location-Based Advertising,US,online survey,324.0,,,4,0,,False
+383,292,Thapa - essay 3 - study 2,2022,Increasing the Effectiveness of Location-Based Advertising,US,online experiment,270.0,"""mobile ad""",none coded,10,4,0.163,True
+384,292,Thapa - essay 2,2022,Increasing the Effectiveness of Location-Based Advertising,US,online survey,655.0,"""mobile ad""",none coded,1,1,0.21,True
+385,293,Stubenvoll/Binder/Noetzel/Hirsch/Matthes,2024,"Living is Easy With Eyes
+Closed: Avoidance of
+Targeted Political Advertising
+in Response to Privacy
+Concerns, Perceived
+Personalization, and Overload",Austria,online survey,428.0,,,3,0,,False
+386,294,Tran/Sen/vanSteenburg - study 1,2023,"This ad’s for you: how personalized
+SNS advertisements affect the
+consumer–brand relationship",US,online survey,275.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",none coded,3,2,0.616,True
+387,294,Tran/Sen/vanSteenburg - study 2,2023,"This ad’s for you: how personalized
+SNS advertisements affect the
+consumer–brand relationship",US,online survey,350.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",none coded,2,2,0.564,True
+388,295,Tran/Ketron/Tran/Fabrize,2024,"Personalization, value co-creation, and brand loyalty in
+branded apps: an application of TAM theory",US,online survey,372.0,,,2,0,,False
+389,296,Tran/Blanchflower/Lin - study 1,2024,Examining the effects of Facebook’s personalized advertisements on brand love,US,online survey,328.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",none coded,4,4,0.386,True
+390,296,Tran/Blanchflower/Lin - study 2,2024,Examining the effects of Facebook’s personalized advertisements on brand love,US,online survey,328.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",behavioral,5,5,0.239,True
+391,297,vanReijmersdal/Boerman/vanNoort,2022,"Effects of online behaviorally targeted native advertising on persuasion: A
+test of two competing mechanisms",Netherlands,online experiment,77.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",behavioral,5,5,0.029,True
+392,298,Willis,2023,"The Impact of Personalization in Financial Marketing on Consumer Sentiment
+and Preference",US,online experiment,198.0,email/newsletter,socioeconomic,2,0,,False
+393,299,Voorfeld/Meppelink/Boerman,2024,"Consumers’ persuasion knowledge of algorithms
+in social media advertising: identifying consumer
+groups based on awareness, appropriateness, and
+coping ability",Netherlands,online survey,450.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",none coded,3,0,,False
+394,300,Wang/Zhu/Liu/Jiang - study 1,2024,"Enhancing recommendation acceptance: Resolving the
+personalization–privacy paradox in recommender systems: A privacy
+calculus perspective",China,lab experiment,107.0,,,1,0,,False
+395,300,Wang/Zhu/Liu/Jiang - study 2,2024,"Enhancing recommendation acceptance: Resolving the
+personalization–privacy paradox in recommender systems: A privacy
+calculus perspective",China,lab experiment,132.0,,,3,0,,False
+396,300,Wang/Zhu/Liu/Jiang - study 3,2024,"Enhancing recommendation acceptance: Resolving the
+personalization–privacy paradox in recommender systems: A privacy
+calculus perspective",China,lab experiment,139.0,,,3,0,,False
+397,301,Verhagen/Meents/Merikivi/Moes/Weltevreden,2022,"How location-based messages
+influence customers’ store visit
+attitudes: an integrative model of
+message value",Netherlands,online survey,1225.0,"""mobile ad""",none coded,2,2,0.199,True
+398,302,Wei/Ko/Pearce,2022,"Does Perceived Advertising Value Alleviate Advertising
+Avoidance in Mobile Social Media? Exploring Its Moderated
+Mediation Effects",no info,offline survey,374.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",none coded,4,4,-0.099,True
+399,303,Weidig/Kuehnl - study 1,2023,"Improving the effectiveness of personalized
+recommendations through attributional cues",Europe,online experiment,296.0,online recommendation agent,none coded,5,5,0.35,True
+400,303,Weidig/Kuehnl - study 2,2023,"Improving the effectiveness of personalized
+recommendations through attributional cues",Europe,online experiment,343.0,online recommendation agent,none coded,6,5,0.472,True
+401,303,Weidig/Kuehnl - study 3,2023,"Improving the effectiveness of personalized
+recommendations through attributional cues",Europe,online experiment,437.0,online recommendation agent,behavioral,4,2,0.664,True
+402,304,Zarouali/Dobber/dePauw/deVreese - study 1,2022,"Using a Personality-Profiling
+Algorithm to Investigate
+Political Microtargeting:
+Assessing the Persuasion
+Effects of Personality-Tailored
+Ads on Social Media",Netherlands,online experiment,156.0,,,4,0,,False
+403,304,Zarouali/Dobber/dePauw/deVreese - study 2,2022,"Using a Personality-Profiling
+Algorithm to Investigate
+Political Microtargeting:
+Assessing the Persuasion
+Effects of Personality-Tailored
+Ads on Social Media",Netherlands,online experiment,150.0,,,2,0,,False
+404,305,Zarouali/Dobber/Schreuder,2024,"Personality and susceptibility to political microtargeting: A comparison
+between a machine-learning and self-report approach",Netherlands,online experiment,280.0,,,4,0,,False
+405,306,Zhang/Voorveld/Boerman,2023,"Privacy Concerns Matter, Knowledge Does Not: Investigating
+Effects of Online Behavioral Advertising among Chinese and
+Dutch Adults","Netherlands, China",online experiment,241.0,website,behavioral,4,4,0.388,True
+406,307,Zeng/Ye/Yang/Li/Song - study 2,2022,"Which Privacy Policy Works, Privacy Assurance or Personalization
+Declaration? An Investigation of Privacy Policies and Privacy Concerns",no info,online experiment,458.0,,,2,0,,False
+407,308,Zhu/Kanjanamekanant/Chiu,2023,"Reconciling the Personalization-Privacy Paradox:
+Exploring Privacy Boundaries in Online Personalized
+Advertising",Taiwan,online experiment (vignette survey),207.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)",behavioral,5,5,-0.197,True
+408,309,Lambillotte/Magrofuoco/Poncin/Vanderdonckt,2022,Enhancing playful customer experience with personalization,Europe,online and lab experiment,59.0,,,9,0,,False
+409,310,Zhang/Tsou/Rodgers/Willett,2024,"Comparing Personalization Strategies in Social
+Network Advertising: The Role of Impression
+Motivation in Persuasion Outcomes",US,online experiment,455.0,"social media (FB, Twitter, Insta, LinkedIn, Weibo...)","psychographic, behavioral",78,48,-0.038,True
+410,311,Kruikemeier/Sezgin/Boerman,2016,"Political Microtargeting: Relationship Between Personalized
+Advertising on Facebook and Voters’ Responses",Netherlands,online experiment,122.0,,,9,0,,False
+411,312,Jayasuriya/Udadeniya/Yalegama,2021,Behavioural Advertising Avoidance In Online Retail Industry,Sri Lanka,online survey,430.0,"""online ad""",none coded,1,1,-0.553,True

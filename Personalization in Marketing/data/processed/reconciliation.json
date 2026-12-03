@@ -1,0 +1,104 @@
+{
+  "raw_file": {
+    "rows": 2452,
+    "papers_IDP": 309,
+    "datasets_IDD": 407
+  },
+  "exclude_codes": {
+    "0": {
+      "rows": 1536,
+      "papers_IDP": 223,
+      "datasets_IDD": 289
+    },
+    "1": {
+      "rows": 413,
+      "papers_IDP": 67,
+      "datasets_IDD": 86
+    },
+    "2": {
+      "rows": 8,
+      "papers_IDP": 8,
+      "datasets_IDD": 8
+    },
+    "3": {
+      "rows": 439,
+      "papers_IDP": 92,
+      "datasets_IDD": 116
+    },
+    "5": {
+      "rows": 56,
+      "papers_IDP": 14,
+      "datasets_IDD": 16
+    }
+  },
+  "analysis_exclude0": {
+    "rows": 1536,
+    "papers_IDP": 223,
+    "datasets_IDD": 289
+  },
+  "analysis_with_ESW": 1536,
+  "persuasion_success": {
+    "effect_sizes": 937,
+    "datasets": 244,
+    "with_MEANPERSO": 335,
+    "with_ESWPERSO": 235
+  },
+  "attitudes_behavior": {
+    "effect_sizes": 685,
+    "datasets": 227,
+    "with_MEANPERSO": 230,
+    "with_ESWPERSO": 176
+  },
+  "attitudes": {
+    "effect_sizes": 333,
+    "datasets": 145,
+    "with_MEANPERSO": 123,
+    "with_ESWPERSO": 99
+  },
+  "behavior": {
+    "effect_sizes": 352,
+    "datasets": 152,
+    "with_MEANPERSO": 107,
+    "with_ESWPERSO": 77
+  },
+  "persuasion_failure": {
+    "effect_sizes": 188,
+    "datasets": 93,
+    "with_MEANPERSO": 71,
+    "with_ESWPERSO": 39
+  },
+  "other_outcomes_exclude0": 411,
+  "dv_missing_exclude0": 0,
+  "duplicate_IDES": 0,
+  "ESW_outside_-1_1": 17,
+  "tukey_outer_fence_outliers": 0,
+  "tukey_inner_fence_outliers": 11,
+  "missing_gender_exclude0": 257,
+  "missing_age_exclude0": 615,
+  "metareg_missing_exclude0": {
+    "DEMOGRAPHIC_LEV2": 0,
+    "PSYCHOGRAPHIC_LEV2": 0,
+    "SOCIOECONOMIC_LEV2": 0,
+    "GEOGRAPHIC_LEV2": 0,
+    "BEHAVIORAL_LEV2": 0,
+    "PERSOIMPL_LEV2": 0,
+    "SERVICE": 0,
+    "BRANDTYPE_DUMMY": 0,
+    "NONPROFIT": 0,
+    "NONCONTRACTUAL": 0,
+    "SOCIAL_MEDIA": 0,
+    "ONLINE": 0,
+    "ADPUBLIC": 0,
+    "GENDER_1": 0,
+    "AGE_1": 0,
+    "STUDENT": 0,
+    "IMAGINARYSTIMULUS_DUMMY": 0,
+    "INDICATIONAGENT_NEW": 0,
+    "PREVIOUSINTERACT_DUMMY": 0,
+    "OVERTRETRIEV_LEV2": 0,
+    "DATAPUBLIC": 0,
+    "USA": 0,
+    "YEAR": 0,
+    "PUBLISHED": 0
+  }
+}

@@ -1,0 +1,134 @@
+---
+title: "Research methodology"
+subtitle: "From a keyword search to 1,536 effect sizes and five meta-regression models"
+---
+
+::: {.lead}
+The flowchart is the whole method on one screen. Below it, each step opens to show what was done, why, what data it needed, how it was calculated, and what it fed into. Only procedures reported in the paper or present in the authors' code are described as their method.
+:::
+
+## The pipeline at a glance
+
+```{mermaid}
+%%| fig-cap: "The research pipeline, built from the Method section (pp. 11–13) and the replication scripts. [Reported] [Dataverse]"
+flowchart TD
+  A["<b>1 Search</b><br/>EBSCO, ScienceDirect, ProQuest Dissertations, Google Scholar<br/>+ backward and forward citation search, all years to 2024"] --> B
+  B["<b>2 Screen</b><br/>personalized vs. non-personalized message,<br/>or perceived personalization measured<br/>(PRISMA in Web Appendix C)"] --> C
+  C["<b>3 Code</b><br/>2 independent coders + 3rd coder for conflicts<br/>outcome κ = .857; moderator κ .72–.94"] --> D
+  D["<b>4 Compute effect sizes</b><br/>t, F, means, betas → r<br/>corrected for reliability (ESW)"] --> E
+  E["<b>5 Filter</b><br/>2,452 coded rows → 1,536 effect sizes (exclude = 0)<br/>290 studies · 229 papers"] --> F1 & F2 & F3
+  F1["<b>6a Integrate</b><br/>3-level random-effects model<br/>rma.mv, effect sizes in datasets"] --> G1["Table 6<br/>pooled r per outcome"]
+  F2["<b>6b Meta-regression</b><br/>24 moderators, 5 outcome families"] --> G2["Table 7<br/>moderator effects"]
+  F3["<b>6c Curve estimation</b><br/>linear · log · quadratic<br/>in level of personalization"] --> G3["Table 8<br/>J-shape"]
+  F1 --> H["<b>7 Checks</b><br/>publication bias (fail-safe N, Egger, Begg)<br/>heterogeneity Q · outliers · VIF · power<br/>sensitivity (drop age/gender, drop imaginary)"]
+  F1 --> I["<b>6d Path model (MASEM)</b><br/>personalization → failure → success<br/>AMOS, pooled correlations"] --> G4["Mediation share<br/>2.6–3.5%"]
+  classDef d fill:#eef8f1,stroke:#15803d,color:#1f2328;
+  classDef s fill:#ecf8f6,stroke:#0f766e,color:#1f2328;
+  classDef w fill:#fff3ec,stroke:#c2410c,color:#1f2328;
+  class A,B,C,D,E d; class F1,F2,F3,I s; class G1,G2,G3,G4 s; class H w;
+```
+
+## Step by step
+
+::: {.pipeline}
+<details open><summary>Literature search</summary>
+<dl>
+<dt>What was done</dt><dd>A keyword search combining "personalization," "personalized," "location-based" or "(online) behavioral" with "advertising," "market* communication," "marketing" or "target*" in EBSCO, ScienceDirect and ProQuest Dissertations, plus Google Scholar. Then backward search through each relevant paper's references and forward search through papers citing it. All papers, published or unpublished, up to 2024 (p. 11). <span class="src src-rep">Reported</span></dd>
+<dt>Why</dt><dd>To find every study, including unpublished ones, and limit publication bias.</dd>
+<dt>Data required</dt><dd>Bibliographic databases. The exact search strings and hit counts are in Web Appendices A–C, which are not in the Dataverse packet. <span class="src src-nr">Not reported here</span></dd>
+<dt>Contribution</dt><dd>Defines the population of studies everything else rests on.</dd>
+</dl>
+</details>
+
+<details><summary>Inclusion and exclusion</summary>
+<dl>
+<dt>What was done</dt><dd>Included: empirical studies of personalized marketing <em>messages</em> that either compared personalized with non-personalized communication experimentally or measured perceived personalization, and reported enough statistics to compute an effect (or the authors supplied them). Excluded: studies of algorithmic delivery or recommender-system mechanics, and studies without usable statistics (p. 11).</dd>
+<dt>Why</dt><dd>To keep one construct. Recommender-system studies measure system performance, which would mix in a different kind of effect (p. 23).</dd>
+<dt>Evidence in the data</dt><dd>The coding file keeps excluded rows with an <code>exclude</code> code and a free-text <code>relevance</code> note such as "RS, no perso cue – exclude" or "general, apps, not marketing com, exclude". See <a href="reconciliation.qmd">sample reconciliation</a>. <span class="src src-dv">Dataverse</span></dd>
+</dl>
+</details>
+
+<details><summary>Study selection and units of analysis</summary>
+<dl>
+<dt>What was done</dt><dd>A document with original findings is a <strong>paper</strong>. A distinct dataset is a <strong>study</strong> (one paper can hold several experiments, and one dataset can appear in a thesis and a journal article). Each result for one outcome is an <strong>effect size</strong> (p. 11).</dd>
+<dt>Why</dt><dd>Effect sizes from the same dataset are not independent. Counting datasets, not papers, is what the multilevel model needs.</dd>
+<dt>Data</dt><dd><code>IDP</code> (paper), <code>IDD</code> (dataset), <code>IDES</code> (effect size). See the <a href="dataverse.qmd#how-the-pieces-connect">data hierarchy diagram</a>.</dd>
+</dl>
+</details>
+
+<details><summary>Coding</summary>
+<dl>
+<dt>What was done</dt><dd>Two coders independently assigned each outcome to the categories in Table 3. Agreement was high (Cohen's κ = .857), and a third coder resolved conflicts. 30 effect sizes were reverse-coded where the scale ran the other way. Outcomes appearing in only one or two studies were dropped. Moderators were coded the same way (κ .717–.943, Table 5); sample descriptors like age and gender were coded by one coder (pp. 11–12). <span class="src src-rep">Reported</span></dd>
+<dt>Why</dt><dd>Two independent coders plus adjudication is the standard way to make judgment calls reliable.</dd>
+<dt>Data</dt><dd>Every coder's value is kept: <code>DVcoder1</code>, <code>DVcoder2</code>, <code>DVcoder3</code>, the final <code>DV</code>, plus <code>…INC</code> flags marking disagreements. Recomputing κ for the outcome codes from these columns gives .851 on the 1,712 rows both coders coded <span class="src src-calc">Calculated</span>, close to the reported .857.</dd>
+<dt>Contribution</dt><dd>Decides which outcome family each effect enters, and therefore what Tables 6–8 average.</dd>
+</dl>
+</details>
+
+<details><summary>Effect-size calculation</summary>
+<dl>
+<dt>What was done</dt><dd>The correlation coefficient r is the common metric. Student's t, mean differences, F and beta coefficients were converted to r following Borenstein et al. (2021) and Peterson & Brown (2005). Every r was corrected for measurement unreliability; when a study reported no reliability, or used a single item, the construct's mean reliability across studies was used. Uncorrected values were kept for comparison (p. 12).</dd>
+<dt>Formula</dt><dd>Reliability correction: r<sub>c</sub> = r / √(r<sub>xx</sub> · r<sub>yy</sub>). Conversions and a working calculator are on the <a href="effect-sizes.qmd">effect sizes</a> page.</dd>
+<dt>Data</dt><dd><code>ESW</code> (corrected r, used in every model), <code>ES_RAW</code> (uncorrected), <code>VAR</code> and <code>VAR_RAW</code> (sampling variances), and the input statistics (<code>tvalue</code>, <code>Fvalue</code>, <code>controlmean</code>, <code>beta</code> …).</dd>
+<dt>Contribution</dt><dd>Puts every study on one scale. A positive r means personalization increases the outcome.</dd>
+</dl>
+</details>
+
+<details><summary>Integration model (Table 6)</summary>
+<dl>
+<dt>What was done</dt><dd>A three-level random-effects model: effect sizes (level 1) nested in datasets (level 2), estimated with restricted maximum likelihood, weighted by sampling variance, in R with <code>metafor::rma.mv</code> (p. 13). Each outcome was integrated separately, then the success and failure families. In the code, loyalty uses ML instead of REML.</dd>
+<dt>Model</dt><dd>r<sub>ij</sub> = β<sub>0</sub> + ν<sub>j</sub> + ε<sub>ij</sub> + σ<sub>ij</sub>, where ν is between-dataset variance, ε is between-effect variance and σ is sampling variance (Eq. 1).</dd>
+<dt>Code</dt><dd><code>rma.mv(ESW, VAR, data = d, random = ~1 | IDD/IDES, method = "REML")</code></dd>
+<dt>Contribution</dt><dd>The headline averages: r = .231 for success, .024 for failure.</dd>
+</dl>
+</details>
+
+<details><summary>Heterogeneity</summary>
+<dl>
+<dt>What was done</dt><dd>Cochran's Q tested whether effect sizes vary more than sampling error allows. Every outcome was significant (p < .001 for most), so moderators were worth testing (p. 13).</dd>
+<dt>How to read it</dt><dd>Q is compared to a chi-square with k − 1 degrees of freedom. The persuasion-success Q of 1,144,770.989 on 936 df shows enormous real variation between studies. (The PDF prints this number with misplaced separators; the reproduced value confirms it.)</dd>
+</dl>
+</details>
+
+<details><summary>Publication bias</summary>
+<dl>
+<dt>What was done</dt><dd>Four checks: Rosenthal's fail-safe N, Egger's regression test for funnel asymmetry (<code>regtest</code>), Begg and Mazumdar's rank correlation (<code>ranktest</code>), and visual funnel plots (Web Appendix E) (p. 13).</dd>
+<dt>Result</dt><dd>Fail-safe Ns are huge. The asymmetry tests are significant for several success outcomes, but the authors note that heterogeneity alone can cause asymmetry (Ioannidis & Trikalinos, 2007), so bias can't be ruled out or confirmed (p. 16). Interactive funnel plots are on the <a href="results/additional.qmd#publication-bias">additional analyses</a> page.</dd>
+</dl>
+</details>
+
+<details><summary>Moderator meta-regression (Table 7)</summary>
+<dl>
+<dt>What was done</dt><dd>The same multilevel model with 24 moderators entered together, run separately for persuasion success, attitudes & behavior, attitudes, behavior and persuasion failure (Eq. 2). REML for the two large models; ML for the three smaller ones (p. 13 and script).</dd>
+<dt>Missing data</dt><dd>Age (40% missing) and gender (16.7%) were filled with the sample mean, stored as <code>AGE_1</code> and <code>GENDER_1</code>. A sensitivity run drops both.</dd>
+<dt>Diagnostics</dt><dd>Q-Q plots for normality, correlation matrices and VIF for multicollinearity (max VIF 4.744 in the failure model), Tukey fences for outliers (none found), power analysis via <code>metapower</code> (p. 13).</dd>
+</dl>
+</details>
+
+<details><summary>Level of personalization (Table 8)</summary>
+<dl>
+<dt>What was done</dt><dd>Two measures of how personalized a message was: the study's mean perceived-personalization score rescaled to 0–100 (<code>MEANPERSO</code>), and the effect size of the manipulation check (<code>ESWPERSO</code>). Each was tested as a linear, logarithmic and quadratic predictor of effect sizes (pp. 11–13).</dd>
+<dt>Coverage</dt><dd>Only part of the data has these measures: 335 of the success effects have a score and 235 a manipulation check (p. 12). Fewer than 40% of studies report them (p. 23).</dd>
+<dt>Code note</dt><dd>The script calls <code>rma()</code> with a <code>random =</code> argument. <code>rma()</code> doesn't accept one, so metafor ignores it with the warning "Extra argument ('random') disregarded" and fits an ordinary two-level random-effects meta-regression. The published Table 8 matches this two-level fit. <span class="src src-repro">Reproduced</span></dd>
+</dl>
+</details>
+
+<details><summary>Path model (Web Appendix J)</summary>
+<dl>
+<dt>What was done</dt><dd>Pooled correlations among personalization, success and failure (<code>corrmatrix.xls</code>) were fed into a path model in SPSS AMOS, with harmonic-mean sample sizes, to see how much of the effect on success runs through failure (p. 16).</dd>
+<dt>Result</dt><dd>2.6%–3.5% of the total effect is indirect. Personalization hardly works through reducing (or increasing) failure.</dd>
+</dl>
+</details>
+:::
+
+## Additional methods explained here (not used by the authors)
+
+These help you read the results but are not part of the paper's analysis [Interpretation]{.src .src-int}.
+
+- **I² and prediction intervals.** The paper reports Q but not I² or prediction intervals. A prediction interval shows the range where a *new* study's effect would likely fall. With this much heterogeneity it would be wide, which matters for a single marketer's campaign.
+- **Robust variance estimation (RVE).** An alternative way to handle dependent effect sizes. It would test whether the conclusions hold without relying on the nested random-effects structure.
+- **Selection models / PET-PEESE.** More formal publication-bias corrections than fail-safe N, which is widely considered outdated.
+
+::: {.crosslinks}
+Related: [Effect sizes](effect-sizes.qmd) · [Sample reconciliation](reconciliation.qmd) · [Reproducibility](reproducibility.qmd)
+:::

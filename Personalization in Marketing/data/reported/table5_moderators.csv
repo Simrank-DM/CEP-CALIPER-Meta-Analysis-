@@ -1,0 +1,25 @@
+moderator,element,coding,n_0,n_1,kappa,expectation_success,source_table4
+Demographic,Message,"0 = not included/N.A.; 1 = included",827,298,.783,"− (vs. psychographic/socioeconomic)",Table 4
+Psychographic,Message,"0 = not included/N.A.; 1 = included",851,274,.793,+,Table 4
+Socioeconomic,Message,"0 = not included/N.A.; 1 = included",1083,42,.717,+,Table 4
+Geographic,Message,"0 = not included/N.A.; 1 = included",1065,60,.740,"− (vs. psychographic/socioeconomic)",Table 4
+Behavioral,Message,"0 = not included/N.A.; 1 = included",939,186,.842,"− (vs. psychographic/socioeconomic)",Table 4
+Implicit,Message,"0 = other/N.A.; 1 = implicit",895,230,.754,−,Table 4
+Data public,Message,"0 = private source/other; 1 = public source",1043,82,.877,−,Table 4
+Product,Source,"0 = goods/mixed; 1 = service",726,399,.866,+,Table 4
+Brand type,Source,"0 = other/real; 1 = fictitious",771,354,.900,−,Table 4
+Nonprofit,Source,"0 = for-profit/other; 1 = nonprofit",1054,71,.835,−,Table 4
+Noncontractual,Source,"0 = contractual/other; 1 = noncontractual",452,673,.792,−,Table 4
+Social media,Channel,"0 = other; 1 = social media",733,392,.845,+,Table 4
+Online,Channel,"0 = offline/other; 1 = online",78,1047,.845,+,Table 4
+Ad public,Channel,"0 = private/other; 1 = public",1092,33,.943,−,Table 4
+Gender,Receiver,"Continuous, % female (mean 53.4, SD 12.1)",,,—,none,Table 4
+Age,Receiver,"Continuous, mean age (mean 30.3, SD 8.3)",,,—,−,Table 4
+Student,Receiver,"0 = nonstudent/mixed; 1 = student",783,342,—,+,Table 4
+Actual stimulus,Context,"0 = imaginary/other; 1 = actual stimulus",360,765,.821,−,Table 4
+Active indication,Context,"0 = no indication/other; 1 = active indication",619,506,.724,+,Table 4
+Prior interaction,Context,"0 = no interaction/other; 1 = prior interaction",845,280,.765,+,Table 4
+Overt retrieval,Context,"0 = covert retrieval/other; 1 = overt retrieval",929,196,.858,+,Table 4
+United States,Context,"0 = other; 1 = United States",743,382,—,none,Table 4
+Year,Control,"Continuous (mean 2018.0, SD 4.3)",,,—,none,Table 4
+Unpublished,Control,"0 = published; 1 = unpublished",1036,89,—,−,Table 4

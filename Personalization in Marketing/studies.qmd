@@ -1,0 +1,131 @@
+---
+title: "Study explorer"
+subtitle: "Every paper, dataset and effect size in the coding file"
+toc: false
+---
+
+::: {.lead}
+Filter the library, pick a paper, then drill down through its datasets to individual effect sizes. Everything here comes straight from `personalization.sav` [Dataverse]{.src .src-dv}. Descriptions are the coders' own notes, not summaries written by this site.
+:::
+
+```{mermaid}
+%%| fig-cap: "How the levels nest in the file. There is no separate ID for experimental conditions or comparisons; those are described in text (experimentalgroups) on each effect-size row."
+flowchart LR
+  P["<b>Paper</b><br/>IDP · 309 in file"] --> S["<b>Dataset / study</b><br/>IDD · 407 in file"]
+  S --> C["<b>Experiment / comparison</b><br/>no ID; described in<br/><code>experimentalgroups</code>"]
+  C --> E["<b>Effect size</b><br/>IDES · 2,452 rows<br/>one outcome, one r"]
+  classDef d fill:#eef8f1,stroke:#15803d,color:#1f2328;
+  class P,S,C,E d;
+```
+
+```{ojs}
+//| echo: false
+es = FileAttachment("data/processed/effect_sizes.csv").csv({typed: true})
+```
+
+::: {.ojs-in-a-box}
+```{ojs}
+//| echo: false
+viewof onlyIncluded = Inputs.toggle({label: "Only effect sizes used in the analysis (exclude = 0)", value: true})
+viewof q = Inputs.search(es, {placeholder: "Search authors, titles, outcomes, descriptions…", columns: ["authors","title","source","V2description","personalization","medium","country"]})
+viewof yr = Inputs.range([2002, 2024], {label: "Published from year", step: 1, value: 2002})
+viewof grp = Inputs.select(["All", "Persuasion success", "Persuasion failure", "Other outcome (Web Appendix I)", "Not coded"], {label: "Outcome family"})
+viewof dvSel = Inputs.select(["All", ...[...new Set(es.map(d => d.DV_label).filter(Boolean))].sort()], {label: "Outcome category"})
+viewof dtype = Inputs.select(["All", "demographic", "psychographic", "socioeconomic", "geographic", "behavioral"], {label: "Data type used"})
+viewof chan = Inputs.select(["All", ...[...new Set(es.map(d => d.channel).filter(Boolean))].sort()], {label: "Channel"})
+viewof design = Inputs.select(["All", ...[...new Set(es.map(d => d.method).filter(Boolean))].sort()], {label: "Research design"})
+viewof dir = Inputs.radio(["All", "positive (r > .10)", "near zero", "negative (r < -.10)"], {label: "Effect direction", value: "All"})
+```
+:::
+
+```{ojs}
+//| echo: false
+filtered = q.filter(d =>
+  (!onlyIncluded || d.in_analysis === true || d.in_analysis === "True") &&
+  (d.year == null || d.year >= yr) &&
+  (grp === "All" || d.outcome_group === grp) &&
+  (dvSel === "All" || d.DV_label === dvSel) &&
+  (dtype === "All" || (d.data_types || "").includes(dtype)) &&
+  (chan === "All" || d.channel === chan) &&
+  (design === "All" || d.method === design) &&
+  (dir === "All" || d.direction === dir))
+paperRows = d3.rollups(filtered, v => ({
+    IDP: v[0].IDP, Authors: v[0].authors, Year: v[0].year, Title: v[0].title, Source: v[0].source, Type: v[0].pubtype,
+    Datasets: new Set(v.map(d => d.IDD)).size, "Effect sizes": v.length,
+    "Mean r": d3.mean(v, d => d.ESW)
+  }), d => d.IDP).map(d => d[1]).sort((a, b) => (a.Year ?? 0) - (b.Year ?? 0))
+html`<p><strong>${paperRows.length}</strong> papers · <strong>${new Set(filtered.map(d => d.IDD)).size}</strong> datasets · <strong>${filtered.length}</strong> effect sizes match. <span class="src src-dv">Dataverse</span></p>`
+```
+
+### Papers
+
+Click a row to open it.
+
+```{ojs}
+//| echo: false
+viewof pick = Inputs.table(paperRows, {multiple: false, rows: 12, required: false,
+  columns: ["Authors", "Year", "Title", "Source", "Datasets", "Effect sizes", "Mean r"],
+  format: {"Mean r": d => d == null ? "" : d.toFixed(3), Year: d => d ?? ""},
+  width: {Title: 380, Authors: 170}})
+```
+
+```{ojs}
+//| echo: false
+selected = pick ?? paperRows[0]
+selRows = es.filter(d => selected && d.IDP === selected.IDP)
+html`<h3>${selected ? `${selected.Authors} (${selected.Year})` : "No paper selected"}</h3>`
+```
+
+```{ojs}
+//| echo: false
+{
+  if (!selected) return html``;
+  const r = selRows[0];
+  const sets = d3.groups(selRows, d => d.IDD);
+  const esc = s => (s ?? "").toString().replace(/</g, "&lt;");
+  return html`<div class="blk blk-data">
+    <div class="blk-title">Paper · IDP ${r.IDP}</div>
+    <p><strong>${esc(r.title)}</strong><br>${esc(r.source)} · ${esc(r.pubtype)} · ${esc(r.published)}</p>
+    <p class="small">DOI links are not stored in the coding file. Search the title in Google Scholar or your library to open the original.</p>
+  </div>
+  ${sets.map(([idd, rows]) => {
+    const f = rows[0];
+    return html`<details open style="margin:.5rem 0;border:1px solid var(--c-line);border-radius:6px;padding:.5rem .8rem;background:var(--c-card)">
+      <summary><strong>Dataset IDD ${idd}</strong> · ${rows.length} effect sizes · ${rows.filter(d => d.in_analysis === true || d.in_analysis === "True").length} used in analysis</summary>
+      <dl style="display:grid;grid-template-columns:max-content 1fr;gap:.2rem .9rem;margin:.6rem 0;font-size:.9rem">
+        <dt>Design</dt><dd>${esc(f.method)}</dd>
+        <dt>Sample</dt><dd>${f.samplesize ?? "n/a"} · ${esc(f.sampling)} · ${esc(f.country)}</dd>
+        <dt>Channel / medium</dt><dd>${esc(f.channel)} · ${esc(f.medium)}</dd>
+        <dt>Personalization</dt><dd>${esc(f.personalization)}</dd>
+        <dt>Data types coded</dt><dd>${esc(f.data_types) || "n/a"}</dd>
+        <dt>Conditions</dt><dd>${esc(f.experimentalgroups) || "not described"}</dd>
+      </dl>
+      ${Inputs.table(rows.map(d => ({IDES: d.IDES, Used: (d.in_analysis === true || d.in_analysis === "True") ? "yes" : `no (code ${d.exclude})`, Outcome: d.DV_label, Family: d.outcome_group, "Measure (as in paper)": d.V2description, "r corrected": d.ESW, "r raw": d.ES_RAW, Variance: d.VAR, N: d.SAMPLE, Page: d.statspage})),
+        {rows: 8, format: {"r corrected": x => x == null ? "" : x.toFixed(3), "r raw": x => x == null ? "" : x.toFixed(3), Variance: x => x == null ? "" : x.toFixed(5)}})}
+    </details>`;
+  })}`;
+}
+```
+
+### Where the effects sit
+
+Each dot is one effect size from the current filter, plotted by year. The dashed line is zero.
+
+```{ojs}
+//| echo: false
+Plot.plot({
+  height: 320, marginLeft: 50, grid: true,
+  x: {label: "Publication year", tickFormat: "d"}, y: {label: "Corrected r (ESW)", domain: [-1.1, 1.2]},
+  color: {domain: ["Persuasion success", "Persuasion failure", "Other outcome (Web Appendix I)", "Not coded"], range: ["#0f766e", "#c2410c", "#8a8f96", "#c9c9c4"], legend: true},
+  marks: [
+    Plot.ruleY([0], {strokeDasharray: "4,3"}),
+    Plot.dot(filtered.filter(d => d.ESW != null), {x: d => d.year + (d.IDES % 7 - 3) * 0.07, y: "ESW", fill: "outcome_group", r: 2.2, fillOpacity: 0.6, tip: true, title: d => `${d.authors} (${d.year})\n${d.DV_label}: r = ${d.ESW?.toFixed(3)}`})
+  ]
+})
+```
+
+<p class="small">Source: data/processed/effect_sizes.csv, built from personalization.sav by scripts/01_audit_dataverse.py. Exploratory view, not a published figure.</p>
+
+::: {.crosslinks}
+Related: [Raw data explorer](explorer.qmd) · [Coding framework](coding.qmd) · [Sample reconciliation](reconciliation.qmd)
+:::

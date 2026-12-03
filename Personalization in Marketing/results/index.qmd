@@ -1,0 +1,43 @@
+---
+title: "Results & findings"
+subtitle: "Four subsections, each with simple, academic and technical readings"
+---
+
+::: {.lead}
+The results come in four pieces. Each one answers a different question, so they live on separate pages.
+:::
+
+```{mermaid}
+%%| fig-cap: "How the result pages connect to the paper's tables."
+flowchart LR
+  Q1["Does personalization work,<br/>and on what?"] --> R1["<a href='integration.html'>Overall effects</a><br/>Table 6 · Table 9"]
+  Q2["When does it work<br/>better or worse?"] --> R2["<a href='moderators.html'>Moderators</a><br/>Table 7"]
+  Q3["Does more personalization<br/>keep helping?"] --> R3["<a href='level.html'>Level of personalization</a><br/>Table 8 · Figures 3–4"]
+  Q4["Are the results<br/>trustworthy?"] --> R4["<a href='additional.html'>Additional analyses</a><br/>bias · mediation · robustness"]
+  classDef q fill:#eef3ff,stroke:#1d4ed8,color:#1f2328;
+  classDef r fill:#ecf8f6,stroke:#0f766e,color:#1f2328;
+  class Q1,Q2,Q3,Q4 q; class R1,R2,R3,R4 r;
+```
+
+## The short version
+
+| Question | Answer | Strength of evidence |
+|---|---|---|
+| Does personalization improve persuasion? | Yes. r = .231 across 937 effect sizes | Strong. Reproduced exactly; huge fail-safe N; some funnel asymmetry |
+| Does it backfire? | Not on average. r = .024, p = .420 across 188 effect sizes | Moderate. Fewer studies; only negative affect is significant |
+| Which outcomes move most? | Credibility (.513), loyalty (.430), positive affect (.401), value (.393) | Small k for several of these (12–22 studies) |
+| Which outcome doesn't move? | Actual purchase behavior (r = .024, ns) | 50 datasets, 150 effects. An important gap between intention and behavior |
+| What weakens it? | Demographic, geographic and behavioral data; real (vs. imagined) stimuli; nonprofit senders | Correlational meta-regression; no causal claims |
+| What strengthens it? | Consumers actively providing their data | Same caveat |
+| Shape? | J-shaped: weakest at moderate personalization | Based on the 25–40% of effects with a level measure |
+
+All values [Reported]{.src .src-rep} and [Reproduced]{.src .src-repro}.
+
+## Unexpected or nonsignificant findings worth knowing
+
+- **Actual purchase behavior shows no effect** (r = .024, p = .335), while purchase *intention* does (r = .218). The paper doesn't discuss this gap. It matters, because clicks and sales are what most marketers measure [Interpretation]{.src .src-int}.
+- **Privacy concerns don't rise significantly** (r = .059, p = .132), against the core premise of the paradox.
+- **Negative affect does rise** (r = .140, p = .028), but from only 5 datasets and 8 effects.
+- **Channel and receiver moderators are all nonsignificant**, including age. That contradicts the expectation that older consumers worry more about privacy (p. 21).
+- **Psychographic data is not significantly better** on its own (B = .012, p = .736). See the note on [concepts](../concepts.qmd#expectations-and-what-happened).
+- **Effects shrink over time**: the publication year coefficient is negative for attitudes (B = −.012, p = .014).

@@ -1,0 +1,16 @@
+Extra argument ('random') disregarded.
+602 studies with NAs omitted from model fitting.
+702 studies with NAs omitted from model fitting.
+NaNs produced
+727 studies with NAs omitted from model fitting.
+455 studies with NAs omitted from model fitting.
+509 studies with NAs omitted from model fitting.
+528 studies with NAs omitted from model fitting.
+210 studies with NAs omitted from model fitting.
+234 studies with NAs omitted from model fitting.
+246 studies with NAs omitted from model fitting.
+245 studies with NAs omitted from model fitting.
+275 studies with NAs omitted from model fitting.
+282 studies with NAs omitted from model fitting.
+117 studies with NAs omitted from model fitting.
+149 studies with NAs omitted from model fitting.

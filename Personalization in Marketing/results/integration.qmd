@@ -1,0 +1,133 @@
+---
+title: "Overall effects"
+subtitle: "Table 6 and Table 9: how much personalization moves each outcome"
+---
+
+```{ojs}
+//| echo: false
+rep6 = FileAttachment("../data/reported/table6_integration.csv").csv({typed: false})
+pro6 = FileAttachment("../data/reproduced/table6_reproduced.csv").csv({typed: true})
+num = s => s == null ? null : +String(s).replace("−", "-").replace(/,/g, "")
+forest = rep6.map(d => {
+  const p = pro6.find(x => x.variable === d.variable) || {};
+  return {variable: d.variable, group: d.group, level: d.level, k: +d.k_datasets, kes: +d.k_es,
+    r: num(d.r), lo: num(d.ci_lo), hi: num(d.ci_hi), p: d.p, r_rep: p.r, lo_rep: p.ci_lo, hi_rep: p.ci_hi, r_raw: num(d.r_raw)};
+})
+```
+
+## Forest plot of pooled effects
+
+Each row is one outcome. The dot is the pooled correlation, the bar its 95% confidence interval. Bold rows are the combined families. Hover for details.
+
+```{ojs}
+//| echo: false
+viewof showRepro = Inputs.toggle({label: "Overlay values reproduced from the authors' code", value: true})
+viewof sortBy = Inputs.radio(["Paper order", "Effect size"], {label: "Sort", value: "Paper order"})
+```
+
+```{ojs}
+//| echo: false
+{
+  const data = sortBy === "Effect size" ? [...forest].sort((a, b) => b.r - a.r) : forest;
+  const order = data.map(d => d.variable);
+  return Plot.plot({
+    height: 26 * data.length + 60, marginLeft: 230, marginRight: 70, grid: true,
+    x: {label: "Pooled correlation r (reliability-corrected) →", domain: [-0.4, 0.7]},
+    y: {domain: order, label: null, tickFormat: d => d},
+    color: {domain: ["success", "failure"], range: ["#0f766e", "#c2410c"], legend: true, tickFormat: d => d === "success" ? "Persuasion success" : "Persuasion failure"},
+    marks: [
+      Plot.ruleX([0], {stroke: "#888", strokeDasharray: "4,3"}),
+      Plot.ruleY(data, {y: "variable", x1: "lo", x2: "hi", stroke: "group", strokeWidth: d => d.level === "combined" ? 3 : 1.6}),
+      Plot.dot(data, {y: "variable", x: "r", fill: "group", r: d => d.level === "combined" ? 6 : 4.5, tip: true,
+        title: d => `${d.variable}\nr = ${d.r} [${d.lo}, ${d.hi}], p ${d.p}\n${d.k} datasets, ${d.kes} effect sizes\nReproduced: ${d.r_rep?.toFixed(3)}`}),
+      showRepro ? Plot.tickX(data, {y: "variable", x: "r_rep", stroke: "#111", strokeWidth: 1.5}) : null,
+      Plot.text(data, {y: "variable", x: 0.7, text: d => `k=${d.k}/${d.kes}`, textAnchor: "end", fontSize: 10, fill: "#777"})
+    ]
+  });
+}
+```
+
+<p class="small">Source: Table 6, p. 14 [Reported]{.src .src-rep}. The black tick is the same estimate from rerunning <code>personalization-integration.R</code> on <code>personalization.sav</code> [Reproduced]{.src .src-repro}. k = datasets / effect sizes. This figure reproduces a published result.</p>
+
+## What the overall result means
+
+::: {.levels}
+<details open><summary><span class="tag">Simple</span>In everyday language</summary>
+
+Personalized marketing does better than generic marketing on almost everything marketers care about: people like the ad and the brand more, trust it more, and say they're more likely to buy. On average it does **not** make people noticeably more worried or annoyed. The one big exception is actual buying: real purchase behavior barely moves.
+</details>
+
+<details><summary><span class="tag">Academic</span>How it relates to the research question and theory</summary>
+
+The success family (r = .231) clearly outweighs the failure family (r = .024, ns). That rules out the "negative net" and "cancel out" versions of the paradox (Models 2 and 3) and fits self-congruency and relevance accounts better than privacy-threat accounts. The largest effects are on credibility, loyalty and positive affect, which are relational outcomes. That suggests personalization works partly by signalling that the brand knows and values the customer. The near-zero effect on actual purchase behavior, against a solid effect on purchase intention, echoes the familiar intention–behavior gap. The paper doesn't address it [Interpretation]{.src .src-int}.
+</details>
+
+<details><summary><span class="tag">Technical</span>Coefficients, intervals and heterogeneity</summary>
+
+Estimates come from three-level random-effects models (`rma.mv`, REML; ML for loyalty) with effect sizes nested in datasets. The pooled correlation for persuasion success is r = .231 (SE = .018, 95% CI [.196, .265], p < .001). For persuasion failure it is r = .024 (SE = .030, 95% CI [−.034, .083], p = .420). Squaring r gives variance explained: .231² ≈ 5% for success overall, .513² ≈ 26% for credibility. Cochran's Q is significant for every outcome (success Q = 1,144,770.99, df = 936), so heterogeneity is extreme, and an individual study's effect can sit far from the mean. Uncorrected correlations are about 13% smaller (success r_raw = .200), showing the size of the reliability correction.
+</details>
+:::
+
+## Corrected versus uncorrected correlations
+
+The authors corrected every correlation for measurement error. This chart shows how much that raised each estimate.
+
+```{ojs}
+//| echo: false
+Plot.plot({
+  height: 26 * forest.length + 50, marginLeft: 230, grid: true,
+  x: {label: "Pooled r", domain: [-0.15, 0.55]}, y: {domain: forest.map(d => d.variable), label: null},
+  marks: [
+    Plot.ruleX([0], {stroke: "#888", strokeDasharray: "4,3"}),
+    Plot.link(forest, {y1: "variable", y2: "variable", x1: "r_raw", x2: "r", stroke: "#aaa"}),
+    Plot.dot(forest, {y: "variable", x: "r_raw", fill: "#c9c9c4", r: 4, tip: true, title: d => `raw r = ${d.r_raw}`}),
+    Plot.dot(forest, {y: "variable", x: "r", fill: d => d.group === "success" ? "#0f766e" : "#c2410c", r: 4.5, tip: true, title: d => `corrected r = ${d.r}`})
+  ]
+})
+```
+
+<p class="small">Gray = uncorrected (ES_RAW), colored = reliability-corrected (ESW). Source: Table 6 [Reported]{.src .src-rep}.</p>
+
+## Compared with advertising in general
+
+Table 9 sets personalization effects against average advertising effects from a meta-meta-analysis (Eisend & Tarrahi, 2016).
+
+```{ojs}
+//| echo: false
+t9 = FileAttachment("../data/reported/table9_benchmark.csv").csv({typed: true})
+t9long = t9.flatMap(d => [{response: d.response, source: "Personalization (this paper)", r: d.personalization_r, pct: d.pct_change}, {response: d.response, source: "Advertising in general (2016)", r: d.advertising_r}])
+Plot.plot({
+  height: 260, marginLeft: 90, x: {label: "Mean |r|", domain: [0, 0.6]}, y: {label: null},
+  fy: {label: null}, color: {domain: ["Personalization (this paper)", "Advertising in general (2016)"], range: ["#0f766e", "#c9c9c4"], legend: true},
+  marks: [
+    Plot.barX(t9long, {y: "source", x: "r", fill: "source", fy: "response"}),
+    Plot.text(t9long.filter(d => d.pct), {y: "source", x: "r", fy: "response", text: d => `${d.r.toFixed(3)}  (${d.pct})`, dx: 6, textAnchor: "start", fontSize: 11})
+  ],
+  axis: null
+})
+```
+
+<p class="small">Source: Table 9, p. 21 [Reported]{.src .src-rep}; all five personalization values reproduced from the script's absolute-value models [Reproduced]{.src .src-repro} (cognition .373 vs .374).</p>
+
+::: {.levels}
+<details open><summary><span class="tag">Simple</span>What this means</summary>
+A personalized ad changes credibility and thinking almost three times as much as an average ad does. It changes behavior about a third more.
+</details>
+<details><summary><span class="tag">Academic</span>Why it matters</summary>
+The comparison gives "substantive significance" (Steenkamp et al., 2026). Personalization isn't just statistically reliable; it is a stronger lever than advertising exposure in general.
+</details>
+<details><summary><span class="tag">Technical</span>How the numbers were built</summary>
+These values use absolute correlations (`ESWabs`) so positive and negative outcomes can be combined, as Eisend & Tarrahi (2016) did. That's why "Attitude" here is .325 while the attitude family in Table 6 is .254. The two tables answer different questions. The percentage is (personalization − advertising) / advertising.
+</details>
+:::
+
+::: {.blk .blk-warn}
+::: {.blk-title}
+Typos found by reproducing Table 6
+:::
+Several numbers in the PDF's Table 6 are misprinted. The authors' data and code give: persuasion success Q = 1,144,770.989 (printed "1,144,77.989"); loyalty Q = 1,600.142 ("1,60.142"); avoidance Q = 1,510.816 ("1,51.816"); satisfaction Q = 60.575 ("6.575"); attitude toward company raw r = .234 (printed .243); behavior rank correlation τ = −.088 (printed .088). None of these changes a conclusion [Reproduced]{.src .src-repro}.
+:::
+
+::: {.crosslinks}
+Related: [Moderators](moderators.qmd) · [Effect sizes explained](../effect-sizes.qmd) · [Reproducibility](../reproducibility.qmd)
+:::

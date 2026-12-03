@@ -1,0 +1,57 @@
+---
+title: "Glossary"
+subtitle: "Terms used in the paper and on this site"
+---
+
+The site search (top left) also finds these terms.
+
+```{ojs}
+//| echo: false
+terms = [
+  ["Active indication", "Context moderator", "The consumer actively provided the data used for personalization, e.g. by filling in preferences. Coded INDICATIONAGENT_NEW."],
+  ["Adjudication", "Method", "A third coder resolving disagreements between the first two."],
+  ["Begg and Mazumdar rank test", "Statistics", "Correlation (Kendall's τ) between effect sizes and their variances; a significant τ suggests funnel asymmetry."],
+  ["Cochran's Q", "Statistics", "Test of whether effect sizes vary more than sampling error explains. Large Q = heterogeneity."],
+  ["Cohen's κ (kappa)", "Statistics", "Agreement between two coders corrected for chance. .80+ is usually considered strong."],
+  ["Confidence interval (CI)", "Statistics", "Range likely to contain the true average effect, usually 95%."],
+  ["Correlation coefficient (r)", "Statistics", "Effect-size metric from −1 to +1 used for every result in the paper."],
+  ["Dataset (IDD)", "Data", "A distinct sample of participants; the paper calls this a 'study'. Level 2 of the model."],
+  ["Effect size (IDES)", "Data", "One result for one outcome in one dataset, expressed as r. Level 1 of the model."],
+  ["Egger's regression test (regtest)", "Statistics", "Regresses effect sizes on their variance; a significant slope suggests small-study effects."],
+  ["ESW", "Data", "Reliability-corrected correlation used in every model."],
+  ["ES_RAW", "Data", "Uncorrected correlation, reported for comparison."],
+  ["Explicit vs. implicit data", "Message moderator", "Explicit = provided directly by the consumer; implicit = inferred from behavior or other data."],
+  ["Fail-safe N", "Statistics", "Number of null studies needed to make a significant pooled result nonsignificant (Rosenthal)."],
+  ["Fictitious brand", "Source moderator", "Brand invented for an experiment, used to avoid prior attitudes."],
+  ["Funnel plot", "Statistics", "Effect sizes plotted against precision; asymmetry can signal publication bias."],
+  ["Harmonic mean N", "Statistics", "Sample size used for the path model, combining the Ns behind each pooled correlation."],
+  ["Heterogeneity", "Statistics", "Real variation in effects across studies beyond chance."],
+  ["Imaginary stimulus", "Context moderator", "Participants imagined receiving a personalized message rather than seeing one."],
+  ["J-shape (reversed tipping point)", "Theory", "Effects weakest at moderate personalization and strongest at high levels (Model 5)."],
+  ["Inverted U (tipping point)", "Theory", "Effects rise then fall as personalization increases (Model 4)."],
+  ["MASEM", "Statistics", "Meta-analytic structural equation modeling: fitting a path model to pooled correlations."],
+  ["Meta-regression", "Statistics", "Regression of effect sizes on study characteristics (moderators)."],
+  ["Moderator", "Method", "A study characteristic that changes the size of the personalization effect."],
+  ["Multilevel (three-level) model", "Statistics", "Model with sampling error, variation among effects within datasets, and variation between datasets."],
+  ["Overt retrieval", "Context moderator", "Participants were told their data was being collected and used."],
+  ["Paper (IDP)", "Data", "A document reporting original findings."],
+  ["Persuasion failure", "Concept", "Unintended negative reactions: privacy concerns, intrusiveness, avoidance, suspicion, negative affect or thoughts."],
+  ["Persuasion knowledge", "Theory", "Consumers' understanding of persuasion tactics, which helps them resist."],
+  ["Persuasion success", "Concept", "Intended positive outcomes: attitudes, intentions, behavior, trust, loyalty, etc."],
+  ["Personalization", "Concept", "Tailoring a message to an individual's characteristics or preferences."],
+  ["Personalization paradox", "Concept", "Personalization raising relevance and privacy concerns at the same time."],
+  ["Prediction interval", "Statistics", "Range where a new study's effect is likely to fall; wider than a CI when heterogeneity is high."],
+  ["Privacy calculus", "Theory", "Weighing the benefits of sharing data against the risks."],
+  ["Privacy cynicism", "Theory", "Resignation and powerlessness about data collection, which may reduce resistance."],
+  ["Privacy paradox", "Concept", "Gap between stated privacy concern and actual protective behavior; different from the personalization paradox."],
+  ["Psychographic data", "Message moderator", "Personality, values, interests and preferences."],
+  ["REML / ML", "Statistics", "Restricted and full maximum likelihood, two ways to estimate variance components."],
+  ["Reliability correction", "Statistics", "Dividing r by √(reliability of both measures) to remove attenuation from measurement error."],
+  ["Sampling variance (VAR)", "Statistics", "Uncertainty of one effect size; here (1 − r²)² / (N − 1)."],
+  ["Self-congruence", "Theory", "Preference for messages that match one's self-concept."],
+  ["Tukey fence", "Statistics", "Outlier rule: values beyond 1.5 or 3 × the interquartile range from the quartiles."],
+  ["VIF", "Statistics", "Variance inflation factor; checks multicollinearity among moderators."]
+].map(([Term, Category, Definition]) => ({Term, Category, Definition}))
+viewof gq = Inputs.search(terms, {placeholder: "Search terms…"})
+Inputs.table(gq, {rows: 50, layout: "auto", width: {Definition: 560}})
+```

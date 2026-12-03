@@ -1,0 +1,133 @@
+---
+title: "Dataverse & data"
+subtitle: "What's in the replication packet and how to read it"
+---
+
+```{ojs}
+//| echo: false
+inv = FileAttachment("data/processed/file_inventory.csv").csv({typed: true})
+dict = FileAttachment("data/processed/data_dictionary.csv").csv({typed: true})
+recon = FileAttachment("data/processed/reconciliation.json").json()
+```
+
+## A. The repository
+
+| | |
+|---|---|
+| Dataset | Replication packet for "Personalization in Marketing Communication: A Meta-Analysis" |
+| DOI | [doi:10.7910/DVN/KJRWWM](https://doi.org/10.7910/DVN/KJRWWM) |
+| Repository | Harvard Dataverse, *Journal of Marketing* Dataverse ([landing page](https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/KJRWWM)) |
+| Version | [Unable to verify]{.src .src-uv} The files were downloaded by hand and Dataverse was not reachable from the build environment. Check the version on the landing page. |
+| Files used here | Downloaded December 3, 2026 |
+| License | CC0, according to the CEP project plan [Unable to verify]{.src .src-uv}. Confirm on the landing page before reusing. |
+| Software used by the authors | RStudio 2025.05.1 and metafor 4.8 (integration, meta-regression); SPSS AMOS 31.0.0 (path models) |
+
+### File inventory
+
+```{ojs}
+//| echo: false
+desc = ({
+  "personalization.sav": "Main coding file: one row per coded effect size. Data for Table 6–8 models.",
+  "personalizationcorrelation.sav": "Correlations between success and failure outcomes within studies, for the path model (MASEM).",
+  "manager-survey.sav": "Survey of 198 marketing professionals (Table 10, Web Appendix K).",
+  "corrmatrix.xls": "Pooled correlation matrices fed to AMOS (Web Appendix J), one sheet per model plus overview sheets.",
+  "personalization-integration.R": "R code for effect-size integration, publication bias and funnel plots (Table 6, Table 9, Web Appendix I).",
+  "personalization-metareg.R": "R code for meta-regressions, robustness checks, power analysis and curve estimation (Tables 7–8).",
+  "attitudes.amw": "AMOS path model, attitudes.", "attitudesbehavior.amw": "AMOS path model, attitudes & behavior.",
+  "behavior.amw": "AMOS path model, behavior.", "persuasionsuccess.amw": "AMOS path model, persuasion success.",
+  "JM-24-0673.R3_replication_packet_readme.pdf": "Readme listing files and replication steps."
+})
+Inputs.table(inv.map(d => ({File: d.file, Format: d.file.split(".").pop().toUpperCase(), "Size (KB)": Math.round(d.bytes / 1024), Rows: d.rows ?? "", Columns: d.columns ?? "", Description: desc[d.file] ?? ""})), {layout: "auto", rows: 12, width: {Description: 420}})
+```
+
+<p class="small">Rows and columns counted from the files [Dataverse]{.src .src-dv}. The original files are preserved unchanged in <code>data/raw/dataverse_KJRWWM/</code> in the GitHub repository. Use the DOI above to get them from the source.</p>
+
+## B. Understand the dataset
+
+**One row = one coded effect size.** A row is one result from one study: the relationship between personalization and one outcome measure. `personalization.sav` has 2,452 rows and 237 columns.
+
+**One column = one coded attribute.** Columns fall into families: identifiers, effect-size inputs, final analysis variables (upper case, e.g. `DEMOGRAPHIC_LEV2`), each coder's raw values (`…1`, `…2`, `…3`), and disagreement flags (`…INC`).
+
+**Identifiers.** `IDP` = paper, `IDD` = dataset (the paper's "study"), `IDES` = effect size. One paper can have several datasets; one dataset can have many effect sizes.
+
+**Why several effect sizes per study?** A study usually measures several outcomes (attitude toward the ad, purchase intention, privacy concern…), sometimes in several conditions. Each pairing becomes its own row. That's why the models nest effect sizes inside datasets (`random = ~1 | IDD/IDES`), so one study with ten outcomes doesn't count as ten independent studies.
+
+**Raw versus analytic.** Only rows with `exclude == 0` enter any model. The other 916 rows were coded and then set aside: wrong scope, not enough data, or outcomes too rare to analyze. See [sample reconciliation](reconciliation.qmd).
+
+### How the pieces connect
+
+```{mermaid}
+%%| fig-cap: "Data relationships in personalization.sav, with counts from the released file. [Dataverse]"
+flowchart TD
+  P["<b>Paper</b> · IDP<br/>309 in file · 223 in analysis<br/>authors, title, source, PUBTYPE, YEAR"]
+  D["<b>Dataset (study)</b> · IDD<br/>407 in file · 289 in analysis<br/>sample, country, method, channel, data types"]
+  E["<b>Effect size</b> · IDES<br/>2,452 rows · 1,536 with exclude = 0<br/>DV, V2description, ESW, VAR, ES_RAW"]
+  C1["Coder 1 values<br/>DVcoder1, demographic1 …"]
+  C2["Coder 2 values<br/>DVcoder2, demographic2 …"]
+  C3["Coder 3 (conflicts)<br/>DVcoder3, demographic3 …"]
+  F["<b>Final codes</b><br/>DV, DEMOGRAPHIC_LEV2 …"]
+  M["<b>Models</b><br/>subset by exclude, DV, family flags"]
+  P -- "1 : many" --> D -- "1 : many" --> E
+  C1 & C2 --> I{"agree?"}
+  I -- yes --> F
+  I -- "no (…INC = 1)" --> C3 --> F
+  F --> E
+  E --> M
+  classDef d fill:#eef8f1,stroke:#15803d,color:#1f2328;
+  classDef w fill:#fff3ec,stroke:#c2410c,color:#1f2328;
+  classDef s fill:#ecf8f6,stroke:#0f766e,color:#1f2328;
+  class P,D,E,F d; class C1,C2,C3,I w; class M s;
+```
+
+## C. Data dictionary
+
+All 237 variables in `personalization.sav`, with their original names. Labels and value codes come from the SPSS file; "analysis role" is added by this site for variables that appear in the authors' code.
+
+```{ojs}
+//| echo: false
+viewof dq = Inputs.search(dict, {placeholder: "Search variable names, labels, codes…"})
+viewof fam = Inputs.select(["All", ...new Set(dict.map(d => d.coder_family))], {label: "Family"})
+viewof roleOnly = Inputs.toggle({label: "Only variables used in the published models", value: false})
+```
+
+```{ojs}
+//| echo: false
+dsel = dq.filter(d => (fam === "All" || d.coder_family === fam) && (!roleOnly || d.analysis_role))
+viewof drow = Inputs.table(dsel, {rows: 15, multiple: false, required: false,
+  columns: ["variable", "label", "type", "pct_complete", "n_unique", "coder_family", "analysis_role"],
+  header: {variable: "Variable", label: "Label (from file)", type: "Type", pct_complete: "% complete", n_unique: "Unique", coder_family: "Family", analysis_role: "Role in analysis"},
+  width: {label: 300, analysis_role: 280}})
+```
+
+```{ojs}
+//| echo: false
+{
+  const r = drow ?? dsel[0];
+  if (!r) return html``;
+  let codes = "";
+  try { const o = JSON.parse(r.value_labels || "{}"); codes = Object.entries(o).map(([k, v]) => `<code>${k}</code> = ${v}`).join("<br>"); } catch (e) {}
+  return html`<div class="blk blk-data"><div class="blk-title">Variable · ${r.variable}</div>
+  <p><strong>${r.label || "(no label in file)"}</strong></p>
+  <p>${r.type}, ${r.measurement || "measurement level not set"} · ${r.n_nonmissing} non-missing of 2,452 (${r.pct_complete}%) · ${r.n_unique} distinct values</p>
+  ${codes ? html`<p><strong>Coding values</strong><br>${html([codes])}</p>` : ""}
+  <p><strong>Example values:</strong> ${r.examples || "n/a"}</p>
+  <p><strong>Role in analysis:</strong> ${r.analysis_role || "Descriptive or coding-process variable; not entered in a published model."}</p>
+  <p class="small">Missing-value convention: SPSS system-missing (blank). For many raw coder variables, a code such as 2 = "n/a, both or no info" is a real value that the final dummies fold into the 0 group (Table 5, note c).</p></div>`;
+}
+```
+
+<p class="small">Download the full dictionary: <a href="data/processed/data_dictionary.csv">data_dictionary.csv</a>. Built by <code>scripts/01_audit_dataverse.py</code> [Dataverse]{.src .src-dv}.</p>
+
+## Other files
+
+**`personalizationcorrelation.sav`** (270 rows × 43 columns) holds within-study correlations between a success outcome and a failure outcome. The script subsets it by `PERSUASIONSUCCESS == 1 & PERSUASIONFAILURE == 1` to pool r(success, failure) for the path model. [Its dictionary](data/processed/dictionary_personalizationcorrelation.csv).
+
+**`manager-survey.sav`** (201 rows × 112 columns) is the practitioner survey. [Its dictionary](data/processed/dictionary_manager-survey.csv).
+
+**`corrmatrix.xls`** has eight sheets: four 3×3 correlation matrices in AMOS format (`success-failure`, `attbehav-failure`, `attitudes-failure`, `behavior-failure`) and four overview sheets with k, N and the harmonic-mean N used as the path model's sample size.
+
+**The `.amw` files** are AMOS diagrams. Each defines the same saturated model (Personalization → Failure → Success, plus Personalization → Success) pointing to one sheet of `corrmatrix.xls`. AMOS is Windows-only commercial software, so the path estimates were recomputed in R instead (see [additional analyses](results/additional.qmd#does-personalization-work-through-failure)).
+
+::: {.crosslinks}
+Related: [Coding framework](coding.qmd) · [Raw data explorer](explorer.qmd) · [Sample reconciliation](reconciliation.qmd)
+:::

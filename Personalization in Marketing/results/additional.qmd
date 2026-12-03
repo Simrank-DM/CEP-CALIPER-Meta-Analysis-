@@ -1,0 +1,136 @@
+---
+title: "Additional analyses"
+subtitle: "Publication bias, mediation through failure, robustness checks and other outcomes"
+---
+
+```{ojs}
+//| echo: false
+es = FileAttachment("../data/processed/effect_sizes.csv").csv({typed: true})
+rep6 = FileAttachment("../data/reproduced/table6_reproduced.csv").csv({typed: true})
+coefs = FileAttachment("../data/reproduced/table7_reproduced_coefs.csv").csv({typed: true})
+masem = FileAttachment("../data/reproduced/masem_reproduced.csv").csv({typed: true})
+inA = d => d.in_analysis === true || d.in_analysis === "True"
+```
+
+## Publication bias
+
+A funnel plot puts each effect size against its standard error. Without publication bias, the points form a symmetric funnel around the pooled mean. If small studies with weak results are missing, one bottom corner looks empty.
+
+```{ojs}
+//| echo: false
+viewof fgrp = Inputs.radio(["Persuasion success", "Persuasion failure"], {label: "Family", value: "Persuasion success"})
+```
+
+```{ojs}
+//| echo: false
+{
+  const pts = es.filter(d => inA(d) && d.outcome_group === fgrp && d.VAR > 0).map(d => ({...d, se: Math.sqrt(d.VAR)}));
+  const mu = rep6.find(d => d.variable === fgrp).r;
+  const smax = d3.max(pts, d => d.se);
+  const fun = [{x: mu - 1.96 * smax, y: smax}, {x: mu, y: 0}, {x: mu + 1.96 * smax, y: smax}];
+  return Plot.plot({
+    height: 380, marginLeft: 55, grid: true,
+    x: {label: "Effect size (corrected r) →", domain: [-1.2, 1.4]}, y: {label: "↑ Standard error", reverse: true},
+    marks: [
+      Plot.line(fun, {x: "x", y: "y", stroke: "#888", strokeDasharray: "4,3"}),
+      Plot.ruleX([mu], {stroke: fgrp === "Persuasion success" ? "#0f766e" : "#c2410c", strokeWidth: 2}),
+      Plot.dot(pts, {x: "ESW", y: "se", r: 2.4, fill: fgrp === "Persuasion success" ? "#0f766e" : "#c2410c", fillOpacity: 0.45, tip: true, title: d => `${d.authors} (${d.year})\n${d.DV_label}: r = ${d.ESW.toFixed(3)}, SE = ${d.se.toFixed(3)}`})
+    ]
+  });
+}
+```
+
+<p class="small">Built from <code>ESW</code> and <code>VAR</code> in the released file; the vertical line is the pooled estimate. This redraws the plot type in Web Appendix E (not in the packet), so it is a new exploratory figure, not a copy [Calculated]{.src .src-calc}. The funnel lines are a simple ±1.96 SE guide and ignore the multilevel structure.</p>
+
+::: {.levels}
+<details open><summary><span class="tag">Simple</span>What the tests say</summary>
+Thousands or millions of null studies would be needed to wipe out the main results, so they aren't fragile. But the funnel for persuasion success leans: small studies tend to show bigger effects. That could mean some small null studies never got published, or simply that small studies differ, for example by using imagined ads.
+</details>
+<details><summary><span class="tag">Academic</span>How the authors handle it</summary>
+The authors report the asymmetry tests as inconsistent and note that heterogeneity can cause asymmetry without any bias (Ioannidis & Trikalinos, 2007). They "cannot exclude the possibility of publication bias" for success outcomes (p. 16). The unpublished-study moderator (B = −.103, p = .048) points the same way.
+</details>
+<details><summary><span class="tag">Technical</span>Numbers</summary>
+Persuasion success: fail-safe N = 24,103,575; Egger z = −8.543, p < .001; Begg τ = −.258, p < .001. Persuasion failure: z = 1.191, p = .234; τ = .202, p < .001 [Reported]{.src .src-rep} [Reproduced]{.src .src-repro}. Fail-safe N (Rosenthal) is considered weak evidence today because it assumes missing studies average zero. Egger's test here uses sampling variance as predictor on a univariate model, so it ignores within-dataset dependence.
+</details>
+:::
+
+## Does personalization work through failure?
+
+Persuasion success and failure are negatively related (r ≈ −.23). So personalization could improve success partly by *reducing* failure, or hurt it by increasing failure. The authors tested this with a path model on the pooled correlations (Web Appendix J).
+
+```{mermaid}
+%%| fig-cap: "Path model for persuasion success. Path values calculated here from the released correlation matrix (corrmatrix.xls, sheet success-failure). [Calculated]"
+flowchart LR
+  P["Personalization"] -- "a = .024" --> F["Persuasion failure"]
+  F -- "b = −.235" --> S["Persuasion success"]
+  P -- "direct c′ = .237" --> S
+  classDef c fill:#eef3ff,stroke:#1d4ed8,color:#1f2328;
+  classDef s fill:#ecf8f6,stroke:#0f766e,color:#1f2328;
+  classDef w fill:#fff3ec,stroke:#c2410c,color:#1f2328;
+  class P c; class S s; class F w;
+```
+
+```{ojs}
+//| echo: false
+Inputs.table(masem.map(d => ({Model: d.model, "r P→S": d.r_ps, "r P→F": d.r_pf, "r F→S": d.r_fs, "Harmonic N": d.n_harmonic, "a": d.a, "b": d.b, "Direct": d.direct, "Indirect (a×b)": d.indirect, "% of total": d.pct_indirect_of_total})), {layout: "auto"})
+```
+
+The paper reports that the indirect path explains 2.6%–3.5% of the total effect (p. 16) [Reported]{.src .src-rep}. Recomputing from the released matrices gives 2.4%–3.5% [Calculated]{.src .src-calc}. The model is saturated (three variables, three paths), so its standardized estimates are fully determined by the three correlations. The only gap is the success model (2.4% versus a reported lower bound of 2.6%), which may come from rounding or from how "share of the total effect" was defined. Either way the conclusion holds: almost none of the effect runs through failure.
+
+## Robustness checks
+
+The authors reran the meta-regressions without age and gender (both had imputed missing values) and without effects from imagined stimuli. They report the results as stable (p. 13, footnote 5). Below, the success-model coefficients from those reruns sit next to the main model.
+
+```{ojs}
+//| echo: false
+viewof rmodel = Inputs.select(new Map([["Persuasion success", "success"], ["Attitudes & behavior", "attbeh"], ["Attitudes", "att"], ["Behavior", "beh"], ["Persuasion failure", "fail"]]), {label: "Model"})
+```
+
+```{ojs}
+//| echo: false
+{
+  const d = coefs.filter(x => x.model === rmodel && x.term !== "intrcpt" && !["YEAR", "AGE_1", "GENDER_1"].includes(x.term));
+  return Plot.plot({
+    height: 22 * 21 + 80, marginLeft: 200, grid: true,
+    x: {label: "B →"}, y: {label: null},
+    color: {domain: ["main", "drop_gender_age", "exclude_imaginary"], range: ["#111", "#1d4ed8", "#c2410c"], legend: true, tickFormat: d => ({main: "Main model", drop_gender_age: "Without gender & age", exclude_imaginary: "Without imaginary stimuli"})[d]},
+    marks: [
+      Plot.ruleX([0], {stroke: "#888", strokeDasharray: "4,3"}),
+      ...[["main", 0], ["drop_gender_age", -6], ["exclude_imaginary", 6]].map(([v, dy]) =>
+        Plot.dot(d.filter(x => x.variant === v), {y: "term", x: "b", stroke: "variant", fill: x => x.p < .05 ? x.variant : "white", r: 4.5, strokeWidth: 1.8, dy, tip: true, title: x => `${x.term} (${x.variant})\nB = ${x.b}, p = ${x.p}`}))
+    ]
+  });
+}
+```
+
+<p class="small">All three variants rerun here from the authors' script [Reproduced]{.src .src-repro}. Filled = p < .05. Two caveats: the published Web Appendix H isn't in the packet, so there's nothing to compare the reruns against; and the imaginary-stimulus filter uses <code>imaginarystimulus</code> because the script's <code>IMAGINARYSTIMULUS_NEW</code> isn't in the released file. That flags 83 effects rather than the 113 in footnote 5.</p>
+
+## Other outcomes (Web Appendix I)
+
+The integration script also pools 16 outcomes that belong to neither family. The paper mentions them only in passing (p. 16).
+
+```{ojs}
+//| echo: false
+{
+  const d = rep6.filter(x => x.block === "appendix").sort((a, b) => b.r - a.r);
+  return Plot.plot({
+    height: 26 * d.length + 50, marginLeft: 190, grid: true,
+    x: {label: "Pooled r →", domain: [-0.3, 0.8]}, y: {domain: d.map(x => x.variable), label: null},
+    marks: [
+      Plot.ruleX([0], {stroke: "#888", strokeDasharray: "4,3"}),
+      Plot.ruleY(d, {y: "variable", x1: "ci_lo", x2: "ci_hi", stroke: "#6b7280"}),
+      Plot.dot(d, {y: "variable", x: "r", fill: d => d.ci_lo > 0 ? "#0f766e" : "#c9c9c4", r: 4.5, tip: true, title: d => `${d.variable}: r = ${d.r} [${d.ci_lo}, ${d.ci_hi}], k = ${d.k_datasets}/${d.k_es}`})
+    ]
+  });
+}
+```
+
+<p class="small">Rerun here from the "APPENDIX" block of <code>personalization-integration.R</code> [Reproduced]{.src .src-repro}. Web Appendix I itself isn't in the packet, so these values are not checked against a published table. Teal = 95% CI excludes zero.</p>
+
+## Manager survey
+
+The authors surveyed 198 marketing professionals on Prolific about their beliefs and practices (Web Appendix K; Table 10). The raw file, `manager-survey.sav` (201 rows × 112 variables) [Dataverse]{.src .src-dv}, is in the packet, but no analysis script is, so the summary stays as reported. Managers rated the findings surprising (3.96–4.95 on 7-point scales) and useful (5.49–6.22) (p. 22) [Reported]{.src .src-rep}. The survey's variables are listed in the [data dictionary](../dataverse.qmd#other-files).
+
+::: {.crosslinks}
+Related: [Methodology](../methods.qmd) · [Reproducibility tracker](../reproducibility.qmd) · [Limitations](../limitations.qmd)
+:::

@@ -1,0 +1,71 @@
+outcome,k_score,k_manip,predictor,model,term,b,se,p,Q,Q_p
+Persuasion success,335,235,score,linear,intercept,.111,.094,.228,2.148,.143
+Persuasion success,335,235,score,linear,linear,.002,.002,.143,2.148,.143
+Persuasion success,335,235,score,log,intercept,-.147,.377,.697,1.096,.295
+Persuasion success,335,235,score,log,log,.097,.092,.295,1.096,.295
+Persuasion success,335,235,score,quadratic,intercept,.705,.314,.025,6.060,.048
+Persuasion success,335,235,score,quadratic,linear,-.017,.010,.085,6.060,.048
+Persuasion success,335,235,score,quadratic,squared,.001,.001,.048,6.060,.048
+Persuasion success,335,235,manipulation,linear,intercept,.309,.035,<.001,14.520,<.001
+Persuasion success,335,235,manipulation,linear,linear,-.335,.088,<.001,14.520,<.001
+Persuasion success,335,235,manipulation,log,intercept,.211,.045,<.001,1.946,.163
+Persuasion success,335,235,manipulation,log,log,.051,.037,.163,1.946,.163
+Persuasion success,335,235,manipulation,quadratic,intercept,.310,.034,<.001,36.052,<.001
+Persuasion success,335,235,manipulation,quadratic,linear,-.970,.164,<.001,36.052,<.001
+Persuasion success,335,235,manipulation,quadratic,squared,1.270,.282,<.001,36.052,<.001
+Attitudes & behavior,230,176,score,linear,intercept,.091,.108,.401,1.126,.289
+Attitudes & behavior,230,176,score,linear,linear,.002,.002,.289,1.126,.289
+Attitudes & behavior,230,176,score,log,intercept,-.070,.442,.874,.386,.535
+Attitudes & behavior,230,176,score,log,log,.067,.108,.535,.386,.535
+Attitudes & behavior,230,176,score,quadratic,intercept,.878,.362,.015,6.32,.042
+Attitudes & behavior,230,176,score,quadratic,linear,-.023,.011,.038,6.32,.042
+Attitudes & behavior,230,176,score,quadratic,squared,.001,.001,.023,6.32,.042
+Attitudes & behavior,230,176,manipulation,linear,intercept,.309,.039,<.001,2.290,<.001
+Attitudes & behavior,230,176,manipulation,linear,linear,-.445,.099,<.001,2.290,<.001
+Attitudes & behavior,230,176,manipulation,log,intercept,.164,.051,.001,1.266,.261
+Attitudes & behavior,230,176,manipulation,log,log,.045,.040,.261,1.266,.261
+Attitudes & behavior,230,176,manipulation,quadratic,intercept,.314,.037,<.001,45.999,<.011
+Attitudes & behavior,230,176,manipulation,quadratic,linear,-1.176,.178,<.001,45.999,<.011
+Attitudes & behavior,230,176,manipulation,quadratic,squared,1.453,.303,<.001,45.999,<.011
+Attitudes,123,87,score,linear,intercept,.062,.128,.625,2.636,.105
+Attitudes,123,87,score,linear,linear,.003,.002,.105,2.636,.105
+Attitudes,123,87,score,log,intercept,-.474,.518,.361,2.033,.154
+Attitudes,123,87,score,log,log,.182,.128,.154,2.033,.154
+Attitudes,123,87,score,quadratic,intercept,.424,.444,.339,3.355,.187
+Attitudes,123,87,score,quadratic,linear,-.008,.014,.549,3.355,.187
+Attitudes,123,87,score,quadratic,squared,.001,.001,.395,3.355,.187
+Attitudes,123,87,manipulation,linear,intercept,.350,.052,<.001,12.333,<.001
+Attitudes,123,87,manipulation,linear,linear,-.461,.131,<.001,12.333,<.001
+Attitudes,123,87,manipulation,log,intercept,.208,.067,.002,1.154,.283
+Attitudes,123,87,manipulation,log,log,.054,.051,.283,1.154,.283
+Attitudes,123,87,manipulation,quadratic,intercept,.340,.050,<.001,22.992,<.001
+Attitudes,123,87,manipulation,quadratic,linear,-1.093,.240,<.001,22.992,<.001
+Attitudes,123,87,manipulation,quadratic,squared,1.311,.424,<.001,22.992,<.001
+Behavior,107,77,score,linear,intercept,.072,.181,.693,.131,.718
+Behavior,107,77,score,linear,linear,.001,.003,.718,.131,.718
+Behavior,107,77,score,log,intercept,.174,.747,.816,.003,.960
+Behavior,107,77,score,log,log,-.009,.182,.960,.003,.960
+Behavior,107,77,score,quadratic,intercept,1.305,.600,.030,4.776,.092
+Behavior,107,77,score,quadratic,linear,-.037,.018,.039,4.776,.092
+Behavior,107,77,score,quadratic,squared,.001,.001,.031,4.776,.092
+Behavior,107,77,manipulation,linear,intercept,.249,.059,<.001,7.235,.007
+Behavior,107,77,manipulation,linear,linear,-.400,.149,.007,7.235,.007
+Behavior,107,77,manipulation,log,intercept,.114,.081,.160,.292,.589
+Behavior,107,77,manipulation,log,log,.037,.069,.589,.292,.589
+Behavior,107,77,manipulation,quadratic,intercept,.281,.055,<.001,22.133,<.001
+Behavior,107,77,manipulation,quadratic,linear,-1.255,.269,<.001,22.133,<.001
+Behavior,107,77,manipulation,quadratic,squared,1.589,.431,<.001,22.133,<.001
+Persuasion failure,71,39,score,linear,intercept,-.202,.176,.249,1.159,.282
+Persuasion failure,71,39,score,linear,linear,.003,.003,.282,1.159,.282
+Persuasion failure,71,39,score,log,intercept,-.921,.644,.153,1.977,.160
+Persuasion failure,71,39,score,log,log,.221,.157,.160,1.977,.160
+Persuasion failure,71,39,score,quadratic,intercept,-1.620,.654,.013,6.274,.043
+Persuasion failure,71,39,score,quadratic,linear,.053,.023,.018,6.274,.043
+Persuasion failure,71,39,score,quadratic,squared,-.001,.001,.025,6.274,.043
+Persuasion failure,71,39,manipulation,linear,intercept,-.010,.075,.899,1.085,.298
+Persuasion failure,71,39,manipulation,linear,linear,.159,.153,.298,1.085,.298
+Persuasion failure,71,39,manipulation,log,intercept,.141,.062,.023,1.818,.178
+Persuasion failure,71,39,manipulation,log,log,.092,.068,.178,1.818,.178
+Persuasion failure,71,39,manipulation,quadratic,intercept,-.380,.197,.055,5.214,.074
+Persuasion failure,71,39,manipulation,quadratic,linear,1.84,.849,.030,5.214,.074
+Persuasion failure,71,39,manipulation,quadratic,squared,-1.701,.848,.044,5.214,.074

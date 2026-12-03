@@ -1,0 +1,115 @@
+---
+title: "Level of personalization"
+subtitle: "Table 8 and Figures 3–4: is more personalization always better?"
+---
+
+```{ojs}
+//| echo: false
+es = FileAttachment("../data/processed/effect_sizes.csv").csv({typed: true})
+t8 = FileAttachment("../data/reproduced/table8_reproduced.csv").csv({typed: true})
+fams = ({
+  "Persuasion success": {key: "success", f: d => d.outcome_group === "Persuasion success"},
+  "Attitudes & behavior": {key: "attbeh", f: d => [1,3,4,5,7,30,31].includes(d.DV)},
+  "Attitudes": {key: "att", f: d => [1,3,4,5,7].includes(d.DV)},
+  "Behavior": {key: "beh", f: d => [30,31].includes(d.DV)},
+  "Persuasion failure": {key: "fail", f: d => d.outcome_group === "Persuasion failure"}
+})
+```
+
+## The data and the fitted curves
+
+Each dot is an effect size. The line is the quadratic model from Table 8, using the coefficients reproduced from the authors' script.
+
+```{ojs}
+//| echo: false
+viewof fam = Inputs.radio(Object.keys(fams), {label: "Outcome family", value: "Persuasion success"})
+viewof pred = Inputs.radio(new Map([["Manipulation strength (effect size of the manipulation check)", "ESWPERSO"], ["Mean perceived personalization (0–100)", "MEANPERSO"]]), {label: "Level measured by", value: "ESWPERSO"})
+```
+
+```{ojs}
+//| echo: false
+{
+  const pts = es.filter(d => (d.in_analysis === true || d.in_analysis === "True") && fams[fam].f(d) && d[pred] != null && d.ESW != null);
+  const co = t8.filter(d => d.model === fams[fam].key && d.predictor === pred && d.form === "quadratic");
+  const b0 = co.find(d => d.term === "intrcpt")?.b, b1 = co.find(d => !d.term.includes("^2") && d.term !== "intrcpt")?.b, b2 = co.find(d => d.term.includes("^2"))?.b;
+  const qm = co[0];
+  const [x0, x1] = d3.extent(pts, d => d[pred]);
+  const curve = d3.range(x0, x1, (x1 - x0) / 120).map(x => ({x, y: b0 + b1 * x + b2 * x * x}));
+  const vx = -b1 / (2 * b2);
+  return html`${Plot.plot({
+    height: 380, marginLeft: 55, grid: true,
+    x: {label: pred === "ESWPERSO" ? "Strength of personalization manipulation (r) →" : "Mean personalization score (0–100) →"},
+    y: {label: "↑ Effect size (corrected r)", domain: [-1, 1.2]},
+    marks: [
+      Plot.ruleY([0], {stroke: "#888", strokeDasharray: "4,3"}),
+      Plot.dot(pts, {x: pred, y: "ESW", r: d => Math.sqrt(1 / d.VAR) / 12, fill: fam === "Persuasion failure" ? "#c2410c" : "#0f766e", fillOpacity: 0.35, tip: true, title: d => `${d.authors} (${d.year})\n${d.DV_label}: r = ${d.ESW.toFixed(3)}`}),
+      Plot.line(curve, {x: "x", y: "y", stroke: "#111", strokeWidth: 2.5}),
+      (vx > x0 && vx < x1) ? Plot.ruleX([vx], {stroke: "#6d28d9", strokeDasharray: "2,3"}) : null
+    ]
+  })}
+  <p class="small">${pts.length} effect sizes with this measure. Fitted: r = ${b0.toFixed(3)} ${b1 < 0 ? "−" : "+"} ${Math.abs(b1).toFixed(4)}x ${b2 < 0 ? "−" : "+"} ${Math.abs(b2).toFixed(5)}x². Model test Q<sub>M</sub> = ${qm.QM.toFixed(2)}, p ${qm.QM_p < .001 ? "< .001" : "= " + qm.QM_p.toFixed(3)}. ${vx > x0 && vx < x1 ? `The curve turns at x = ${vx.toFixed(2)} (purple line).` : ""} Dot size reflects precision. <span class="src src-repro">Reproduced</span> <span class="src src-calc">Turning point calculated</span></p>`;
+}
+```
+
+## Model comparison
+
+The paper fits three shapes for each outcome and both measures. The quadratic wins in nine of ten pairs by its account (p. 16) [Reported]{.src .src-rep}. Here's the full comparison as reproduced, by model test p-value.
+
+```{ojs}
+//| echo: false
+cmp = d3.rollups(t8, v => v[0], d => d.model, d => d.predictor, d => d.form).flatMap(([m, a]) => a.flatMap(([p, b]) => b.map(([f, r]) => ({model: Object.keys(fams).find(k => fams[k].key === m), predictor: p === "ESWPERSO" ? "Manipulation" : "Score", form: f, k: r.k, QM: r.QM, p: r.QM_p}))))
+Plot.plot({
+  height: 300, marginLeft: 150, marginBottom: 45,
+  x: {domain: ["linear", "log", "quadratic"], label: null}, y: {label: null}, fx: {label: null},
+  color: {type: "threshold", domain: [0.05, 0.1], range: ["#0f766e", "#7fc8bf", "#e9e9e4"], legend: true, label: "Model test p", tickFormat: d => d},
+  marks: [
+    Plot.cell(cmp, {x: "form", y: "model", fx: "predictor", fill: "p", inset: 1}),
+    Plot.text(cmp, {x: "form", y: "model", fx: "predictor", text: d => d.p < .001 ? "<.001" : d.p.toFixed(3), fontSize: 10})
+  ]
+})
+```
+
+<p class="small">Dark teal p < .05; light teal p < .10. Source: reproduced from the curve-estimation block of <code>personalization-metareg.R</code> [Reproduced]{.src .src-repro}. One small check: the behavior–score quadratic (p = .092) and the failure–manipulation quadratic (p = .074) miss .05 at the level of the whole model, even though their squared terms are individually significant. So "significant in nine of ten" refers to the squared terms.</p>
+
+## The revised paradox
+
+Put the two curves together and you get the idea behind the paper's Figure 4. Success dips at moderate levels and climbs at high levels, while failure peaks in the middle. The paper calls the combined pattern J-shaped. With the reproduced coefficients over the range where data exist, the net line (success minus failure) looks more like a U: high at both ends, lowest around .45. That's because failure effects are negative at very low personalization [Calculated]{.src .src-calc}. Either way, the middle is the worst place to be.
+
+```{ojs}
+//| echo: false
+{
+  const g = (m) => t8.filter(d => d.model === m && d.predictor === "ESWPERSO" && d.form === "quadratic");
+  const f = (rows, x) => { const b0 = rows.find(d => d.term === "intrcpt").b, b1 = rows.find(d => d.term === "ESWPERSO").b, b2 = rows.find(d => d.term.includes("^2")).b; return b0 + b1 * x + b2 * x * x; };
+  const s = g("success"), fl = g("fail");
+  const xs = d3.range(0, 0.8, 0.01);
+  const data = xs.flatMap(x => [{x, y: f(s, x), line: "Persuasion success"}, {x, y: f(fl, x), line: "Persuasion failure"}, {x, y: f(s, x) - f(fl, x), line: "Net (success − failure)"}]);
+  return Plot.plot({
+    height: 330, marginLeft: 55, grid: true,
+    x: {label: "Strength of personalization (manipulation check r) →"}, y: {label: "↑ Predicted effect size"},
+    color: {domain: ["Persuasion success", "Persuasion failure", "Net (success − failure)"], range: ["#0f766e", "#c2410c", "#6d28d9"], legend: true},
+    marks: [Plot.ruleY([0], {stroke: "#888", strokeDasharray: "4,3"}), Plot.line(data, {x: "x", y: "y", stroke: "line", strokeWidth: d => d.line.startsWith("Net") ? 3 : 2, strokeDasharray: d => d.line.startsWith("Net") ? "6,3" : null})]
+  });
+}
+```
+
+<p class="small">Curves use the reproduced quadratic coefficients for the manipulation-strength measure, drawn over 0–0.8, where most of the data sit. The net line is the authors' "speculated combined effect" from Figure 4, computed here as a simple difference [Calculated]{.src .src-calc}. It is an illustration, not a model estimate.</p>
+
+## What this means
+
+::: {.levels}
+<details open><summary><span class="tag">Simple</span>In everyday language</summary>
+Going halfway with personalization is the worst choice. A lightly personalized message does fine, and a deeply personalized one does best. The "slightly creepy middle," where people notice you're using their data but the message isn't actually useful, performs worst.
+</details>
+
+<details><summary><span class="tag">Academic</span>How it relates to the theory</summary>
+The data contradict the popular inverted-U tipping-point model (Model 4) and fit the reversed tipping point (Model 5). The authors explain it with privacy cynicism: consumers resigned to data collection stop resisting when personalization is high (p. 21). That mechanism is plausible but untested here, because no study measured cynicism [Interpretation]{.src .src-int}. An alternative reading is that highly personalized messages are simply better messages, more useful and more relevant, so relevance outweighs any discomfort.
+</details>
+
+<details><summary><span class="tag">Technical</span>Coefficients and caveats</summary>
+For persuasion success with the manipulation measure, the reproduced fit is r = .310 − .970x + 1.270x² (Q<sub>M</sub> = 36.05, p < .001), with a minimum near x = .38. Three cautions. First, these are two-level random-effects models: the `random = ~1 | IDD/IDES` argument in the script is ignored by `rma()`, so dependence among effects from the same dataset isn't modeled and the SEs are probably too small. Second, only 235 of 937 success effects have a manipulation-check value, and 335 have a score; studies that report these may differ from those that don't. Third, the score-based coefficients are printed rounded to .001 in Table 8, so the curve can't be redrawn from the paper alone; the reproduced values are needed.
+</details>
+:::
+
+::: {.crosslinks}
+Related: [Five paradox models](../concepts.qmd#five-competing-models-of-the-paradox) · [Limitations](../limitations.qmd) · [Reproducibility](../reproducibility.qmd)
+:::

@@ -1,0 +1,95 @@
+project:
+  type: website
+  output-dir: _site
+  resources:
+    - "data/processed/*.csv"
+    - "data/processed/*.json"
+    - "data/reported/*.csv"
+    - "data/reproduced/*.csv"
+    - "downloads/*"
+  render:
+    - "*.qmd"
+    - "results/*.qmd"
+    - "!README.md"
+
+website:
+  title: "Personalization in Marketing Communication"
+  description: "An interactive companion to Eisend, Niewiadomska & van Noort (2026), Journal of Marketing"
+  site-url: "https://simrank-dm.github.io/CEP-CALIPER-Meta-Analysis-/personalization-in-marketing/"
+  repo-url: "https://github.com/Simrank-DM/CEP-CALIPER-Meta-Analysis-"
+  repo-subdir: "Personalization in Marketing"
+  repo-actions: [source, issue]
+  bread-crumbs: true
+  search:
+    location: sidebar
+    type: textbox
+  page-navigation: true
+  back-to-top-navigation: true
+  sidebar:
+    style: docked
+    collapse-level: 1
+    logo-alt: "Personalization meta-analysis explorer"
+    tools:
+      - icon: github
+        href: "https://github.com/Simrank-DM/CEP-CALIPER-Meta-Analysis-"
+    contents:
+      - text: "1 · Overview"
+        href: index.qmd
+      - text: "2 · Concepts & expectations"
+        href: concepts.qmd
+      - text: "3 · Methodology"
+        href: methods.qmd
+      - text: "4 · Study explorer"
+        href: studies.qmd
+      - section: "5 · Results"
+        href: results/index.qmd
+        contents:
+          - results/integration.qmd
+          - results/moderators.qmd
+          - results/level.qmd
+          - results/additional.qmd
+      - section: "6 · Dataverse & data"
+        href: dataverse.qmd
+        contents:
+          - coding.qmd
+          - explorer.qmd
+          - reconciliation.qmd
+      - text: "7 · Effect sizes"
+        href: effect-sizes.qmd
+      - text: "8 · Reproducibility"
+        href: reproducibility.qmd
+      - text: "9 · Marketing applications"
+        href: applications.qmd
+      - text: "10 · Limitations"
+        href: limitations.qmd
+      - section: "11 · Library"
+        href: library.qmd
+        contents:
+          - glossary.qmd
+  page-footer:
+    left: "Companion to Eisend, Niewiadomska & van Noort (2026), *Journal of Marketing*. Built by Simran Kaur for the CEP CALIPER project. Not affiliated with the authors."
+    right: "Data: Harvard Dataverse [doi:10.7910/DVN/KJRWWM](https://doi.org/10.7910/DVN/KJRWWM)"
+
+format:
+  html:
+    theme:
+      light: [cosmo, styles/light.scss]
+      dark: [cosmo, styles/dark.scss]
+    css: styles/site.css
+    toc: true
+    toc-depth: 3
+    toc-title: "On this page"
+    code-copy: true
+    code-overflow: wrap
+    anchor-sections: true
+    smooth-scroll: true
+    link-external-newwindow: true
+    fig-responsive: true
+    include-in-header:
+      - text: |
+          <link rel="preconnect" href="https://fonts.googleapis.com">
+          <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+execute:
+  echo: false
+  freeze: auto

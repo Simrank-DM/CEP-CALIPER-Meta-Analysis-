@@ -1,0 +1,138 @@
+---
+title: "Effect sizes explained"
+subtitle: "What an effect size is, how this paper built its 1,536, and a calculator to try it yourself"
+---
+
+## What an effect size is
+
+An effect size is a number for *how big* a difference or relationship is, independent of sample size and of how a study reported it. This paper uses the **correlation coefficient r** for everything. Positive r means personalization increases the outcome; negative means it lowers it; values near zero mean little difference.
+
+| r | Rough reading | r² (variance explained) |
+|---|---|---|
+| .10 | small | 1% |
+| .30 | medium | 9% |
+| .50 | large | 25% |
+
+Rules of thumb after Cohen (1988) [Interpretation]{.src .src-int}. The paper calls its typical range (.2–.5) "medium" (p. 20).
+
+**Why meta-analyses need them.** One study reports a t-test, another an F, a third means and SDs, a fourth a regression beta. Converting everything to r puts all results on one scale so they can be averaged.
+
+## How this paper built its effect sizes
+
+```{mermaid}
+%%| fig-cap: "From a study's statistics to one row in the model. Formulas verified against every analyzed row of personalization.sav [Calculated]."
+flowchart LR
+  A["Reported statistic<br/>t · F · means & SDs ·<br/>r · beta · χ²"] --> B["Convert to r<br/><b>ES_RAW</b>"]
+  B --> C["Correct for unreliability<br/><b>ESW</b> = ES_RAW / √(RELI1 · RELI2)"]
+  C --> D["Sampling variance<br/><b>VAR</b> = (1 − ESW²)² / (N − 1)"]
+  D --> E["Weight = 1 / (VAR + τ² + σ²)<br/>in the multilevel model"]
+  E --> F["Pooled r<br/>Table 6"]
+  classDef d fill:#eef8f1,stroke:#15803d,color:#1f2328;
+  classDef s fill:#ecf8f6,stroke:#0f766e,color:#1f2328;
+  class A,B,C,D d; class E,F s;
+```
+
+Two things here aren't spelled out in the paper but hold for all 1,536 analyzed rows of the released file [Calculated]{.src .src-calc}:
+
+1. **Reliability correction.** `ESW = ES_RAW / √(RELI1 × RELI2)`, where `RELI1` is the reliability of the personalization measure and `RELI2` of the outcome measure. For manipulated personalization and for missing or single-item reliabilities, the paper says the mean reliability for that construct was used (p. 12). Across analyzed rows, RELI1 averages .853 and RELI2 .884.
+2. **Sampling variance.** `VAR = (1 − ESW²)² / (N − 1)`, the standard large-sample variance of r, computed on the corrected value. It is **not** the Fisher-z variance 1/(N − 3), and the models pool r directly rather than Fisher's z.
+
+## Key ideas, briefly
+
+::: {.levels}
+<details><summary><span class="tag">Concept</span>Sampling variance and standard error</summary>
+Every r is an estimate with noise. The variance (VAR) measures that noise: small samples → big variance. The standard error is √VAR. A study with N = 442 and r = −.51 has VAR = .00126, SE ≈ .035.
+</details>
+<details><summary><span class="tag">Concept</span>Confidence intervals</summary>
+A 95% CI is roughly r ± 1.96 × SE. For a pooled estimate, the SE also includes between-study variation, so the CI on persuasion success (.196 to .265) is narrower than any single study's but still reflects heterogeneity.
+</details>
+<details><summary><span class="tag">Concept</span>Study weights</summary>
+Precise studies count more. In a multilevel random-effects model the weight is roughly 1 / (VAR + between-dataset variance + within-dataset variance). Because the between-study variance is large here (τ² ≈ .026), big studies don't dominate as much as they would in a fixed-effect model.
+</details>
+<details><summary><span class="tag">Concept</span>Dependent effect sizes</summary>
+One dataset gives a median of 4 and up to 48 effect sizes (analysis rows). They share participants, so they aren't independent. The `IDD/IDES` random-effects structure gives each dataset its own level so a 48-effect study doesn't count as 48 studies.
+</details>
+<details><summary><span class="tag">Concept</span>Positive, negative and near-zero effects</summary>
+In this paper a *positive* r on a failure outcome (e.g. privacy concerns) is bad news for marketers: personalization increased concern. A negative r on avoidance means personalization *reduced* avoidance. Read the sign together with the outcome.
+</details>
+:::
+
+## Real examples from the dataset
+
+| IDES | Study | Reported | Conversion | ES_RAW | Reliabilities | ESW | VAR |
+|---|---|---|---|---|---|---|---|
+| 1 | Baek & Morimoto (2012) | r = −.46, N = 442 | none | −.460 | .93 × .89 | −.506 | .00126 |
+| 11 | Bang, Choi, Wojdynski & Lee | t(128) = −2.76 | r = t / √(t² + df) | −.237 | .855 × .80 | −.287 | .00653 |
+| 60 | Li & Liu | M = 4.36 vs 4.18, SD 1.49 / 1.56, n = 81 / 82 | d → r | .059 | .89 × .92 | .065 | .00612 |
+
+Values from `personalization.sav` [Dataverse]{.src .src-dv}; conversions checked here [Calculated]{.src .src-calc}. Try them in the calculator below.
+
+## Effect-size calculator
+
+Pick what a study reported, enter the numbers, and follow each step to the r the paper would use.
+
+```{ojs}
+//| echo: false
+viewof kind = Inputs.radio(["Correlation r", "t-test (two groups)", "F-test (1 df numerator)", "Means and SDs", "Cohen's d", "Standardized beta"], {label: "Study reports", value: "t-test (two groups)"})
+```
+
+::: {.ojs-in-a-box}
+```{ojs}
+//| echo: false
+inputs = {
+  const n = (v, l, o = {}) => Inputs.number({value: v, label: l, ...o});
+  const f = {
+    "Correlation r": {r: n(-0.46, "r", {step: .01}), N: n(442, "Sample size N")},
+    "t-test (two groups)": {t: n(-2.76, "t (sign = direction)", {step: .01}), df: n(128, "df"), N: n(130, "Sample size N")},
+    "F-test (1 df numerator)": {F: n(7.6, "F(1, df)", {step: .1}), df: n(128, "df (denominator)"), sign: Inputs.radio(["+", "−"], {label: "Direction", value: "+"}), N: n(130, "Sample size N")},
+    "Means and SDs": {m1: n(4.36, "Mean, personalized", {step: .01}), m2: n(4.18, "Mean, control", {step: .01}), s1: n(1.49, "SD, personalized", {step: .01}), s2: n(1.56, "SD, control", {step: .01}), n1: n(81, "n, personalized"), n2: n(82, "n, control")},
+    "Cohen's d": {d: n(0.5, "d", {step: .01}), n1: n(100, "n group 1"), n2: n(100, "n group 2")},
+    "Standardized beta": {b: n(0.25, "β", {step: .01}), N: n(200, "Sample size N")}
+  }[kind];
+  return Inputs.form({...f, rxx: n(0.853, "Reliability of personalization measure (RELI1)", {step: .001, min: .3, max: 1}), ryy: n(0.884, "Reliability of outcome (RELI2)", {step: .001, min: .3, max: 1})});
+}
+viewof vals = inputs
+```
+:::
+
+```{ojs}
+//| echo: false
+calc = {
+  const v = vals, steps = [];
+  let r, N;
+  if (kind === "Correlation r") { r = v.r; N = v.N; steps.push(["Already a correlation", `r = ${r}`]); }
+  else if (kind === "t-test (two groups)") { r = Math.sign(v.t) * Math.sqrt(v.t ** 2 / (v.t ** 2 + v.df)); N = v.N; steps.push(["r = t / √(t² + df)", `${v.t} / √(${(v.t**2).toFixed(3)} + ${v.df}) = ${r.toFixed(4)}`]); }
+  else if (kind === "F-test (1 df numerator)") { r = (v.sign === "−" ? -1 : 1) * Math.sqrt(v.F / (v.F + v.df)); N = v.N; steps.push(["r = √(F / (F + df)), sign from direction", `√(${v.F} / (${v.F} + ${v.df})) = ${Math.abs(r).toFixed(4)}`]); }
+  else if (kind === "Means and SDs" || kind === "Cohen's d") {
+    let d;
+    if (kind === "Means and SDs") {
+      const sp = Math.sqrt(((v.n1 - 1) * v.s1 ** 2 + (v.n2 - 1) * v.s2 ** 2) / (v.n1 + v.n2 - 2));
+      d = (v.m1 - v.m2) / sp;
+      steps.push(["Pooled SD = √(((n₁−1)s₁² + (n₂−1)s₂²) / (n₁+n₂−2))", sp.toFixed(4)]);
+      steps.push(["d = (M₁ − M₂) / pooled SD", `(${v.m1} − ${v.m2}) / ${sp.toFixed(4)} = ${d.toFixed(4)}`]);
+    } else d = v.d;
+    const a = (v.n1 + v.n2) ** 2 / (v.n1 * v.n2);
+    r = d / Math.sqrt(d ** 2 + a); N = v.n1 + v.n2;
+    steps.push(["a = (n₁ + n₂)² / (n₁ n₂)", a.toFixed(4)]);
+    steps.push(["r = d / √(d² + a)", `${d.toFixed(4)} / √(${(d**2).toFixed(4)} + ${a.toFixed(4)}) = ${r.toFixed(4)}`]);
+  }
+  else { r = v.b + (v.b >= 0 ? 0.05 : 0); N = v.N; steps.push(["Peterson & Brown (2005): r ≈ β + .05λ, λ = 1 if β ≥ 0", `${v.b} + ${v.b >= 0 ? ".05" : "0"} = ${r.toFixed(4)}`]); }
+  const rc = r / Math.sqrt(v.rxx * v.ryy);
+  steps.push(["Reliability correction: r_c = r / √(RELI1 × RELI2)", `${r.toFixed(4)} / √(${v.rxx} × ${v.ryy}) = ${rc.toFixed(4)}`]);
+  const varr = (1 - rc ** 2) ** 2 / (N - 1), se = Math.sqrt(varr);
+  steps.push(["Sampling variance VAR = (1 − r_c²)² / (N − 1)", varr.toFixed(6)]);
+  steps.push(["Standard error = √VAR; approx. 95% CI = r_c ± 1.96 SE", `SE = ${se.toFixed(4)}, CI [${(rc - 1.96 * se).toFixed(3)}, ${(rc + 1.96 * se).toFixed(3)}]`]);
+  return {r, rc, varr, se, N, steps};
+}
+html`<table class="table"><thead><tr><th>Step</th><th>Calculation</th></tr></thead><tbody>${calc.steps.map(([a, b]) => html`<tr><td>${a}</td><td><code>${b}</code></td></tr>`)}</tbody></table>
+<div class="kpis"><div class="kpi"><div class="v">${calc.r.toFixed(3)}</div><div class="l">r before correction (ES_RAW)</div></div>
+<div class="kpi"><div class="v">${calc.rc.toFixed(3)}</div><div class="l">corrected r (ESW)</div></div>
+<div class="kpi"><div class="v">${(calc.rc ** 2 * 100).toFixed(1)}%</div><div class="l">variance explained</div></div>
+<div class="kpi"><div class="v">${calc.varr.toFixed(5)}</div><div class="l">sampling variance (VAR)</div></div></div>
+<p>${Math.abs(calc.rc) < .1 ? "This is a small or negligible effect." : Math.abs(calc.rc) < .3 ? "This is a small-to-medium effect." : Math.abs(calc.rc) < .5 ? "This is a medium effect." : "This is a large effect."} Compared with the pooled persuasion-success effect (r = .231), this study's effect is ${calc.rc > .231 ? "larger" : "smaller"}.</p>
+<p class="small">The calculator is an independent implementation [<span class="src src-calc">Calculated</span>]. The t and d conversions and the reliability and variance steps reproduce the authors' values for the example rows above. The beta conversion follows the cited Peterson & Brown rule. The authors' exact handling of betas from multivariate models isn't documented, so treat that path as approximate.</p>`
+```
+
+::: {.crosslinks}
+Related: [Methodology](methods.qmd) · [Overall effects](results/integration.qmd) · [Raw data explorer](explorer.qmd)
+:::

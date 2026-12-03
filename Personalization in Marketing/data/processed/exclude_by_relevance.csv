@@ -1,0 +1,78 @@
+relevance,0.0,1.0,2.0,3.0,5.0
+(blank),646,19,5,240,29
+B2B,0,0,0,4,0
+LBA,2,0,0,8,0
+LBA context,8,0,0,3,0
+LBA+general (def provided),1,0,0,0,0
+"LBA,exclude",0,31,0,0,0
+LinkedIn ad,15,0,0,4,0
+LinkedIn ads,28,0,0,1,0
+RA,9,21,0,0,0
+"RA, exclude",0,4,0,0,0
+RS,34,1,0,0,0
+"RS, no cue about perso, exclude",0,9,0,0,0
+"RS, no perso cue - exclude",0,7,0,0,0
+"addressable TV ads, rather targeting?",0,1,0,0,0
+"app, not mark comm, general",0,2,0,0,0
+"check r, interaction",5,0,0,0,0
+check relevance,74,6,1,6,0
+customization/exclude,0,2,0,0,0
+effect based on interaction,0,8,0,0,0
+effect based on interaction/exclude,0,14,0,0,0
+"exclude this ES, compares 2 different types of perso ads (image vs AI-gen video), not comparable for our means",0,1,0,0,0
+"exclude, general, perso variable is ""perso benefit""",0,15,0,0,0
+"exclude, not enough data",0,1,0,0,0
+general,65,0,0,12,5
+"general, LBA",1,0,0,0,0
+"general, apps, not marketing com, exclude",0,2,0,0,0
+"general, exclude, not mark comm",0,3,0,0,0
+"general, hard to understand",0,1,0,0,0
+"general, recommendation system/general, non-perso costs",0,5,0,0,0
+"general, smart home speaker info, not marketing communication per se, exclude",0,2,0,0,0
+general/apps (not comm?),0,5,0,0,0
+general/exclude,272,0,1,50,3
+general?,3,0,0,0,0
+individual memory,10,0,0,0,6
+individual stimuli (browsing of own page),3,0,0,0,0
+individual stimuli?,0,0,0,4,0
+individual stimulus from memory / retargeting,5,0,0,0,0
+individual stimulus from own experience,10,0,0,1,0
+"it's not entirely marketing comm, items refer to data types used for personalization and way of personalization (overt and covert)/exclude",0,10,0,0,0
+medical chatbot - not marketing comm per se?,0,20,0,0,0
+missing data/exclude,0,3,0,0,0
+missing sample data,0,0,0,5,0
+news,0,7,0,0,0
+not communication/exclude,0,6,0,0,0
+"not mark comm, but app",0,4,0,0,0
+"not perso as measure, but perso benefits, non-perso ad avoidance, and perso marketing brand loyalty, exclude",0,12,0,0,0
+"not perso manipulated, but acceptance of notification; possibly inappropriate ES, exclude",0,1,0,0,0
+only interaction effect,0,0,0,1,0
+perso = DV / exclude,0,22,0,0,0
+perso disclosure manip,0,5,0,0,0
+"personalization of website, service, declaration of perso, not perso itself, exclude",0,2,0,0,0
+political ads,0,49,0,0,0
+"political ads, matching",0,10,0,0,0
+"political ads, possibly inappropriate ES",0,2,0,0,0
+"political ads, targeting?",0,8,0,0,0
+"political ads,post-hoc matching",0,4,0,0,0
+political ads; targeting (but can be understood as perso),0,14,0,0,0
+possibly inappropriate ES,0,2,0,2,0
+post-hoc matching to personality,27,0,0,0,0
+"post-hoc matching to personality, exclude",0,30,0,0,0
+recruitment ads,23,0,0,0,0
+retargeted,21,0,0,12,0
+retargeted (but displayed offline),9,0,0,0,2
+retargeted ads,5,0,0,0,0
+"retargeted ads, general",4,0,0,0,0
+retargeting,181,0,1,73,11
+"retargeting, comparison of 2 types of perso adv",0,3,0,0,0
+see annotations,0,2,0,0,0
+segmentation/targeting/exclude,0,1,0,0,0
+service,20,9,0,6,0
+"synced ads, 2 types of perso adv, not comparable for us",0,11,0,0,0
+synced ads/exclude,0,9,0,0,0
+targeting,55,0,0,6,0
+targeting?,0,0,0,1,0
+website,0,5,0,0,0
+"website, not mark comm",0,1,0,0,0
+website/RS/exclude,0,1,0,0,0

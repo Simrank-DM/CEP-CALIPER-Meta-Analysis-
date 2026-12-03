@@ -1,0 +1,146 @@
+---
+title: "Statistical analysis & reproducibility"
+subtitle: "Rerunning the authors' code on the authors' data"
+---
+
+::: {.lead}
+The replication packet works. Running the authors' R scripts on `personalization.sav` reproduces Table 6, all 120 coefficients in Table 7, Table 8 and Table 9 to the printed precision, apart from a handful of typos in the PDF and two analyses that need files or software not in the packet.
+:::
+
+```{ojs}
+//| echo: false
+track = FileAttachment("data/processed/reproducibility_tracker.csv").csv({typed: true})
+c6 = FileAttachment("data/processed/compare_table6.csv").csv({typed: false})
+c7 = FileAttachment("data/processed/compare_table7.csv").csv({typed: true})
+c8 = FileAttachment("data/processed/compare_table8.csv").csv({typed: true})
+```
+
+## Reproduction workflow
+
+```{mermaid}
+%%| fig-cap: "What was run, in order. Every step is a script in the repository's scripts/ folder."
+flowchart LR
+  A["Dataverse files<br/>data/raw/ (unchanged)"] --> B["01_audit_dataverse.py<br/>dictionary · processed CSVs ·<br/>reconciliation · coder κ"]
+  A --> C["02_reproduce.R<br/>authors' model calls<br/>metafor 4.4.0"]
+  C --> D["data/reproduced/<br/>Tables 6–9, robustness,<br/>path model"]
+  E["data/reported/<br/>Tables 5–9 transcribed<br/>from the PDF"] --> F
+  D --> F["03_compare.py<br/>value-by-value check<br/>tolerance ±.0015"]
+  F --> G["Reproducibility tracker"]
+  B --> H["Quarto site"]
+  G --> H
+  classDef d fill:#eef8f1,stroke:#15803d,color:#1f2328;
+  classDef s fill:#ecf8f6,stroke:#0f766e,color:#1f2328;
+  classDef c fill:#eef3ff,stroke:#1d4ed8,color:#1f2328;
+  class A,B,E d; class C,D,F,G s; class H c;
+```
+
+## Tracker
+
+```{ojs}
+//| echo: false
+counts = d3.rollups(track, v => v.length, d => d.status)
+html`<div class="kpis">${counts.map(([s, n]) => html`<div class="kpi"><div class="v">${n}</div><div class="l">${s}</div></div>`)}</div>`
+```
+
+```{ojs}
+//| echo: false
+viewof tf = Inputs.select(["All", ...new Set(track.map(d => d.status))], {label: "Status"})
+Inputs.table(track.filter(d => tf === "All" || d.status === tf), {rows: 60, layout: "auto",
+  columns: ["result", "table", "status", "detail"], header: {result: "Result", table: "Source", status: "Status", detail: "Detail"},
+  format: {status: s => html`<span class="status ${s.startsWith("Succ") ? "st-ok" : s.startsWith("Part") ? "st-part" : s.startsWith("Not") ? "st-no" : "st-info"}">${s}</span>`},
+  width: {detail: 420}})
+```
+
+Statuses: **Successfully reproduced** means every checked value matches the PDF after rounding. **Partially reproduced** means at least half match, and the rest are explained below. **Not reproduced** means the analysis could not be rerun. **Insufficient information** means there is nothing published to compare with, or no code.
+
+## Where the numbers differ, and why
+
+| Location | PDF says | Reproduced | Explanation |
+|---|---|---|---|
+| Table 6, persuasion success Q | 1,144,77.989 | 1,144,770.989 | Misplaced separator in PDF |
+| Table 6, loyalty Q | 1,60.142 | 1,600.142 | Same |
+| Table 6, avoidance Q | 1,51.816 | 1,510.816 | Same |
+| Table 6, satisfaction Q | 6.575 | 60.575 | Dropped digit |
+| Table 6, attitude toward company raw r | .243 | .234 | Transposed digits |
+| Table 6, behavior rank τ | .088 | −.088 | Lost minus sign |
+| Table 6, persuasion success r | .231 | .230 (.2305) | Rounding boundary |
+| Table 7, attitudes & behavior intercept | 1.972 | 10.972 | Dropped digit; p = .158 only fits 10.972 / 7.774 |
+| Table 7, attitudes intercept SE | 1.053 | 10.053 | Dropped digit; p = .013 only fits 24.993 / 10.053 |
+| Table 8, success score linear intercept | .111 | .113 | Small numeric difference; possibly metafor 4.8 vs 4.4 |
+| Table 8, failure manipulation quadratic | 1.84 / SE .848 | 1.843 / SE .844 | Same |
+| Table 8 header, attitudes n | 87 | 99 | 87 is the log model's n (log drops nonpositive values); linear and quadratic use 99 |
+| Text p. 12, success / failure k | 943 / 190 | 937 / 188 | Text disagrees with Table 6 and Table 5 |
+| Table 9, cognition | .374 | .373 | Rounding |
+| Path model, indirect share | 2.6%–3.5% | 2.4%–3.5% | Computed analytically, not in AMOS; definition of "share" not stated |
+
+[Reproduced]{.src .src-repro}. None of these changes a substantive conclusion.
+
+## Things the code reveals that the paper doesn't say
+
+1. **Table 8 models are two-level, not three-level.** The curve-estimation calls use `rma()` with `random = ~1 | IDD/IDES`. `rma()` ignores that argument ("Extra argument ('random') disregarded"). The published Table 8 matches the two-level fit, so dependence among effect sizes from the same dataset is not modeled there.
+2. **Estimation method varies.** The attitudes, behavior and failure meta-regressions use ML instead of REML, which the paper mentions for the smaller models (p. 13). The integration script also switches loyalty alone to ML, which the paper doesn't mention.
+3. **One robustness filter can't run as released.** The imaginary-stimulus exclusion filters on `IMAGINARYSTIMULUS_NEW`, which isn't in `personalization.sav`. The nearest variable, `imaginarystimulus`, flags 83 success/failure effects, against the 113 in footnote 5.
+4. **`PUBLISHED` is coded 1 = unpublished.** Despite its name, it matches Table 5's "Unpublished" moderator.
+5. **The year moderator is uncentered**, which is why the intercepts are around 10–25.
+
+## Annotated core code
+
+The integration model for one outcome, as written by the authors, with notes:
+
+```r
+# keep one outcome category (DV code 1 = attitude toward the ad) and only analysis rows
+sub_AAD <- subset(personalization, DV == "1" & exclude == "0")
+
+# three-level model: effect sizes (IDES) nested in datasets (IDD), REML estimation,
+# outcome = reliability-corrected r (ESW), weights from its sampling variance (VAR)
+rma.mv(ESW, VAR, data = sub_AAD, random = ~1 | IDD/IDES, method = "REML")
+
+# same model on uncorrected correlations, for the "raw" columns of Table 6
+rma.mv(ES_RAW, VAR_RAW, data = sub_AAD, random = ~1 | IDD/IDES, method = "REML")
+
+AAD <- rma.mv(ESW, VAR, data = sub_AAD, random = ~1 | IDD/IDES, method = "REML")
+fsn(ESW, VAR, data = sub_AAD)                                     # Rosenthal fail-safe N
+regtest(sub_AAD$ESW, sub_AAD$VAR, model = "rma", predictor = "vi") # Egger-type test
+ranktest(AAD)                                                     # Begg & Mazumdar
+```
+
+The meta-regression adds 24 moderators to the same structure:
+
+```r
+rma.mv(ESW, VAR, data = persuasionsuc, random = ~1 | IDD/IDES, method = "REML",
+       mods = ~ DEMOGRAPHIC_LEV2 + PSYCHOGRAPHIC_LEV2 + SOCIOECONOMIC_LEV2 + GEOGRAPHIC_LEV2 +
+                BEHAVIORAL_LEV2 + PERSOIMPL_LEV2 + SERVICE + BRANDTYPE_DUMMY + NONPROFIT +
+                NONCONTRACTUAL + SOCIAL_MEDIA + ONLINE + ADPUBLIC + GENDER_1 + AGE_1 + STUDENT +
+                IMAGINARYSTIMULUS_DUMMY + INDICATIONAGENT_NEW + PREVIOUSINTERACT_DUMMY +
+                OVERTRETRIEV_LEV2 + DATAPUBLIC + USA + YEAR + PUBLISHED)
+```
+
+**Assumptions** behind these models: effect sizes are normally distributed around their true values (Q-Q plots, Web Appendix F); random effects are normal at both levels; sampling variances are known; moderators are measured without error; and no strong multicollinearity (max VIF 4.744).
+
+The full original scripts are in `data/raw/dataverse_KJRWWM/`, and the reproduction script is `scripts/02_reproduce.R` in the [repository](https://github.com/Simrank-DM/CEP-CALIPER-Meta-Analysis-).
+
+## Value-by-value comparisons
+
+```{ojs}
+//| echo: false
+viewof which = Inputs.radio(["Table 6", "Table 7", "Table 8"], {label: "Show", value: "Table 6"})
+```
+
+```{ojs}
+//| echo: false
+which === "Table 6" ? Inputs.table(c6, {rows: 30, layout: "auto"}) : which === "Table 7" ? Inputs.table(c7, {rows: 30, layout: "auto"}) : Inputs.table(c8, {rows: 30, layout: "auto"})
+```
+
+## Environment
+
+| | Authors | This reproduction |
+|---|---|---|
+| R | RStudio 2025.05.1 | R 4.3.3 |
+| metafor | 4.8 | 4.4.0 (Ubuntu package) |
+| Data import | not stated | haven (`read_sav`, value labels removed) |
+| Path models | SPSS AMOS 31.0.0 | closed-form OLS on correlation matrix |
+| Run date | — | December 3, 2026 |
+
+::: {.crosslinks}
+Related: [Methodology](methods.qmd) · [Sample reconciliation](reconciliation.qmd) · [Limitations](limitations.qmd)
+:::

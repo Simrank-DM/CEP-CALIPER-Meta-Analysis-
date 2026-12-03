@@ -1,0 +1,11 @@
+_site/
+.quarto/
+/.luarc.json
+__pycache__/
+*.Rhistory
+.DS_Store
+# the 76 MB original is stored gzipped; scripts/00_download_dataverse.py restores it
+data/raw/dataverse_KJRWWM/personalization.sav
+
+/.quarto/
+**/*.quarto_ipynb

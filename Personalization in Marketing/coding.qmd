@@ -1,0 +1,107 @@
+---
+title: "Coding framework"
+subtitle: "A handbook for every category the authors coded"
+---
+
+```{ojs}
+//| echo: false
+es = FileAttachment("data/processed/effect_sizes.csv").csv({typed: true})
+agree = FileAttachment("data/processed/coder_agreement.csv").csv({typed: true})
+dvdis = FileAttachment("data/processed/dv_disagreement_by_category.csv").csv({typed: true})
+t5 = FileAttachment("data/reported/table5_moderators.csv").csv({typed: true})
+inA = d => d.in_analysis === true || d.in_analysis === "True"
+```
+
+## How a value got coded
+
+```{mermaid}
+%%| fig-cap: "Coding workflow, from the Coding section (pp. 11–12) and the coder columns in the file."
+flowchart LR
+  A["Primary study<br/>outcome label, items,<br/>statistics"] --> B1["Coder 1"] & B2["Coder 2"]
+  B1 --> C{"Same<br/>code?"}
+  B2 --> C
+  C -- yes --> F["Final code"]
+  C -- no --> D["Coder 3<br/>resolves"] --> F
+  F --> G{"Outcome in ≥ 3<br/>studies?"}
+  G -- yes --> H["Enters analysis<br/>(exclude = 0)"]
+  G -- no --> X["Dropped"]
+  classDef d fill:#eef8f1,stroke:#15803d,color:#1f2328;
+  classDef w fill:#fff3ec,stroke:#c2410c,color:#1f2328;
+  class A,F,H d; class B1,B2,D,C,G w; class X w;
+```
+
+## Outcome categories (dependent variables)
+
+Each outcome measure in a primary study was assigned to one category. The definitions follow Table 3 (p. 6) [Reported]{.src .src-rep}. Counts are effect sizes with `exclude == 0` [Dataverse]{.src .src-dv}. Disagreement is the share of rows where coder 1 and coder 2 chose different categories, among rows both coded, grouped by the final category [Calculated]{.src .src-calc}.
+
+```{ojs}
+//| echo: false
+defs = [
+  ["attitude toward the ad", "Success · Attitudes", "Positive evaluation of the ad and its message", "ad liking, ad acceptance, interest in ad, ad value"],
+  ["attitude toward advertising", "Success · Attitudes", "Positive evaluation of advertising as a practice", "attitude toward mobile/online/Facebook advertising"],
+  ["attitude toward the brand", "Success · Attitudes", "Positive evaluation of the advertised brand", "brand attitude, brand engagement, brand love"],
+  ["attitude toward company", "Success · Attitudes", "Positive evaluation of the sponsoring company", "attitude toward advertiser or retailer"],
+  ["attitude toward product", "Success · Attitudes", "Positive evaluation of the product or category", "product liking, interest in product"],
+  ["purchase/behavioral intentions", "Success · Behavior", "Likelihood of behavior favorable to the brand", "intention to buy, click, donate, contact"],
+  ["purchase/behavior", "Success · Behavior", "Actual behavior in line with brand goals", "click-through, opens, purchases, bookings"],
+  ["affect, positive", "Success · Other", "Positive emotional reactions", "enjoyment, empathy, positive emotions"],
+  ["cognitions, positive", "Success · Other", "Positive thoughts", "favorable cognitive responses"],
+  ["credibility", "Success · Other", "Message or source seen as believable", "perceived credibility"],
+  ["loyalty", "Success · Other", "Willingness to keep engaging or buying", "brand attachment, commitment"],
+  ["satisfaction", "Success · Other", "Expectations fulfilled", "satisfaction with brand or service"],
+  ["trust", "Success · Other", "Perceived reliability or integrity", "trust, trustworthiness"],
+  ["value", "Success · Other", "Perceived worth or relevance", "personal relevance, informativeness"],
+  ["word of mouth", "Success · Other", "Favorable talk about the brand", "WOM intention, forwarding the ad"],
+  ["affect, negative", "Failure", "Negative emotional reactions", "creepiness, threat, shame"],
+  ["avoidance", "Failure", "Disengaging from or resisting marketing", "ad reactance, protection behavior"],
+  ["cognitions, negative", "Failure", "Negative thoughts", "cognitive reactance"],
+  ["intrusiveness", "Failure", "Perceived disruption or invasion", "irritation, goal impediment"],
+  ["privacy concerns", "Failure", "Worry about misuse of personal data", "privacy risk, perceived surveillance"],
+  ["suspicion", "Failure", "Distrust of the marketer's intentions", "ad skepticism, perceived vulnerability"]
+]
+dvTable = defs.map(([cat, fam, def, ex]) => {
+  const rows = es.filter(d => inA(d) && d.DV_label === cat);
+  const dis = dvdis.find(d => d.cat === cat);
+  return {Category: cat, Family: fam, Definition: def, Examples: ex, "Effect sizes": rows.length, Datasets: new Set(rows.map(d => d.IDD)).size, "Coder disagreement %": dis?.pct_disagree, "Sample measure from file": rows.find(d => d.V2description)?.V2description ?? ""};
+})
+Inputs.table(dvTable, {rows: 22, layout: "auto", width: {Definition: 240, Examples: 200, "Sample measure from file": 200}})
+```
+
+```{ojs}
+//| echo: false
+Plot.plot({
+  height: 26 * dvTable.length + 50, marginLeft: 200, grid: true,
+  x: {label: "Effect sizes in analysis →"}, y: {domain: dvTable.map(d => d.Category), label: null},
+  color: {domain: ["Success · Attitudes", "Success · Behavior", "Success · Other", "Failure"], range: ["#0f766e", "#14b8a6", "#99d5cc", "#c2410c"], legend: true},
+  marks: [Plot.barX(dvTable, {y: "Category", x: "Effect sizes", fill: "Family", tip: true}), Plot.text(dvTable, {y: "Category", x: "Effect sizes", text: d => `${d["Effect sizes"]} (${d["Coder disagreement %"] ?? "–"}% disagree)`, dx: 5, textAnchor: "start", fontSize: 10})]
+})
+```
+
+The full scheme has 44 numeric codes, including 16 "other" outcomes (arousal, attention, disclosure, usefulness…) analyzed only in Web Appendix I, and code 50 "OTHER". Value labels are in `DVcoder1` in the [data dictionary](dataverse.qmd#c.-data-dictionary).
+
+## Moderator codes
+
+For each moderator: the coding in Table 5, the reported kappa, and kappa recomputed here from the coder columns.
+
+```{ojs}
+//| echo: false
+kmap = ({"Demographic": "Demographic", "Psychographic": "Psychographic", "Socioeconomic": "Socioeconomic", "Geographic": "Geographic", "Behavioral": "Behavioral", "Implicit": "Implicit/explicit", "Product": "Service vs goods", "Brand type": "Brand type", "Nonprofit": "Nonprofit", "Noncontractual": "Contractual", "Data public": "Data public", "Social media": "Channel", "Online": "Online", "Ad public": "Ad public", "Actual stimulus": "Actual vs imaginary stimulus", "Active indication": "Active indication", "Prior interaction": "Prior interaction", "Overt retrieval": "Overt retrieval"})
+Inputs.table(t5.map(d => {
+  const a = agree.find(x => x.variable === kmap[d.moderator]);
+  return {Moderator: d.moderator, Element: d.element, "Coding (Table 5)": d.coding, "0 / 1 counts": d.n_0 ? `${d.n_0} / ${d.n_1}` : "continuous", "κ reported": d.kappa, "κ recomputed": a?.kappa_independent ?? "", "Rows both coded": a?.n_both_coded ?? "", "Expected effect on success": d.expectation_success};
+}), {rows: 25, layout: "auto", width: {"Coding (Table 5)": 260}})
+```
+
+<p class="small">Reported values from Table 5 [Reported]{.src .src-rep}; the 0/1 counts were checked against the file and match all 24 moderators exactly [Dataverse]{.src .src-dv}. Recomputed κ uses Cohen's formula on all rows where both coders entered a value, including excluded rows and all raw categories (e.g. the five implicit/explicit categories), so it won't equal the reported κ exactly [Calculated]{.src .src-calc}. "Social media" and "Online" both come from the 13-category channel coding (Table 5, note d).</p>
+
+### Coding rules worth knowing
+
+- **"Other" goes into the 0 group.** When a paper gave no clear information, the moderator was coded "other" and merged with the most likely category. Unstated brand type was assumed to be real, for example (Table 5, note c).
+- **Implicit versus explicit** was first coded in five categories (implicit, explicit, implicit vs. explicit, explicit vs. implicit, both) and then collapsed to two (note b).
+- **Missing age and gender** were replaced with the sample mean (`AGE_1`, `GENDER_1`). Age is missing for 40% of effect sizes, gender for 16.7% (p. 11).
+- **Reverse coding.** 30 effect sizes were flipped so higher always means more of the construct. For example, "negative attitude toward the ad" became a reversed attitude (note 2, p. 23).
+- **Level of personalization.** `MEANPERSO` is a study's mean perceived personalization divided by scale length × 100. `ESWPERSO` is the manipulation-check effect size (p. 11).
+
+::: {.crosslinks}
+Related: [Data dictionary](dataverse.qmd#c.-data-dictionary) · [Concepts](concepts.qmd) · [Moderator results](results/moderators.qmd)
+:::

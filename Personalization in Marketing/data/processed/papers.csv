@@ -1,0 +1,615 @@
+IDP,authors,year,title,source,pubtype,n_datasets,n_rows,n_in_analysis,included
+1,Baek/Morimoto,2012,Stay Away From Me: Examining the Deteriminants of Consumer Avoidance of Personalized Advertising,Journal of Advertising,journal paper,1,4,4,True
+2,Xu,2006,The Influence of Personalization in Affecting Consumer Attitudes Toward Mobile Advertising in China,Journal of Computer Information Systems,journal paper,1,6,6,True
+3,Bang/Choi/Wojdynski/Lee,2019,"How the level of personalization affects the
+effectiveness of personalized ad messages: the
+moderating role of narcissism",International Journal of Advertising,journal paper,1,4,4,True
+4,Kim/Han,2014,"Why smartphone advertising attracts customers: A model of Web
+advertising, flow, and personalization",Computers in Human Behavior,journal paper,1,8,8,True
+5,Aguirre/Mahr/Grewal/de Ruyter/Wetzels - prestudy 1,2015,Unraveling the Personalization Paradox: The Effect of Information Collection and Trust-Building Strategies on Online Advertisement Effectiveness,Journal of Retailing,journal paper,3,23,6,True
+6,Komiak/Benbasat,2006,The Effects of Personalization and Familiarity on Trust and Adoption of Recommendation Agents,MIS Quarterly,journal paper,1,7,0,False
+7,Aydin,2018,Role of Personalization in Shaping Attitudes Towards Social Media Ads,International Journal of E-Business Research,journal paper,1,7,7,True
+8,Li/Liu,2017,"A name alone is not enough: A reexamination of web-based
+personalization effect",Computers in Human Behavior,journal paper,1,3,3,True
+9,Chau/Ho,2008,"Developing Consumer-Based Service Brand Equity via the Internet: The Role of
+Personalization and Trialability",Journal of Organizational Computing and Electronic Commerce,journal paper,1,5,0,False
+10,Cheng/Sharma/Sharma/Kulathunga,2020,Role of Personalization in Continuous Use Intention of Mobile News Apps in India: Extending the UTAUT2 Model,Information,journal paper,1,7,0,False
+11,Feng/Fu/Qin,2016,"Determinants of consumers’ attitudes toward mobile advertising: The
+mediating roles of intrinsic and extrinsic motivations",Computers in Human Behavior,journal paper,1,7,7,True
+12,Arora/Agarwal,2019,"Empirical Study on Perceived Value and
+Attitude of Millennials Towards Social
+Media Advertising: A Structural Equation
+Modelling Approach",Vision,journal paper,1,7,7,True
+13,Ball/Coelho/Vilares,2006,Service personalization and loyalty,Journal of Services Marketing,journal paper,1,3,0,False
+14,Chau/Ho/Ho/Yao,2013,Examining the effects of malfunctioning personalized services on online users' distrust and behaviors,Decision Support Systems,journal paper,1,13,13,True
+15,Chau/Ho/Yao,2011,"The Effects Of Malfunctioning Personalized
+Services On Users’ Trust And Behaviors",PACIS 2011 Proceedings,conference paper,1,8,8,True
+16,Gaber/Wright/Kooli,2019,"Consumer attitudes towards Instagram
+advertisements in Egypt: The role of the perceived
+advertising value and personalization",Cogent Business & Management,journal paper,1,1,1,True
+17,Haq/Ghouri,2017,Distinctive Characteristics of Mobile Advertising in Measuring Consumers' Attitude: An Empirical Study,Journal of Management Sciences,journal paper,1,4,4,True
+18,Moon - study 1,2002,Personalization and Personality: Some Effects of Customizing Message Style Based on Consumer Personality,Journal of Consumer Psychology,journal paper,2,8,0,False
+19,Tran,2017,"Personalized ads on Facebook: An effective marketing tool for online
+marketers",Journal of Retailing and Consumer Services,journal paper,1,5,4,True
+20,Smutkupt/Krairit/DoBaKhang,2011,The Impact of Permission-Based Mobile Advertising on Consumer Brand Knowledge,International Journal of Mobile Marketing,journal paper,1,4,4,True
+21,Stiglbauer/Kovacs,2019,Need for Uniqueness Determines Reactions to Web-Based Personalized Advertising,Psychological Reports,journal paper,1,21,21,True
+22,Noor,2019,An Integrated Model of Perceived Personalization and Its Outcomes: Mediating Role of Online Advertising Engagement and Moderating Role of Users’ Privacy and Modes,,PhD thesis,1,6,6,True
+23,Karwatzki/Dytynko/Trenz/Veit,2017,"Beyond the Personalization–Privacy Paradox:
+Privacy Valuation, Transparency Features, and
+Service Personalization",Journal of Management Information Systems,journal paper,1,1,0,False
+24,Xu/Luo/Carroll/Rosson,2011,"The personalization privacy paradox: An exploratory study of decision making
+process for location-aware marketing",Decision Support Systems,journal paper,1,16,16,True
+25,Tran/vanSolt/Zemanek - study 1,2020,"How does personalization affect brand
+relationship in social commerce? A mediation
+perspective",Journal of Consumer Marketing,journal paper,2,5,5,True
+26,DeKeyzer/Dens/dePelsmacker - study 1,2015,Is this for me? How consumers respond to personalized advertising on social network sites,Journal of Interactive Advertising,journal paper,2,8,6,True
+27,DePechpeyrou,2009,How consumers value online personalization: a longitudinal experiment,Direct Marketing: An International Journal,journal paper,1,11,4,True
+28,Wei/Kang/Schmierbach - study 1,2019,Memory at Play: Personalizing Online Advertisements Based on Consumers' Autobiographical Memory,Journal of Promotion Management,journal paper,2,31,31,True
+29,Lee/Lehto,2010,"E-personalization and online privacy features: the case with
+travel websites",Journal of Management and Marketing Research,journal paper,1,3,0,False
+30,Li - study 1,2016,When does web-based personalization really work? The distinction between actual personalization and perceived personalization,Computers in Human Behavior,journal paper,3,15,15,True
+31,Li,2019,The placebo effect in web-based personalization,Telematics and Informatics,journal paper,1,3,1,True
+32,Li,2019,Message‐to‐person versus person‐to‐message: An alternative way to conceptualize personalized advertising,Psychology & Marketing,journal paper,1,3,2,True
+33,Youn/Shin,2019,"Adolescents' responses to social media newsfeed advertising: the interplay of persuasion
+knowledge, benefit-risk assessment, and ad
+scepticism in explaining information disclosure",International Journal of Advertising,journal paper,1,4,4,True
+34,Youn/Shin,2019,"Teens’ Responses to Facebook Newsfeed Advertising: The Effects of Cognitive
+Appraisal and Social Influence on Privacy Concerns and Coping Strategies",Telematics and Informatics,journal paper,1,11,11,True
+35,Lee/Kim/Noh,2011,"Psychological Benefits of One-to-One Marketing in Apparel E-Commerce - An Approach with Perceived Usefulness, Pleasure, Arousal, and Attitude toward the E-store",Journal of the Korean Society of Clothing and Textiles,journal paper,1,4,0,False
+36,Li/Huang,2016,The Research of Influence Factors of Online Behavioral Advertising Avoidance,American Journal of Industrial and Business Management,journal paper,1,4,3,True
+37,Sutanto/Palme/Tan/Phang,2013,Addressing the Personalization-Privacy Paradox: An Empirical Assessment from a Field Experiment on Smartphone Users,MIS Quarterly,journal paper,1,8,3,True
+38,Wessel/Thies,2015,"The Effects of Personalization on Purchase
+Intentions for Online News: An Experimental
+Study of Different Personalization Increments",ECIS 2015 Proceedings,conference paper,1,2,0,False
+39,Li/Wang,2013,"Social Influence from Personalized Recommendations
+to Trusting Beliefs of Websites: Intermediate Role
+of Social Presence",IFIP Conference on Human Computer Interaction 2013,conference paper,1,3,2,True
+40,Li/Unger,2012,"Willing to pay for quality personalization?
+Trade-off between quality and privacy",European Journal of Information Systems,journal paper,1,9,9,True
+41,Li/Liu/Hong,2018,The Effect of Preference Stability and Extremity on Personalized Advertising,Journalism & Mass Communication Quarterly,journal paper,1,4,4,True
+42,Kim/Song/Lee - study 1,2019,When are personalized promotions effective? The  role of consumer control,International Journal of Advertising,journal paper,2,30,30,True
+43,Maslowska/Smit/van den Putte,2011,Examining the (in) Effectiveness of Personalized Communication,The 10th ICORIA 2011 Berlin: June 23rd-25th 2011: conference programme,conference paper,1,10,10,True
+44,van den Putte/Smit/Maslowska,2011,Is Personalized Communication Superior? the Effectiveness of Personalization and the Role of Consumers’ Characteristics,"Asia-Pacific Advances in Consumer Research Volume 9,eds. Zhihong Yi, Jing Jian Xiao, and June Cotte and Linda Price, Duluth, MN",book article,1,1,1,True
+45,Maslowska/van den Putte/Smit,2011,"The Effectiveness of Personalized E-mail Newsletters
+and the Role of Personal Characteristics","Cyberpsychology, Behavior, and Social Networking",journal paper,1,10,10,True
+46,Maslowska/Smit/van den Putte - Netherlands sample,2013,"Assessing the cross-cultural applicability of
+tailored advertising",International Journal of Advertising,journal paper,2,16,16,True
+47,Perez/Steinhart - study 1,2014,"Not so personal: The benefits of social identity ad
+appeals with activation in advertising",Social Influence,journal paper,3,16,11,True
+48,Song/Kim/Kim/Lee/Lee - study 1,2016,"Effects of personalized e-mail messages on privacy risk:
+Moderating roles of control and intimacy",Marketing Letters,journal paper,3,7,6,True
+49,van Reijmersdal/Rozendaal/Smink/van Noort/Buijzen,2017,Processes and effects of targeted online advertising among children,International Journal of Advertising,journal paper,1,30,28,True
+50,Pfiffelmann/Dens/Soulez,2020,Personalized advertisements with integration of names and photographs: Aneye-tracking experimen,Journal of Business Research,journal paper,1,29,28,True
+51,Sam/Chatwin,2019,"Understanding WeChat Users' Motivations, Attitudes, and Intention of Reading Promotional Material",Journal of Information Technology Management,journal paper,1,11,11,True
+52,Nyheim/Xu/Zhang/Mattila,2014,Predictors of avoidance towards personalization of restaurant smartphone advertising: A study from the Millennials’ perspective,Journal of Hospitality and Tourism Technology,journal paper,1,4,4,True
+53,Serino/Furner/Smatt,2005,Making it personal: How personalization affects trust over time,Proceedings of the 38th Hawaii International Conference on System Sciences,conference paper,1,8,3,True
+54,Pappas/Kourouthanassis/Giannakos/Chrissikopoulos,2014,Shiny happy people buying: the role of emotionson personalized e-shopping,Electronic Markets,journal paper,1,3,3,True
+55,Pappas/Kourouthanassis/Giannakos/Chrissikopoulos,2017,Sense and sensibility in personalized e-commerce: Howemotions rebalance the purchase intentions of persuadedcustomers,Psychology & Marketing,journal paper,1,4,4,True
+56,Pappas/Kourouthanassis/Giannakos/Lekakos,2017,The interplay of online shopping motivations and experiential factors on personalized e-commerce: a complexity theory approach,Telematics and Informatics,journal paper,1,8,8,True
+57,Winter/Maslowska/Vos,2021,The effects of trait-based personalization in social media advertising,Computers in Human Behavior,journal paper,1,27,27,True
+58,Zalova/Karaduman,2018,The Effects of Personalized Online Promotions on Consumer Loyalty - A Study in Turkey,Journal of Business Management and Economic Research,journal paper,1,1,1,True
+59,Park,2014,"The effects of personalization on user continuance
+in social networking sites",Information Processing and Management,journal paper,1,3,3,True
+60,Puzakova/Rocereto/Kwak - study 1,2013,Ads are watching me - A view from the interplay between anthropomorphism and customisation,International Journal of Advertising,journal paper,2,16,0,False
+61,Liu/Shan/Pigneur,2016,"The role of personalized services and control:
+An empirical evaluation of privacy calculus and
+technology acceptance model in the mobile
+context",Journal of Information Privacy and Security,journal paper,1,8,8,True
+62,Liang/Li/Turban,2009,Personalized Services as Empathic Responses: the Role of intimacy,PACIS 2009 Proceedings,conference paper,1,10,7,True
+63,Stoecklin-Serino,2005,"Building Trust: An Examination of the Impacts of Brand Equity, Security, and Personalization on Trust Processes",,PhD thesis,1,13,0,False
+64,Yu/Hudders/Cauberghe,2016,"Luxury Brands in the Digital Era: A Cross-Cultural Comparison of the
+Effectiveness and Underlying Mechanisms of Personalized Advertising","Reddy/Han (eds.) 2017, The Essence of Luxury: An Asian Perspective",book article,1,5,1,True
+65,Xu/Liao/Li - survey,2008,"Combining empirical experimentation and modeling techniques:
+A design research approach for personalized mobile
+advertising applications",Decision Support Systems,journal paper,2,4,4,True
+66,Daems/de Keyzer/de Pelsmacker/Moons,2019,Personalized and Cued Advertising aimed at Children,Young Consumers,journal paper,1,3,3,True
+67,Dodoo/Wen,2019,"A Path to Mitigating SNS Ad Avoidance: Tailoring
+Messages to Individual Personality Traits",Journal of Interactive Advertising,journal paper,1,5,5,True
+68,Dodoo/Wu,2019,"Exploring the anteceding impact of personalised
+social media advertising on online impulse buying
+tendency",International Journal of Internet Marketing and Advertising,journal paper,1,5,4,True
+69,Kim/Gambino,2016,Do we trust the crowd or information system? Effects ofpersonalization and bandwagon cues on users' attitudes andbehavioral intentions toward a restaurant recommendation website,Computers in Human Behavior,journal paper,1,6,6,True
+70,Hsu/Fu,2018,"Enhancing the influence of pop-up advertisements
+on advertising effects from the perspective of
+personalization and placement",PACIS 2018 Proceedings,conference paper,1,2,0,False
+71,Huang/Krasonikolakis/Bazaki,2014,"Chinese Customers Preferences' towards different types of
+Location-Based Advertising (LBA)",4th INTERREG Conference ‘Global Culture and Creativity: From Design to Innovation and Enterprise?,conference paper,1,2,2,True
+72,Wijenayake/Pathirana,2019,"A study on factors influencing online behavioral advertising avoidance (Oba): Special reference
+to Sri Lankan online advertising",Management Science Letters,journal paper,1,4,4,True
+73,Hassan/Fatima/Akram/Abbas/Hasnain,2013,"Determinants of Consumer Attitude Towards Social-Networking Sites
+Advertisement: Testing the Mediating Role of Advertising Value",Middle-East Journal of Scientific Research,journal paper,1,18,18,True
+74,van Doorn/Hoekstra - study 1,2013,"Customization of online advertising: The role
+of intrusiveness",Marketing Letters,journal paper,2,8,8,True
+75,Wong/Guan,2018,Personalisation in Location-based Advertising: The  Moderating Effect of Brand Familiarity,ICEB (International Conference on Electronic Business) 2018 Proceedings,conference paper,1,2,2,True
+76,Matz/Kosinski/Nave/Stillwell - study 1,2017,Psychological targeting as an effective approach to digital mass persuasion,Proceedings of the National Academy of Sciences of the USA,conference paper,3,14,0,False
+77,White/Zahay/Thorbjornsen/Shavitt - study 1,2008,Getting too personal: Reactance to highly personalized email solicitations,Marketing Letters,journal paper,2,14,1,True
+78,Gazley/Hunt/McLaren,2015,"The effects of location-basedservices
+on consumer purchase
+intention at point of purchase",European Journal of Marketing,journal paper,1,5,5,True
+79,Barnard,2014,"Are Consumers Put off by Retargeted Ads on Social
+Media? Evidence for Perceptions of Marketing
+Surveillance and Decreased Ad Effectiveness",Journal of Broadcasting & Electronic Media,journal paper,1,1,1,True
+80,Bartsch/Kloß,2019,"Personalized charity advertising. Can personalized
+prosocial messages promote empathy, attitude
+change, and helping intentions toward stigmatized
+social groups?",International Journal of Advertising,journal paper,1,6,5,True
+81,Zarouali/Poels/Walrave/Ponnet - study 2,2018,"The impact of regulatory focus on adolescents’
+evaluation of targeted advertising on social
+networking sites",International Journal of Advertising,journal paper,1,5,1,True
+82,Zarouali/Ponnet/Walrave/Poels,2017,"""Do you like cookies?"" Adolescents' skeptical processing of retargeted Facebook-ads and the moderating role of privacy concern and a textual debriefing",Computers in Human Behavior,journal paper,1,7,2,True
+83,Tran/Lin/Baalbaki/Guzmán - study 1 (survey),2020,How personalized advertising affects equity of brands advertised on Facebook? A mediation mechanism,Journal of Business Research,journal paper,2,11,8,True
+84,Walrave/Poels/Antheunis/van den Broeck/van Noort,2018,Like or dislike? Adolescents’ responses to personalized social network site advertising,Jorunal of Market Communications,journal paper,1,10,5,True
+85,Ahn/Bailenson - study 1,2011,Self-Endorsing Versus Other-Endorsing in Virtual Environments: The Effect on Brand Attitude and Purchase Intention,Journal of Advertising,journal paper,1,2,2,True
+86,Bellman/Murphy/Treleaven-Hassard/O'Farrell/Qiu/Varan,2013,Using Internet Behavior to Deliver Relevant Television Commercials,Journal of Interactive Marketing,journal paper,1,18,18,True
+87,Sanz-Blas/Ruiz-Mafé/Martí-Parreño,2015,Message-driven factors influencing opening and forwarding of mobile advertising messages,International Journal of Mobile Communications,journal paper,1,7,7,True
+88,Brinson/Eastin,2016,"Juxtaposing the persuasion knowledge model and privacy paradox: An experimental look at advertising personalization, public policy and public understanding",Cyberpsychology: Journal of Psychosocial Research on Cyberspace,journal paper,1,1,0,False
+89,Brinson/Eastin/Cicchirillo,2018,Reactance to Personalization: Understanding the Drivers Behind the Growth of Ad Blocking,Journal of Interactive Advertising,journal paper,1,5,0,False
+90,Brinson/Eastin/Bright,2018,"Advertising in a Quantified World: A Proposed Model of Consumer Trust, Attitude Toward Personalized Advertising And Outcome Expectancies",Journal of Current Issues & Research in Advertising,journal paper,1,7,0,False
+91,Bleier/Eisenbeiss - pilot study,2015,The Importance of Trust for Personalized Online Advertising,Journal of Retailing,journal paper,2,20,13,True
+92,Li/Lin/Chiu,2014,Enhancing Targeted Advertising with Social Context Endorsement,Journal of Electronic Commerce,journal paper,1,10,0,False
+93,Samat/Acquisti/Babcock - evaluation study,2017,Raise the Curtains: The Effect of Awareness About Targeting on Consumer Attitudes and Purchase Intentions - Evaluation Study,Thirteenth Symposium on Usable Privacy and Security (SOUPS 2017),conference paper,1,4,4,True
+94,Wu/Hsiao,2017,"Involvement, Content, and Interactivity Drivers for Consumer Loyalty in Mobile Advertising: The Mediating Role of Advertising Value",International Journal of Mobile Communications,journal paper,1,12,12,True
+95,McCorkle/Jurkus/Auruskeviciene/Reardon,2013,The Antecedent Effects of SMS Marketing on Consumer Intentions,"International Journal of Business, Marketing, and Decision Sciences",journal paper,1,1,1,True
+96,Dogruel,2019,"Too much information!? Examining
+the impact of different levels of
+transparency on consumers’
+evaluations of targeted advertising",Communication Research Reports,journal paper,1,15,15,True
+97,Semeradova/Weinlich,2019,Computer Estimation of Customer Similarity with Facebook Lookalikes - Advantages and Disadvantages of Hyper-Targeting,IEEE Access,journal paper,1,1,0,False
+98,Schrage/Hubert/Linzmajer - main experiment,2019,"Content is King? The Effectiveness of Message Content, Personalization, and Location in Mobile In-Store Advertising",Proceedings of the 52th Hawaii International Conference on System Sciences 2019,conference paper,1,2,1,True
+99,Sahni/Wheeler/Chintagunta - experiment 1,2018,"Personalization in Email Marketing: The Role of
+Noninformative Advertising Content",Marketing Science,journal paper,4,25,25,True
+100,Tam/Ho - study 1,2006,Understanding the Impact of Web Personalization on User Information Processing and Decision Outcomes,MIS Quarterly,journal paper,1,8,6,True
+101,Ünal/Ercis/Keser,2011,Attitudes Towards Mobile Advertising - A Research to Determine the Differences between the Attitudes of Youth and Adults,Procedia Social and Behavioral Sciences,journal paper,1,1,1,True
+102,Shareef/Dwivedi/Kumar/Kumar,2017,"Content design of advertisement for consumer exposure:
+Mobile marketing through short messaging service.",International Journal of Information Management,journal paper,1,9,8,True
+103,Riquelme/Rios/Enezi,2012,Drivers of three SMS ad responses,"Journal of Targeting, Measurement, and Analysis for Marketing",journal paper,1,8,7,True
+104,Gutierrez/O'Leary/Rana/Dwivedi/Calle,2018,Using privacy calculus theory to explore entrepreneurial directions in mobile location-based advertising,Computers in Human Behavior,journal paper,1,1,1,True
+105,Rajala/Westerlund,2010,Antecedents to Consumers' Acceptance of Mobile Advertisements - A Hierarchical Construct PLS Structural Equation Model,43rd Hawaii International Conference on System Sciences,conference paper,1,8,7,True
+106,Bang/Wojdynski,2016,Tracking Users' Visual Attention and Responses to Personalized Advertising Based on Task Cognitive Demand,Computers in Human Behavior,journal paper,1,11,9,True
+107,Wierich/Zielke,2014,"How retailer coupons increase
+attitudinal loyalty – the impact of
+three coupon design elements",European Journal of Marketing,journal paper,1,2,2,True
+108,Lee/Kim/Sundar,2015,"Customization in location-based advertising: Effects of tailoring source,
+locational congruity, and product involvement on ad attitudes",Computers in Human Behavior,journal paper,1,2,2,True
+109,Bol/Dienlin/Kruikemeier/Sax/Boerman/Strycharz/Helberger/deVreese,2018,"Understanding the Effects of Personalization as a
+Privacy Calculus: Analyzing Self-Disclosure Across
+Health, News, and Commerce Contexts",Journal of Computer-Mediated Communication,journal paper,1,26,24,True
+110,Frick/Li,2016,Personalization in Social Retargeting - A Field Experiment,"Thirty Seventh International Conference on Information Systems, Dublin 2016",conference paper,1,4,0,False
+111,Kang/Shin/Tam,2016,Differential responses of loyal versus habitual consumers towardsmobile site personalization on privacy management,Computers in Human Behavior,journal paper,1,4,4,True
+112,Köster/Rüth/Hamborg/Kaspar,2015,Effects of Personalized Banner Ads on Visual Attention and Recognition Memory,Applied Cognitive Psychology,journal paper,1,15,10,True
+114,Saadeghvaziri/Hosseini,2011,"Mobile advertising: An investigation of factors creating
+positive attitude in Iranian customers",African Journal of Business Management,journal paper,1,5,0,False
+115,Frick - chapter 3,2018,Social Influence and Visual Attention in the Personalization Privacy Paradox: An Eye Tracking Study,,PhD thesis,1,7,4,True
+116,Lee/Hill,2013,"Utilitarian and hedonic perceptions of short message
+service mobile marketing",International Journal of Mobile Communications,journal paper,1,2,0,False
+117,Lee/Cho,2017,An empirical investigation on the antecedents ofconsumers’ cognitions of and attitudes towardsdigital signage advertising,International Journal of Advertising,journal paper,1,14,13,True
+118,Hamby/Ilyuk - study 3,2019,"A Wolf in Sheep's Clothing - How Humanized, Retargeted Ads Intrude in Social Contexts",The Journal of Consumer Affairs,journal paper,1,6,6,True
+119,van den Broeck/Poels/Walrave,2017,A Factorial Survey Study on the Influence of Advertising Place and the Use of Personal Data on User Acceptance of Facebook Ads,American Behavioral Scientist,journal paper,1,8,0,False
+120,Malheiros/Jennett/Patel/Brostoff/Sasse,2012,Too Close for Comfort: A Study of the Effectiveness and Acceptability of Rich-Media Personalized Advertising,ACM SIGCHI Conference on Human Factors in Computing Systems,conference paper,1,22,7,True
+121,Zhang/Lu/Gupta/Zhao - RenRen sample,2014,"What motivates customers to participate in social commerce?
+The impact of technological environments and virtual customer
+experiences",Information & Management,journal paper,2,14,14,True
+122,Shanahan/Tran/Taylor,2019,"Getting to know you: Social media personalization as a means of enhancing
+brand loyalty and perceived quality",Journal of Retailing and Consumer Services,journal paper,1,8,6,True
+123,Shaheen/Loghi/Mahmood/Abid,2017,"Factors Influencing Consumers’ Attitude,
+Intention and Behavior Towards Short Message
+Service-Based Mobile Advertising in Pakistan",IUP Journal of Brand Management,journal paper,1,8,8,True
+124,Sari/Rhamadan/Shihab,2016,"The Effects of Customization and Permission on
+Location-Based Advertising toward Consumer
+Behavioural Intention",ICACSIS 2016,conference paper,1,1,1,True
+125,Summers/Smith/Reczek - study 1,2016,"An Audience of One: Behaviorally Targeted
+Ads as Implied Social Labels",Journal of Consumer Research,journal paper,4,43,23,True
+126,Summers - study 2A,2016,Behaviorally Targeted Ads as Implied Social Labels,,PhD thesis,3,22,9,True
+127,Postma/Brokke,2002,"Personalisation in practice: The
+proven effects of personalisation",Journal of Database Marketing,journal paper,1,3,0,False
+128,Briers/Dewitte/van den Bergh,2006,E-zines Silence the Brand Detractors,Journal of Advertising Research,journal paper,1,3,0,False
+129,Choeh/Lee,2008,Mobile push personalization and user experience,AI Communications,journal paper,1,1,0,False
+130,Štroch/Stoklasa - geeting study,2017,Methods for Creating Personalized Marketing Content in B2B Online Communication,Marketing Identity,journal paper,2,4,0,False
+131,Zou/Xu/Fang/Li,2016,"The effectiveness of location-based advertising:
+when, where, and to whom",International Journal of Mobile Communications,journal paper,1,1,1,True
+132,Chen/Su/Yen,2014,"Location-based advertising in an emerging market:
+a study of Mongolian mobile phone users",International Journal of Mobile Communications,journal paper,1,2,2,True
+133,Steinmann/Mau/Schramm-Klein,2015,"Brand Communication Success in
+Online Consumption Communities: An
+Experimental Analysis of the Effects of
+Communication Style and Brand
+Pictorial Representation",Psychology & Marketing,journal paper,1,12,12,True
+134,Bues/Steiner/Stafflage/Krafft,2017,"How Mobile In-Store Advertising
+Influences Purchase Intention:
+Value Drivers and Mediating Effects
+from a Consumer Perspective",Psychology & Marketing,journal paper,1,4,1,True
+135,Lee,2010,Factors Influencing Attitudes towards Mobile Location-based Advertising,2010 IEEE International Conference on Software Engineering and Service Sciences,conference paper,1,1,1,True
+136,Lee,2015,Factors influencing effects of location-based EMS advertising: different situational contexts for both genders,International Journal of Mobile Communications,journal paper,1,1,1,True
+137,Ma/Suntornpithug/Karaatli,2009,Mobile Advertising: Does it work for Everyone?,International Journal of Mobile Marketing,journal paper,1,7,7,True
+138,Kir/Altinbasak,2016,How to Increase the Participation of Customers to Location-Based Mobile Marketing: The Case of an Emerging Country,International Journal of Management and Information Technology,journal paper,1,9,9,True
+139,Lee/Lee,2009,Psychological reactance to online recommendation services,Information & Management,journal paper,1,8,8,True
+140,Zhao/Lu/Gupta,2012,Disclosure Intention of Location-Related Information in Location-Based Social Network Services,International Journal of Electric Commerce,journal paper,1,8,8,True
+141,Windels/Heo/Jeong/Porter/Jung/Wang,2018,My friend likes this brand: Do ads with social context attract more attention on social networking sites?,Computers in Human Behavior,journal paper,1,3,3,True
+142,Kramer/Spolter-Weisfeld/Thakkar - study 1,2007,The Effect of Cultural Orientation on Consumer Responses to Personalization,Marketing Science,journal paper,3,13,8,True
+143,Lambrecht/Tucker - confirmatory lab study,2013,"When Does Retargeting Work? Information
+Specificity in Online Advertising",Journal of Marketing Research,journal paper,2,8,1,True
+144,Tucker - main study,2014,"Social Networks, Personalized Advertising,
+and Privacy Controls",Journal of Marketing Research,journal paper,2,5,1,True
+147,Yi - study 1a,2020,When Personalization Backfires,,PhD thesis,9,31,26,True
+148,Lee/Cranage,2011,"Personalisationeprivacy paradox: The effects of personalisation and privacy
+assurance on customer responses to travel Web sites",Tourism Management,journal paper,1,6,0,False
+149,Le/Wang,2019,"Integrative perceived values
+influencing consumers’ attitude
+and behavioral responses toward
+mobile location-based advertising:
+an empirical study in Vietnam",Asia Pacific Journal of Marketing and Logistics,journal paper,1,11,11,True
+150,Koch/Benlian,2015,Promotional tactics for online viral marketing campaigns: How scarcity and personalization affect seed stage referrals,Journal of Interactive Marketing,journal paper,1,3,0,False
+151,Dhanya/Jaidev,2019,"Perceived Personalization, Privacy
+Concern, e-WOM and Consumers’ Click
+Through Intention in Social Advertising",International Journal of e-Services and Mobile Applications,journal paper,1,3,1,True
+152,Setyani/Zhu/Hidayanto/Sandhyaduhita/Hsiao,2019,Exploring the psychological mechanisms from personalized advertisements to urge to buy impulsively on social media,International Journal of Information Management,journal paper,1,7,7,True
+153,Jackson,2018,A perfect fit - Personalization versus privacy,Journal of Organizational Psychology,journal paper,1,6,0,False
+154,Rony - study 1,2018,"Online Behavioral Advertising (OBA): The Influence of Reciprocity, Personalization, and Ad Content Type on Consumers' Attitude and Intention",,PhD thesis,2,36,28,True
+155,Ahn/Phua/Shan - study 1,2017,"Self-endorsing in digital advertisements: Using virtual selves to
+persuade physical selves",Computers in Human Behavior,journal paper,2,19,15,True
+156,Hess/Kelley/Scott/Mende/Schumann - study 1,2020,Getting Personal in Public!? How Consumers Respond to Public Personalized Advertising in Retail Stores - study 1,Journal of Retailing,journal paper,2,5,0,False
+157,Wirtz/Göttel/Daiser,2017,Social Networks - Usage Intensity and Effects on Personalized Advertising,Journal of Electronic Commerce Research,journal paper,1,6,1,True
+158,Čaić/Mahr/Aguirre/deRuyter/Wetzels,2015,"""Too Close for Comfort"": The Negative Effects of Location-Based Advertising",Advances in Advertising Research (Vol. V),book article,1,4,2,True
+159,Tran/Muldrow/Ho - study 1,2020,Understanding drivers of brand love - the role of personalized ads on social media,Journal of Consumer Psychology,journal paper,2,16,12,True
+160,Bleier/Eisenbeiss - field exp 1,2015,"Personalized Online Advertising Effectiveness: The
+Interplay of What, When, and Where",Marketing Science,journal paper,4,20,8,True
+161,Tsekouras/Frick/Li,2016,Don't Take It Personally: The Effect of Explicit Targeting in Advertising Personalization,Thirty Seventh International Conference on Information Systems,conference paper,1,11,0,False
+162,Maslowska - chapter 4,2013,"""Just for you!"" A study into the effectiveness and the mechanism of customized
+communication",,PhD thesis,1,6,6,True
+163,Munz/Jung/Alter,2020,"Name Similarity Encourages Generosity: A Field
+Experiment in Email Personalization",Marketing Science,journal paper,1,5,4,True
+164,Ruhrberg/Kirstein/Baran,2017,"User Acceptance of Personalized and
+Context-Specific Online Advertising",Open Journal of Social Sciences,journal paper,1,32,8,True
+165,Kang/Namkung,2019,The role of personalization on continuance intention in food service mobile apps: A privacy calculus perspective,International Journal of Cotemporary Hospitality Management,journal paper,1,6,6,True
+166,Howard/Kerin - study 1,2004,"The Effects of Personalized Product
+Recommendations on Advertisement Response Rates:
+The ""Try This. It Works!"" Technique",Journal of Consumer Psychology,journal paper,3,14,8,True
+167,DeKeyzer/Dens/DePelsmacker - study 1,2021,"How and When Personalized Advertising Leads to Brand Attitude, Click, and
+WOM Intention",Journal of Advertising,journal paper,2,11,11,True
+168,Murillo-Zegarra/Ruiz-Mafe/Sanz-Blas,2020,The Effects of Mobile Advertising Alerts and Perceived Value on Continuance Intention for Branded Mobile Apps,Sustainability,journal paper,1,11,0,False
+169,Reena/Udita,2020,Impact of Personalized Social Media Advertisements on Consumer Purchase Intention,"Annals of “Dunarea de Jos” University of Galati: Fascicle: I, Economics & Applied Informatics",journal paper,1,1,1,True
+170,Nandi/Dample,2020,Marketing Effectiveness via Persuasive Advertising in the Digital Age,PalArch's Journal of Archaeology of Egypt/Egyptology (?),journal paper,1,1,1,True
+171,Rhee/Choi,2020,"Effects of personalization and social role in voice shopping: An
+experimental study on product recommendation by a conversational
+voice agent",Computers in Human Behavior,journal paper,1,4,4,True
+172,Segijn/vanVoorfeld/Vakeel,2021,"The Role of Ad Sequence and Privacy Concerns in
+Personalized Advertising: An Eye-Tracking Study
+into Synced Advertising Effects",Journal of Advertising,journal paper,1,9,0,False
+173,Zhang/Wakefield/Huang/Li,2020,"Exploring determinants of
+consumers’ attitudes toward
+real-time bidding (RTB) advertising",Information Technology & People,journal paper,1,7,6,True
+174,Morimoto,2020,"Privacy concerns about personalized advertising across
+multiple social media platforms in Japan: the relationship
+with information control and persuasion knowledge",International Journal of Advertising,journal paper,1,5,0,False
+175,Shan/Chin/Dyana,2020,Determinants the Behavioral Intention of Malaysian Mobile Users in Mobile Advertising,IGCESH2020,conference paper,1,1,1,True
+176,Bermes/Hartmann/Danckwerts,2020,Crossing the Line between Cool and Creepy – Non-Linearity of Personalization in Online Retailing,Proceedings of the European Marketing Academy,conference paper,1,3,3,True
+177,Indrabrata/Balqiah,2020,Effect of Perceived Personalization and Self Expressive Brand towards Perceived Quality and Brand Loyalty of Local Footwear Brands on Instagram,Proceedings of the International Conference on Business and Management Research (ICBMR 2020),conference paper,1,2,2,True
+178,Farman/Comello/Edwards,2020,"Are Consumers Put off by Retargeted Ads on Social
+Media? Evidence for Perceptions of Marketing
+Surveillance and Decreased Ad Effectiveness",Journal of Broadcasting & Electronic Media,journal paper,1,8,8,True
+179,Pal/Arpnikanondt/Razzaque,2020,"Personal Information Disclosure via Voice Assistants: The
+Personalization–Privacy Paradox",SN Computer Science,journal paper,1,9,9,True
+180,Maslowska/Smit/van den Putte,2016,"It Is All in the Name: A Study of Consumers’
+Responses to Personalized Communication",Journal of Interactive Advertising,journal paper,1,34,34,True
+181,Tyrväinen/Karjaluoto/Saarijärvi - Finland sample,2020,"Personalization and hedonic motivation in creating customer experiences
+and loyalty in omnichannel retail",Journal of Retailing and Consumer Services,journal paper,2,16,10,True
+182,Zafar/Shen/Shahzad/Islam,2020,Relation of impulsive urges and sustainable purchase decisions in the personalized environment of social media,Sustainable Production and Consumption,journal paper,1,6,1,True
+183,Eigenbrod/Janson/Leimeister,2018,How Digital Nudges Influence Consumers – Experimental Investigation in the Context of Retargeting,European Conference on Information Systems (ECIS) // Academy of Management Meeting 2018,conference paper,1,4,4,True
+184,Fatima/Abbas,2016,"Impact of Advertising Beliefs and Personalization on Attitude towards Advertising;
+Mediating Role of Advertising Value",International Journal of Business Management and Commerce,journal paper,1,6,6,True
+185,Rask/Bellman/Schweda/Treleaven-Hassard/Varan,2008,Beyond : 30 Study 19,,working paper,1,4,4,True
+186,Bellman/Rask/Robinson/Varan,2008,Beyond : 30 Study 25,,working paper,1,8,8,True
+187,Bellman/Reid/Robinson/Varan,2010,Beyond : 30 Study 37,,working paper,1,8,8,True
+188,Pfiffelmann/Soulez/Dens - study 1,2019,Personalization Effects in Recruitment Advertising: The Mediating Role of Considerateness,AAA,conference paper,2,6,6,True
+189,Pfiffelmann,2021,Understanding Personalized Recruitment Ads Effectiveness: The Role of Personalization Level and Message Involvement,AAA,conference paper,1,9,9,True
+190,Pfiffelmann/Soulez,2021,"Persuasive effect of potential employees' names and
+photographs in a recruitment advertisement",Canadian Journal of Administrative Sciences,journal paper,1,8,8,True
+191,Kim/Wojdynski/Kim/Jun,2019,Getting a little too personal? Positive and negative effects of personalized advertising on online multitaskers,,working paper,1,2,2,True
+192,Hirsh/Kang/Bodenhausen,2012,"Personalized Persuasion: Tailoring
+Persuasive Appeals to Recipients’
+Personality Traits",Psychological Science,journal paper,1,1,0,False
+193,Matz/Segalin/Stillwell/Müller/Bos - study 3,2019,"Predicting the Personal Appeal of Marketing Images Using Computational
+Methods",Journal of Consumer Psychology,journal paper,1,2,0,False
+194,Bodoff/Ho,2015,"Effectiveness of Website Personalization: Does
+the Presence of Personalized Recommendations
+Cannibalize Sampling of Other Items?",International Journal of Electronic Commerce,journal paper,1,15,14,True
+195,Ho/Davern/Tam,2008,"Personalization
+and Choice
+Behavior:
+The Role
+of Personality Traits",The DATA BASE for Advances in Information Systems,journal paper,1,2,0,False
+196,Arora/Bawa,2021,"Response to Personalized Marketing Communication:
+An Empirical Investigation Comparing Users and Non
+Users of Surrogate Shoppers",Journal of Internet Commerce,journal paper,1,3,3,True
+197,Benritter/Ketelaar/Sotgiu -study 1,2021,Behaviorally targeted location-based mobile marketing - study 1,Journal of the Academy of Marketing Science,journal paper,2,8,0,False
+198,Boerman/Kruikemeier/Bol,2021,"When is personalized advertising crossing personal boundaries? How type
+of information, data sharing, and personalized pricing influence consumer
+perceptions of personalized advertising",Computers in Human Behavior Reports,journal paper,1,4,0,False
+199,Chen/Sun/Liu,2021,"Balancing web personalization and consumer privacy concerns:
+Mechanisms of consumer trust and reactance",Journal of Consumer Behavior,journal paper,1,6,4,True
+200,Christian/Karissa/Handoyo/Antonio,2021,"The Effect of Perceived Ads Personalization Toward Online
+Impulse Buying Tendency with Mediating and Moderating
+Variables, Evidence from Indonesian Millennial E-Commerce
+Customers",KINERJA: Journal of Business and Economics,journal paper,1,5,0,False
+201,Grigorios/Magrizios/Kostopoulos/Drossos/Santos - study 1,2022,"Overt and covert customer data collection in online personalized
+advertising: The role of user emotions",Journal of Business Research,journal paper,1,8,8,True
+202,Jamalluddin/Azman,2020,Understanding Online Ads Personalization Using Online Behavioral Advertising (OBA) on Malaysian Consumers,Proceedings of the 8th International Conference on International Studies (ICIS) 2020,conference paper,1,1,0,False
+203,Li/Luo/Lu/Moriguchi - study 1 - email,2021,"The Double-Edged Effects of E-Commerce
+Cart Retargeting: Does Retargeting
+Too Early Backfire?",Journal of Marketing,journal paper,2,20,11,True
+204,Nguyen/Emberger-Klein/Menrad,2021,"Some like it tailor-made:
+The effectiveness of personalized
+coupons for lower-calorie
+food choices at a university canteen",International Journal of Consumer Studies,journal paper,1,9,6,True
+205,Roza/Sriayudha/Khalik/Octavia,2021,CONSUMER ATTITUDE TOWARDS ADVERTISING ON INSTAGRAM: THE ROLE OF ADS PERSONALIZATION AND CONSUMER EXPERIENCE,DINASTI International Journal of Digital Business Management,journal paper,1,1,1,True
+206,Song/Lim/Oh - study 1,2020,"“We think you may like this”: An investigation of electronic
+commerce personalization for privacy‐conscious consumers",Psychology & Marketing,journal paper,2,7,1,True
+207,Abedi/Koslow,2022,Can Personalization or Creativity Reduce Banner Blindness?,Journal of Advertising Research,journal paper,1,5,1,True
+208,Aljohani,2023,"Utilization of Data Science Analytics on Mobile
+Commerce Applications Marketing Strategies:
+An Example of the Influence of Personalized Offers
+on the Usage Intentions of Saudi Consumers",International Journal of Interactive Mobile Technologies,journal paper,1,3,0,False
+209,Antonio/DelaCruz/Jimenez/Pantoja,2022,Invasion or Personalization: An Overview on User Attitudes towards the Privacy Issues in Targeted Advertising in NCR and Its Effect in Consumer Purchase Behavior,Journal of Business and Management Studies,journal paper,1,1,0,False
+210,Ameen/Hosany/Paul - UAE sample,2022,"The personalisation-privacy paradox: Consumer interaction with smart
+technologies and shopping mall loyalty",Computers in Human Behavior,journal paper,2,10,0,False
+211,Baum/Abramova/Meißner/Krasnova - study 1,2023,"The effects of targeted political advertising on user privacy concerns
+and digital product acceptance: A preference‑based approach",Electronic Markets,journal paper,2,22,0,False
+212,Binder/Stubenvoll/Hirsch/Matthes,2022,"Why Am I Getting This Ad? How the Degree of Targeting Disclosures and
+Political Fit Affect Persuasion Knowledge, Party Evaluation, and Online
+Privacy Behaviors",Journal of Advertising,journal paper,1,14,0,False
+213,Baviskar/Chowdhury/Deisenroth/Li/Sokol,2024,"ATT vs. Personalized Ads: User’s Data Sharing Choices
+Under Apple’s Divergent Consent Strategies","Center for Law and Social Science
+Research Paper Series No. 24-26",working paper,1,1,0,False
+214,Brinson/Holiday/George,2024,"Response to Advertising Delivered by Voice
+Assistants: The Mediating Role of Persuasion
+Knowledge, Perceived Control, Social Presence,
+and Privacy Concerns",Journal of Interactive Advertising,journal paper,1,13,0,False
+215,Cai/Mardani,2023,"Research on the impact of consumer privacy and intelligent personalization
+technology on purchase resistance",Journal of Business Research,journal paper,1,2,2,True
+216,Chen/Zhang/Huang,2024,Exploring Predictors of PersonalizedAdvertising Avoidance from the Perspectiveof Consumer Privacy and Control Agency,"Research Square (preprint, not peer-reviewed)",working paper,1,1,1,True
+217,Chu/Deng/Mundel,2022,"The impact of personalization on viral behavior
+intentions on TikTok: The role of perceived
+creativity, authenticity, and need for uniqueness",Journal of Marketing Communications,journal paper,1,3,3,True
+218,Chap,2022,"How Machine Learning Artificial Intelligence Improves Users’ Perceptions of Facebook
+Ads: A Model of Personalization, Advertising Value and Purchase Intention",PhD Thesis,PhD thesis,1,8,8,True
+219,Dampérat/Jongmans/Jeannot/Giuffrida,2022,"Studying the influence of
+e-personalisation on the online
+experience of consumers with
+disabilities: Ease of use as
+a source of pleasure",Recherche et Applications en Marketing,journal paper,1,1,0,False
+220,Defau/Zauner - experiment 1,2023,Personalized subject lines in email marketing,Journal of Consumer Policy,journal paper,2,6,6,True
+221,DeGroot,2022,"The Personalization Paradox in Facebook Advertising: The Mediating Effect
+of Relevance on the Personalization–Brand Attitude Relationship and the
+Moderating Effect of Intrusiveness",Journal of Interactive Advertising,journal paper,1,3,3,True
+222,DeKeyzer/vanNoort/Kruikemeier - main study,2022,Going Too Far? How Consumers Respond to Personalized Advertising from Different Sources,Journal of Electronic Commerce Research,journal paper,1,6,6,True
+223,DeKeyzer/Buzeta/Lopes,2024,"The role of well‐being in consumer's responses to
+personalized advertising on social media",Psychology & Marketing,journal paper,1,3,2,True
+224,Desimpelaere/Hudders/VandeSompel - pretest,2024,"Children’s Hobbies as Persuasive Strategies: The Role of Literacy Training in
+Children’s Responses to Personalized Ads",Journal of Advertising,journal paper,2,5,3,True
+225,Elrizal/Astuti,2024,The impact of personalized advertising on instagram toward brand loyalty: a study of gen z consumers,Islamic Perspective on Communication and Psychology,journal paper,1,4,3,True
+226,Fan/Han/Gao/Li,2022,"How AI chatbots have reshaped the
+frontline interface in China:
+examining the role of sales–service
+ambidexterity and the
+personalization–privacy paradox",International Journal of Emerging Markets,journal paper,1,15,0,False
+227,Felka/Mihale-Wilson/Hinz,2022,"Understanding mediators in location-based mobile marketing and
+why commuting hubs are so effective—a mediation analysis of
+a randomized field experiment",Journal of Media Economics,journal paper,1,12,0,False
+228,Ghanbarpour/Sahabeh/Gustafsson - manipulation check / pre-test study 1,2022,"Consumer response to online behavioral advertising in a social
+media context: The role of perceived ad complicity",Psychology & Marketing,journal paper,1,1,1,True
+229,Gouthier/Nennstiel/Kern/Wendel,2022,"The more the better? Data disclosure between the conflicting priorities of
+privacy concerns, information sensitivity and personalization in
+e-commerce",Journal of Business Research,journal paper,1,3,3,True
+230,Gumilevskaya,2023,"Addressable TV Advertising Enhances
+Advertising Effectiveness",Organizations and Markets in Emerging Economies,journal paper,1,1,0,False
+231,Guo/Jiang - experiment 1,2023,"Influence of personalised advertising copy on consumer
+engagement: a field experiment approach",Electronic Commerce Research,journal paper,2,4,4,True
+232,Hallikainen/Luongo/Dhir/Laukkanen,2022,"Consequences of personalized product recommendations and price
+promotions in online grocery shopping",Journal of Retailing and Consumer Services,journal paper,1,4,0,False
+233,Holiday/Brinson,2022,"The Influence of Perceived Personalization in
+TV Advertising Targeting Children on Parental
+Advertising Mediation: Implications for
+Addressable TV Advertising",Journal of Interactive Advertising,journal paper,1,27,13,True
+234,Hu/Wise - study 1,2024,"Disentangling Control and Personalization:
+Exploring the Effects of Ad Choice and Ad
+Personalization in Digital Advertising Effectiveness",Journal of Interactive Advertising,journal paper,2,12,12,True
+235,Huang/Huang/Zhao/Liu - pilot study,2024,"Absence makes the heart grow fonder: The interactive effect of crowding
+information and spatial distance on consumers’ patronage intention",Journal of Business Research,journal paper,1,3,0,False
+236,Irene,2023,The Influence of Personalized Ads in E-Commerce Applications in Indonesia on User Satisfaction Levels,"Journal Research of Social Science, Economics, and Management",journal paper,1,1,0,False
+237,Jansen/vanOoijen,2024,"For Your Eyes Only?: An Eye-Tracking Experiment Investigating
+Microtargeting Transparency, Visual Attention, and Critical Processing",Journal of Media Psychology,journal paper,1,3,0,False
+238,Jansen/Krämer,2022,"Empty Transparency? The effects on credibility and trustworthiness of
+targeting disclosure labels for micro-targeted political advertisements",Weizenbaum Journal of the Digital Society,journal paper,1,8,0,False
+239,Jansen/Krämer,2023,"Balancing perceptions of targeting: An
+investigation of political microtargeting
+transparency through a calculus approach",PLOS ONE,journal paper,1,6,0,False
+240,Jansen/Meier/Krämer,2024,"Time for transparent targeting: an investigation of targeting disclosures, coping
+mechanisms, credibility, and political attitude",pre-print (on OSF),working paper,1,6,0,False
+241,Khemiri/Jallouli,2024,Impact of Technology-Enabled Personalization on the Adoption of Mobile Banking,"Journal of Telecommunications and the Digital Economy
+Journal",journal paper,1,10,10,True
+242,Kim/Ryoo/Lee/Lee - study 1,2023,"Chatbot Advertising As a Double-Edged Sword: The Roles of Regulatory
+Focus and Privacy Concerns",Journal of Advertising,journal paper,2,13,11,True
+243,Kim/Ryoo/Choi - study 1,2024,"That uncanny valley of mind: when
+anthropomorphic AI agents disrupt personalized
+advertising",International Journal of Advertising,journal paper,2,14,14,True
+244,Kim/Jeong - study 1,2023,"‘It’s my virtual space’: the effect of personalized
+advertising within social media",International Journal of Advertising,journal paper,2,14,14,True
+245,Kumar/Kapoor,2024,Generative AI and Personalized Video Advertisements,SSRN,working paper,1,2,1,True
+246,Lambillotte/Bart/Poncin - study 1,2022,"When Does Information Transparency
+Reduce Downside of Personalization? Role of
+Need for Cognition and Perceived Control",Journal of Interactive Marketing,journal paper,2,4,4,True
+247,Lavado-Nalvaiz/Lucia-Palacios/Pérez-López,2022,"The role of the humanisation of smart home speakers in the
+personalisation–privacy paradox",Electronic Commerce Research and Applications,journal paper,1,2,0,False
+248,Le,2024,"A hedonic value-based consumer
+continuance intention model
+toward location-based advertising",Revista de Gestao,journal paper,1,1,1,True
+249,Laban/Araujo,2022,"Don’t Take It Personally: Resistance to
+Individually Targeted Recommendations from Conversational Recommender
+Agents.",10th International Conference on Human-Agent Interaction (HAI'22),conference paper,1,4,0,False
+250,Lee/Kim/Lee,2022,"Exploring the personalization-intrusiveness-intention framework to
+evaluate the effects of personalization in social media",International Journal of Information Management,journal paper,1,2,1,True
+251,Legros/Han/Park - Korean sample,2024,"The Impact of Online Behavioral Advertising on
+Consumer Attitude and Impulse Buying: The
+Moderating Role of Privacy Concerns",Asia Marketing Journal,journal paper,2,4,4,True
+252,Lei/Chan/Tang/Ye,2022,"Will tourists take mobile travel advice? Examining the
+personalization-privacy paradox",Journal of Hospitality and Tourism Management,journal paper,1,7,2,True
+253,Mo/Zhang/Lin/Yuan/Peng,2023,"Consumers’ Attitudes towards Online Advertising: A Model of
+Personalization, Informativeness, Privacy Concern and
+Flow Experience",Sustainability,journal paper,1,2,2,True
+254,Lim/Gupta/Aggarwal/Paul/Sadhna,2024,"How do digital natives perceive and react toward
+online advertising? Implications for SMEs",Journal of Strategic Marketing,journal paper,1,11,11,True
+255,Luan/Phan - study 1,2024,"Immersive technology and cause-related marketing: The role
+of personalization and value co-creation",Journal of Consumer Behavior,journal paper,1,1,0,False
+256,Loureiro/Hollebeek/Rather/Ruivo/Kaljund/Guerreiro,2023,"Engaging with (vs. avoiding) personalized
+advertising on social media",Journal of Marketing Communications,journal paper,1,2,2,True
+257,Madhushanka/Nishadi,2024,Impact of Online Video Advertisement on Impulsive Buying Tendency with the Mediating Effect of Attitudes (Evidence from University Students in Sri Lanka),Asian Journal of Marketing Management,journal paper,1,2,2,True
+258,Mohan/Zakkariya/Bobby,2023,Technology Readiness Motivators and Online Behavioural Advertising: A Perceived Benefits-Risk Assessment Using Privacy Calculus Theory,International Journal of Professional Business Review,journal paper,1,1,1,True
+259,Lv/Huang - study 1,2024,Can Personalized Recommendations in Charity Advertising Boost Donation? The Role of Perceived Autonomy,Journal of Advertising,journal paper,5,11,11,True
+260,Mark/Dhar/Verhoef/Lemon,2024,"How is retargeting related to purchase incidence, channel
+choice, and purchase quantity?",Marketing Letters,journal paper,1,4,1,True
+261,Maroely/Munichor - study 2,2023,"Music to the individual consumer’s ears: how and why
+does personalizing music in advertising enhance
+viewing duration and ad effectiveness?",International Journal of Advertising,journal paper,1,6,4,True
+262,Matz/Teeny/Vaid/Peters/Harari/Cerf - study 1a,2024,"The potential of generative AI
+for personalized persuasion at scale",Nature,journal paper,6,22,4,True
+263,Meguellati/Han/Bernstein/Sadiq/Demartini,2024,How Good are LLMs in Generating Personalized Advertisements?,"WWW ’24: The ACM Web Conference 2024, Singapore,
+Singapore, 13 Mai 2024 - 17 Mai 2024",conference paper,1,12,0,False
+264,McKee/Dahl/Peltier,2024,"Gen Z's personalization paradoxes: A privacy calculus
+examination of digital personalization and brand behaviors",Journal of Consumer Behavior,journal paper,1,12,0,False
+265,Meier/Oeldorf-Hirsch/Krämer,2024,"Who Is Targeting Me? Privacy Perceptions of and
+Responses to Commercial and Political Targeted
+Advertising on Social Media",Journal of Advertising,journal paper,1,5,0,False
+266,Nguyen/Nguyen-Viet/Nguyen/Le,2022,"Understanding online purchase intention: the
+mediating role of attitude towards advertising",Cogent Business & Management,journal paper,1,2,2,True
+267,Nguyen/Nguyen-Viet/Nguyen,2024,"Attitudes towards gamification advertising in
+Vietnam: a social commerce context",Behavior & Information Technology,journal paper,1,2,2,True
+268,Nguyen-Viet/Nguyen/Le/Do,2022,"Factors Driving Consumers’ Attitudes
+towards Facebook Advertisements
+in an Emerging Market: A Case
+Study of Vietnam",Asian Journal of Business and Accounting,journal paper,1,3,3,True
+269,Noetzel/Binder/Matthes,2024,"The more you know…? How disclosures, persuasion
+knowledge training, and political fit impact Cognitive
+processing of targeted political ads",International Journal of Advertising,journal paper,1,6,0,False
+270,Lee/Huh/Kim,2023,Personalization-privacy paradox in social media ads: Role of consumer-brand relationships,"ITAA Proceedings, #80",conference paper,1,6,0,False
+271,Noor/Mansoor/Shamim - control group,2024,"Customers create customers!–
+Assessing the role of perceived
+personalization, online advertising
+engagement and online users’
+modes in generating positive
+e-WOM","Asia-Pacific Journal of Business
+Administration",journal paper,2,4,0,False
+272,Panggati/Sasmoko/Simatupang/Abdinagoro,2023,"Does digital influencer endorsement contribute
+to building consumers’ attitude toward digital
+advertising during COVID-19 pandemic? mediating
+role of brand attitude",Cogent Business & Management,journal paper,1,1,1,True
+273,Lee/Moon/Song - study 1,2024,"Is It Transparent or Surveillant? The Effects of
+Personalized Advertising and Privacy Policy on
+Advertising Effectiveness",Journal of Interactive Advertising,journal paper,2,11,5,True
+274,Pfiffelmann/Pfeuffer/Dens/Soulez - study 1,2024,"Unique… like everyone else: effects and
+mechanisms of personalization appeals in
+recruitment advertising",International Journal of Advertising,journal paper,3,29,21,True
+275,Pradipta/Santoso/Nelloh,2022,Revisiting Integrated Mobile Advertising Model in Indonesia: A Replication Study,ASEAN Marketing Journal,journal paper,1,7,2,True
+276,Rana/Arora,2022,"Predicting User Response Behaviour
+towards Social Media Advertising and
+e-WoM Antecedents",Review of Marketing Science,journal paper,1,1,1,True
+277,Riegger/Merfeld/Klein/Henkel - study 1,2022,"Technology-enabled personalization: Impact of smart technology choice on
+consumer shopping behavior",Technological Forecasting & Social Change,journal paper,2,11,9,True
+278,Saha/Sengupta/Gupta,2024,"Influence of personality traits on generation Z consumers’
+click-through intentions towards personalized advertisements: A
+mixed-methods study",Heliyon,journal paper,1,7,2,True
+279,Sahli/Zhai,2024,"Cultivating consumer resilience:
+understanding and navigating
+adolescents’ responses to
+intrusive advertising",International Journal of Organizational Analysis,journal paper,1,1,1,True
+280,Shi/Lu/Zhou - study 1a,2023,"Reconciling the personalization–privacy paradox
+via DoctorBots: The roles of service robot acceptance
+model elements and technology anxiety",Journal of Consumer Behavior,journal paper,2,20,0,False
+281,Chen/Feng/Liu/Tian,2019,"‘Understanding consumers’ reactance of online personalized advertising: A
+new scheme of rational choice from a perspective of negative effects",International Journal of Information Management,journal paper,1,5,0,False
+282,Shukla/Gupta,2022,"Effect of Social Media Personalization
+on Brand Strength:
+A Study of the Brand Advertised on Facebook",International Journal of Online Marketing,journal paper,1,1,0,False
+283,Su/Nguyen/Nguyen/Luu/Nguyen-Phuoc,2022,"Modeling consumers’ trust in mobile food delivery
+apps: perspectives of technology acceptance
+model, mobile service quality and personalizationprivacy
+theory",Journal of Hospitality Marketing and Management,journal paper,1,2,0,False
+284,Segijn/vanOoijen,2022,"Differences in consumer knowledge and perceptions of
+personalized advertising: Comparing online behavioural
+advertising and synced advertising",Journal of Marketing Communication,journal paper,1,3,0,False
+285,Sifaoui/Segijn - main study,2024,"Surveillance in the Advertising Landscape:
+Application of the DEAL Framework to Investigate
+Online Behavioral Advertising, Surveillance, and
+Users’ Responses on Instagram",Journal of Current Issues & Research in Advertising,journal paper,1,2,2,True
+286,Strycharz/Segijn - study 2,2024,"Ethical side-effect of dataveillance in advertising: Impact of data collection,
+trust, privacy concerns and regulatory differences on chilling effects",Journal of Business Research,journal paper,1,11,0,False
+287,Simchon/Edwards/Lewandowsky - study 1a,2024,"The persuasive effects of political microtargeting in the
+age of generative artificial intelligence",PNAS Nexus,journal paper,4,4,0,False
+288,Tahat/Almasri/Tahat/Ismail/Al-Ahmad,2024,"Assessing the influence of mobile direct social
+media advertising on consumer attitudes: a study
+of Kuwaiti consumers",Cogent Business & Management,journal paper,1,6,6,True
+289,Vlaskamp,2023,"How to Improve the
+Continuous Usage
+of Mobility Apps
+The Effects of Personalisation and
+Privacy on the Use of Mobility
+Applications in German Urban Areas",Marketing Review St. Gallen,journal paper,1,5,0,False
+290,Zaheer/Kashif/Kropivnik,2024,Exploring Factors Affecting Pakistani Students' Intentions to Accept and Use Mobile Advertising: A UTAUT2 Perspective,Teorija in Praksa,journal paper,1,1,1,True
+291,Thapa/Guzmán/Paswan - study 1,2024,"We are just 10 feet away! How does location-based advertising affect
+consumer-brand engagement?",Journal of Business Research,journal paper,3,14,5,True
+292,Thapa - essay 3 - study 1,2022,Increasing the Effectiveness of Location-Based Advertising,PhD Dissertation,PhD thesis,3,15,5,True
+293,Stubenvoll/Binder/Noetzel/Hirsch/Matthes,2024,"Living is Easy With Eyes
+Closed: Avoidance of
+Targeted Political Advertising
+in Response to Privacy
+Concerns, Perceived
+Personalization, and Overload",Communication Research,journal paper,1,3,0,False
+294,Tran/Sen/vanSteenburg - study 1,2023,"This ad’s for you: how personalized
+SNS advertisements affect the
+consumer–brand relationship",Journal of Consumer Marketing,journal paper,2,5,4,True
+295,Tran/Ketron/Tran/Fabrize,2024,"Personalization, value co-creation, and brand loyalty in
+branded apps: an application of TAM theory",Journal of Strategic Marketing,journal paper,1,2,0,False
+296,Tran/Blanchflower/Lin - study 1,2024,Examining the effects of Facebook’s personalized advertisements on brand love,Journal of Marketing Theory and Practice,journal paper,2,9,9,True
+297,vanReijmersdal/Boerman/vanNoort,2022,"Effects of online behaviorally targeted native advertising on persuasion: A
+test of two competing mechanisms",Computers in Human Behavior Reports,journal paper,1,5,5,True
+298,Willis,2023,"The Impact of Personalization in Financial Marketing on Consumer Sentiment
+and Preference",PhD Dissertation,PhD thesis,1,2,0,False
+299,Voorfeld/Meppelink/Boerman,2024,"Consumers’ persuasion knowledge of algorithms
+in social media advertising: identifying consumer
+groups based on awareness, appropriateness, and
+coping ability",International Journal of Advertising,journal paper,1,3,0,False
+300,Wang/Zhu/Liu/Jiang - study 1,2024,"Enhancing recommendation acceptance: Resolving the
+personalization–privacy paradox in recommender systems: A privacy
+calculus perspective",International Journal of Information Management,journal paper,3,7,0,False
+301,Verhagen/Meents/Merikivi/Moes/Weltevreden,2022,"How location-based messages
+influence customers’ store visit
+attitudes: an integrative model of
+message value","International Journal of Retail &
+Distribution Management",journal paper,1,2,2,True
+302,Wei/Ko/Pearce,2022,"Does Perceived Advertising Value Alleviate Advertising
+Avoidance in Mobile Social Media? Exploring Its Moderated
+Mediation Effects",Sustainability,journal paper,1,4,4,True
+303,Weidig/Kuehnl - study 1,2023,"Improving the effectiveness of personalized
+recommendations through attributional cues",Psychology & Marketing,journal paper,3,15,12,True
+304,Zarouali/Dobber/dePauw/deVreese - study 1,2022,"Using a Personality-Profiling
+Algorithm to Investigate
+Political Microtargeting:
+Assessing the Persuasion
+Effects of Personality-Tailored
+Ads on Social Media",Communication Research,journal paper,2,6,0,False
+305,Zarouali/Dobber/Schreuder,2024,"Personality and susceptibility to political microtargeting: A comparison
+between a machine-learning and self-report approach",Computers in Human Behavior,journal paper,1,4,0,False
+306,Zhang/Voorveld/Boerman,2023,"Privacy Concerns Matter, Knowledge Does Not: Investigating
+Effects of Online Behavioral Advertising among Chinese and
+Dutch Adults",Journal of Current Issues & Research in Advertising,journal paper,1,4,4,True
+307,Zeng/Ye/Yang/Li/Song - study 2,2022,"Which Privacy Policy Works, Privacy Assurance or Personalization
+Declaration? An Investigation of Privacy Policies and Privacy Concerns",Journal of Business Ethics,journal paper,1,2,0,False
+308,Zhu/Kanjanamekanant/Chiu,2023,"Reconciling the Personalization-Privacy Paradox:
+Exploring Privacy Boundaries in Online Personalized
+Advertising",Journal of the Association for Information Systems,journal paper,1,5,5,True
+309,Lambillotte/Magrofuoco/Poncin/Vanderdonckt,2022,Enhancing playful customer experience with personalization,Journal of Retailing and Consumer Services,journal paper,1,9,0,False
+310,Zhang/Tsou/Rodgers/Willett,2024,"Comparing Personalization Strategies in Social
+Network Advertising: The Role of Impression
+Motivation in Persuasion Outcomes",Journal of Interactive Advertising,journal paper,1,78,48,True
+311,Kruikemeier/Sezgin/Boerman,2016,"Political Microtargeting: Relationship Between Personalized
+Advertising on Facebook and Voters’ Responses","Cyberpsychology, Behavior, and Social Networking",journal paper,1,9,0,False
+312,Jayasuriya/Udadeniya/Yalegama,2021,Behavioural Advertising Avoidance In Online Retail Industry,INTERNATIONAL JOURNAL OF SCIENTIFIC & TECHNOLOGY RESEARCH,journal paper,1,1,1,True

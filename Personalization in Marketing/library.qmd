@@ -1,0 +1,62 @@
+---
+title: "Research library"
+subtitle: "The paper, the data, the primary studies and the methods behind them"
+---
+
+## Core sources
+
+| Source | Link | Note |
+|---|---|---|
+| The paper | [doi:10.1177/00222429261460888](https://doi.org/10.1177/00222429261460888) | *Journal of Marketing*, 2026. Not redistributed here; access through your library |
+| Replication packet | [doi:10.7910/DVN/KJRWWM](https://doi.org/10.7910/DVN/KJRWWM) | Harvard Dataverse: data, R scripts, AMOS files, readme |
+| Web Appendices A–K | Journal's supplemental material page | Search strategy, PRISMA, study lists, funnel plots, manager survey. Not in the Dataverse packet |
+| This site's code | [GitHub repository](https://github.com/Simrank-DM/CEP-CALIPER-Meta-Analysis-) | Scripts, processed data, reproduction outputs |
+
+## Download citations
+
+- [references.bib](downloads/references.bib): BibTeX for the paper, the dataset and key method references
+- [references.ris](downloads/references.ris): the same in RIS (Zotero, EndNote, Mendeley)
+- [included_studies.csv](downloads/included_studies.csv): the 223 paper IDs with at least one analyzed effect size
+
+## Primary studies in the meta-analysis
+
+Built from the coding file [Dataverse]{.src .src-dv}. Authors appear as the coders wrote them (e.g. "Baek/Morimoto"). Some entries carry a study suffix, and the file has no DOIs, so each title links to a Google Scholar search instead.
+
+```{ojs}
+//| echo: false
+pp = FileAttachment("downloads/included_studies.csv").csv({typed: true})
+viewof lq = Inputs.search(pp, {placeholder: "Search authors, title, journal…"})
+Inputs.table(lq, {rows: 20, layout: "auto",
+  columns: ["authors", "year", "title", "source", "pubtype", "n_datasets", "n_in_analysis"],
+  header: {authors: "Authors", year: "Year", title: "Title", source: "Journal / outlet", pubtype: "Type", n_datasets: "Datasets", n_in_analysis: "Effect sizes used"},
+  format: {title: t => html`<a href="https://scholar.google.com/scholar?q=${encodeURIComponent(t)}" target="_blank">${t}</a>`},
+  width: {title: 380}})
+```
+
+## Methodological references
+
+- Borenstein, M., Hedges, L. V., Higgins, J. P. T., & Rothstein, H. R. (2021). *Introduction to meta-analysis* (2nd ed.). Wiley. Effect-size conversions.
+- Peterson, R. A., & Brown, S. P. (2005). On the use of beta coefficients in meta-analysis. *Journal of Applied Psychology, 90*(1), 175–181. Beta-to-r conversion.
+- Raudenbush, S. W., & Bryk, A. S. (2002). *Hierarchical linear models* (2nd ed.). Sage. Multilevel structure.
+- Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. *Journal of Statistical Software, 36*(3), 1–48. <https://doi.org/10.18637/jss.v036.i03>
+- Begg, C. B., & Mazumdar, M. (1994). Operating characteristics of a rank correlation test for publication bias. *Biometrics, 50*, 1088–1101.
+- Ioannidis, J. P. A., & Trikalinos, T. A. (2007). The appropriateness of asymmetry tests for publication bias in meta-analyses. *CMAJ, 176*(8), 1091–1096.
+- Maas, C. J. M., & Hox, J. J. (2005). Sufficient sample sizes for multilevel modeling. *Methodology, 1*(3), 86–92.
+- Rust, R. T., Lehmann, D. R., & Farley, J. U. (1990). Estimating publication bias in meta-analysis. *Journal of Marketing Research, 27*(2), 220–226.
+- Eisend, M., & Tarrahi, F. (2016). The effectiveness of advertising: A meta-meta-analysis of advertising inputs and outcomes. *Journal of Advertising, 45*(4), 519–531. Benchmark for Table 9.
+
+## Theory references
+
+- Aaker, J. L. (1999). The malleable self. *Journal of Marketing Research, 36*(2), 45–57.
+- Friestad, M., & Wright, P. (1994). The persuasion knowledge model. *Journal of Consumer Research, 21*(1), 1–31.
+- Van Ooijen, I., Segijn, C. M., & Opree, S. J. (2024). Privacy cynicism and its role in privacy decision-making. *Communication Research, 51*(2), 146–177.
+- Vesanen, J. (2007). What is personalization? A conceptual framework. *European Journal of Marketing, 41*(5–6), 409–418.
+- Trope, Y., & Liberman, N. (2010). Construal-level theory of psychological distance. *Psychological Review, 117*(2), 440–463.
+
+All entries are as listed in the paper's reference list [Reported]{.src .src-rep}. The full list is in the paper, pp. 24–27.
+
+## Statistical resources
+
+- metafor documentation: <https://www.metafor-project.org>
+- Quarto, which builds this site: <https://quarto.org>
+- Observable Plot, which draws the interactive charts: <https://observablehq.com/plot/>
