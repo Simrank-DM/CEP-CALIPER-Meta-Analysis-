@@ -77,7 +77,10 @@ format:
     theme:
       light: [cosmo, styles/light.scss]
       dark: [cosmo, styles/dark.scss]
-    css: styles/site.css
+    css: [styles/site.css, styles/editorial.css]
+    include-after-body: styles/chapter.html
+    mermaid:
+      theme: neutral
     toc: true
     toc-depth: 3
     toc-title: "On this page"
@@ -90,7 +93,7 @@ format:
     include-in-header:
       - text: |
           <link rel="preconnect" href="https://fonts.googleapis.com">
-          <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+          <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
 execute:
   echo: false

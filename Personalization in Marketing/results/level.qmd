@@ -51,6 +51,12 @@ viewof pred = Inputs.radio(new Map([["Manipulation strength (effect size of the 
 }
 ```
 
+::: {.pull}
+[Halfway is worst.]{.big}
+Effects bottom out at moderate personalization and climb again at high levels: a J, not the popular inverted U.
+<cite>Table 8 · Figure 4</cite>
+:::
+
 ## Model comparison
 
 The paper fits three shapes for each outcome and both measures. The quadratic wins in nine of ten pairs by its account (p. 16) [Reported]{.src .src-rep}. Here's the full comparison as reproduced, by model test p-value.

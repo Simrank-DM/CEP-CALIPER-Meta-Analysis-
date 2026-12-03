@@ -49,6 +49,12 @@ viewof sortBy = Inputs.radio(["Paper order", "Effect size"], {label: "Sort", val
 
 <p class="small">Source: Table 6, p. 14 [Reported]{.src .src-rep}. The black tick is the same estimate from rerunning <code>personalization-integration.R</code> on <code>personalization.sav</code> [Reproduced]{.src .src-repro}. k = datasets / effect sizes. This figure reproduces a published result.</p>
 
+::: {.pull}
+[.513]{.big}
+Credibility moves the most: personalized messages are seen as far more believable, about 2.8 times the average advertising effect.
+<cite>Tables 6 and 9</cite>
+:::
+
 ## What the overall result means
 
 ::: {.levels}

@@ -44,6 +44,12 @@ Plot.plot({
 
 <p class="small">Source: Table 7, p. 17 [Reported]{.src .src-rep}. All 120 moderator coefficients were reproduced exactly from <code>personalization-metareg.R</code> [Reproduced]{.src .src-repro}. Gender, age (per year) and year are left off the chart because they sit on a different scale; see the table below. Confidence intervals are computed here as B ± 1.96 SE [Calculated]{.src .src-calc}.</p>
 
+::: {.pull}
+[−.155]{.big}
+Personalizing on demographic data (a name, picture or age) is linked to the biggest drop in persuasion of any data type. Location data is close behind at −.154.
+<cite>Table 7 · persuasion success model</cite>
+:::
+
 ## Heatmap across all five models
 
 Read across a row to see whether a moderator behaves the same way for every outcome. Color shows direction and size; the number is B; an asterisk means p < .05.

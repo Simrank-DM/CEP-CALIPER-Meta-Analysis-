@@ -4,6 +4,29 @@ subtitle: "An interactive companion to Eisend, Niewiadomska & van Noort (2026), 
 toc: true
 ---
 
+```{=html}
+<section class="hero">
+  <div>
+    <div class="kicker">Journal of Marketing · 2026 · Meta-analysis</div>
+    <h2 class="hero-q">Does personalized marketing persuade, or push people away?</h2>
+    <p>1,536 effect sizes from 290 studies give a clear answer. Personalization works, backlash is small, and the worst place to be is halfway.</p>
+  </div>
+  <svg viewBox="0 0 360 230" role="img" aria-label="Sketch of the J-shaped result: persuasion success dips at moderate personalization and rises at high personalization, while failure peaks in the middle">
+    <line class="axis" x1="24" y1="196" x2="344" y2="196"/>
+    <line class="axis" x1="24" y1="20" x2="24" y2="196"/>
+    <path class="curve2" d="M28 178 C 110 92, 210 86, 336 160"/>
+    <path class="curve" d="M28 70 C 90 150, 170 168, 220 150 S 300 70, 338 30"/>
+    <circle class="dot" cx="186" cy="160" r="5"/>
+    <text class="lbl" x="196" y="182">the creepy middle</text>
+    <text class="lbl" x="250" y="30">success</text>
+    <text class="lbl" x="152" y="86" style="fill:var(--coral)">failure</text>
+    <text class="lbl" x="28" y="214">low</text>
+    <text class="lbl" x="96" y="214">level of personalization →</text>
+    <text class="lbl" x="322" y="214">high</text>
+  </svg>
+</section>
+```
+
 ::: {.lead}
 This site walks through one meta-analysis end to end: the question, the theory, how 229 papers became 1,536 effect sizes, what the models found, and whether the published numbers can be rebuilt from the authors' own data and code. They can, almost exactly.
 :::
@@ -113,6 +136,32 @@ Counts don't line up perfectly
 The paper says 290 studies from 229 papers. In the released file, the rows kept for analysis (`exclude == 0`) carry 289 distinct dataset IDs and 223 distinct paper IDs [Dataverse]{.src .src-dv}. The effect-size count (1,536) matches exactly. The study and paper gaps probably come from how the authors merged duplicate reports (for example a thesis and the journal article from the same data), but the file doesn't say, so this stays [Unable to verify]{.src .src-uv}. Full detail on the [sample reconciliation](reconciliation.qmd) page.
 :::
 
+
+::: {.pull}
+[r = .231]{.big}
+Personalization's average lift on persuasion, across 937 effects. Its effect on backlash is r = .024, statistically zero.
+<cite>Table 6 · reproduced from the authors' code</cite>
+:::
+
+
+## Chapters
+
+```{=html}
+<nav class="chapters">
+  <a href="concepts.html"><div class="n">02</div><div class="t">Concepts</div><div class="d">The paradox, five models, theories, expectations</div></a>
+  <a href="methods.html"><div class="n">03</div><div class="t">Methodology</div><div class="d">From keyword search to multilevel models</div></a>
+  <a href="studies.html"><div class="n">04</div><div class="t">Study explorer</div><div class="d">Every paper and effect size, with summaries</div></a>
+  <a href="results/index.html"><div class="n">05</div><div class="t">Results</div><div class="d">Forest plot, moderators, the J-curve</div></a>
+  <a href="dataverse.html"><div class="n">06</div><div class="t">Data</div><div class="d">Dataverse files, dictionary, coding</div></a>
+  <a href="effect-sizes.html"><div class="n">07</div><div class="t">Effect sizes</div><div class="d">What r means, plus a calculator</div></a>
+  <a href="reproducibility.html"><div class="n">08</div><div class="t">Reproducibility</div><div class="d">Rerunning the authors' code</div></a>
+  <a href="applications.html"><div class="n">09</div><div class="t">Applications</div><div class="d">What it means for marketers</div></a>
+  <a href="limitations.html"><div class="n">10</div><div class="t">Limitations</div><div class="d">What to keep in mind</div></a>
+  <a href="library.html"><div class="n">11</div><div class="t">Library</div><div class="d">Sources, citations, glossary</div></a>
+  <a href="ask.html"><div class="n">?</div><div class="t">Ask anything</div><div class="d">Type a question, get a sourced answer</div></a>
+</nav>
+```
+
 ## Understand this paper in 5 minutes
 
 **The tension.** Personalized marketing (a name in an email, an ad based on your browsing, a recommendation that fits your taste) should feel more relevant, and relevance persuades. But it also reminds people that a company knows things about them, which can trigger privacy worries and push them away. Researchers call this the *personalization paradox*.
@@ -130,6 +179,8 @@ The paper says 290 studies from 229 papers. In the released file, the rows kept 
 **What it means for marketers.** Personalize properly or not at all. Half-measures look creepy without being useful. Favor data people give you willingly, be transparent about data use, and don't assume one channel is better than another.
 
 **What to keep in mind.** These are correlational patterns across studies, not causal proof for any single moderator. Fewer than 40% of studies reported how personalized the message felt, so the J-shape rests on a subset. Several moderator results described as "more effective" are relative comparisons, not significant positive effects on their own. See [limitations](limitations.qmd).
+
+---
 
 ## Background and problem
 
