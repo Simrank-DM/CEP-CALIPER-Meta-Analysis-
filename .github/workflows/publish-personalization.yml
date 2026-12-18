@@ -7,6 +7,7 @@ on:
     paths:
       - "Personalization in Marketing/**"
       - "Understanding CEP Project/**"
+      - "Team Board/**"
       - "index.html"
       - ".github/workflows/publish-personalization.yml"
   workflow_dispatch:
@@ -41,9 +42,10 @@ jobs:
 
       - name: Assemble Pages artifact
         run: |
-          mkdir -p public/personalization-in-marketing public/understanding-cep-project
+          mkdir -p public/personalization-in-marketing public/understanding-cep-project public/team-board
           cp -r "Personalization in Marketing/_site/." public/personalization-in-marketing/
           cp -r "Understanding CEP Project/_site/." public/understanding-cep-project/
+          cp -r "Team Board/." public/team-board/
           cp index.html public/index.html
           touch public/.nojekyll
 

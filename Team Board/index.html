@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Group 8 CEP team board</title>
+<meta name="claude:search" content="A shared team planner for a three-person capstone project. A big green day card shows today's date and overall progress, a week strip picks the day, and color-coded cards show each teammate's tasks for that week with checkboxes. Tabs hold a five-week sprint board, a spring and summer timeline, team notes and project links. Like a Notion-style team dashboard or a weekly planner.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F4F6F2,#0E1410);--card:light-dark(#fff,#18211B);--soft:light-dark(#EEF2EC,#212C24);--ink:light-dark(#14221A,#EEF3EE);--muted:light-dark(#5C6B61,#A7B5AB);--line:light-dark(#DFE6DC,#2C382F);
+--green:#1E4D2B;--gold:#E0B12B;
+--sim:#D6337F;--simbg:light-dark(#FDECF4,#3A1A2A);--yushan:#2E9E6A;--yushanbg:light-dark(#E6F7EE,#16332A);--gabriela:#C99700;--gabrielabg:light-dark(#FEF5D9,#3A3014);--all:#2B7BC4;--allbg:light-dark(#E3F0FC,#152A40)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3","Segoe UI",Helvetica,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.scroll{overflow-x:auto}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--green);color:#fff;border-bottom:4px solid var(--gold)}
+.top .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-top:12px;padding-bottom:10px}
+.brand{font-weight:800;font-size:18px;margin-right:auto}
+.brand span{color:var(--gold);font-weight:600}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.tabs a{flex:none;color:#DDE8DF;text-decoration:none;font-weight:600;font-size:15px;padding:0 14px;min-height:40px;display:inline-flex;align-items:center;border-radius:999px}
+.tabs a:hover{background:rgba(255,255,255,.1)}
+.tabs a.on{background:var(--gold);color:#14221A}
+.status{font-size:13px;color:var(--muted);padding:8px 0 0}
+</style>
+<header class="top"><div class="wrap">
+  <div class="brand">Group 8 CEP <span>· team board</span></div>
+  <nav class="tabs" id="tabs" aria-label="Views">
+    <a href="#today">Today</a><a href="#sprint">AO1 sprint</a><a href="#timeline">Timeline</a><a href="#notes">Notes</a><a href="#links">Links</a>
+  </nav>
+</div></header>
+<div class="wrap"><div class="snap">Snapshot copy for GitHub. Checkmarks here save only in your browser. The shared board, where ticks sync for the whole team, is <a href="https://claude.ai/artifact/GXbZfWeJaHtqZsQv5YchNH">in Claude</a>.</div><div class="status" id="status" hidden></div></div>
+
+<style>
+main{padding:18px 0 56px}
+.snap{margin-top:10px;background:light-dark(#FEF5D9,#3A3014);border-left:4px solid var(--gold);border-radius:10px;padding:8px 12px;font-size:14px}
+.snap a{color:inherit;font-weight:700}
+#addForm,.nform,.t .x,.note .x{display:none!important}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media(min-width:900px){.grid{grid-template-columns:repeat(12,minmax(0,1fr))}.s12{grid-column:span 12}.s8{grid-column:span 8}.s4{grid-column:span 4}.s6{grid-column:span 6}.s3{grid-column:span 3}}
+.card{background:var(--card);border-radius:18px;padding:18px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(20,34,26,.06)}
+.hd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.hd h2{font-size:19px;font-weight:700}
+.sub{font-size:13.5px;color:var(--muted)}
+.hero{background:var(--green);color:#fff;border-radius:22px;padding:26px 28px;display:grid;grid-template-columns:minmax(0,1fr);gap:20px;position:relative;overflow:hidden}
+@media(min-width:700px){.hero{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}
+.hero h1{font-size:clamp(40px,6vw,58px);font-weight:800;letter-spacing:-.01em}
+.hero .date{color:var(--gold);font-weight:700;font-size:18px;margin-top:6px}
+.hero .cd{margin-top:14px;font-size:16px;color:#DDE8DF}
+.hero .cd b{color:#fff}
+.big{font-size:clamp(48px,7vw,68px);font-weight:800;line-height:1;color:var(--gold)}
+.hero .legend{display:grid;gap:7px;margin-top:12px;font-size:14px}
+.hero .legend div{display:grid;grid-template-columns:80px minmax(0,1fr) 40px;align-items:center;gap:8px}
+.bar{height:8px;border-radius:9px;background:rgba(255,255,255,.18);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:9px}
+.cbar{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin:8px 0 12px}
+.cbar i{display:block;height:100%}
+.strip{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.strip button.nav{border:1px solid var(--line);background:var(--card);border-radius:10px;min-height:40px;padding:0 12px;font-weight:600}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.day{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:8px 4px;text-align:center;min-height:76px}
+.day small{display:block;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.day b{display:block;font-size:20px}
+.day .dots{display:flex;justify-content:center;gap:3px;min-height:8px;margin-top:3px}
+.day .dots i{width:7px;height:7px;border-radius:50%}
+.day.on{background:var(--green);border-color:var(--green);color:#fff}
+.day.on small{color:var(--gold)}
+.day.today b{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:4px}
+.pcard{border-top:5px solid var(--c)}
+.pcard .pct{font-size:28px;font-weight:800;color:var(--c)}
+.pcard h2{display:flex;align-items:center;gap:8px}
+.pcard h2 .ao{font-size:12px;font-weight:700;background:var(--cb);color:var(--c);border-radius:999px;padding:2px 9px}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.t{display:flex;align-items:flex-start;gap:10px;background:var(--cb,var(--soft));border-radius:12px;padding:8px 6px 8px 10px}
+.t .ck{flex:none;width:24px;height:24px;margin-top:1px;border-radius:7px;border:2px solid var(--c,var(--green));background:var(--card);padding:0;display:grid;place-items:center}
+.t.done .ck{background:var(--c,var(--green))}
+.t.done .ck::after{content:"";width:10px;height:6px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.t .tx{flex:1;font-size:15px;line-height:1.35}
+.t.done .tx span{text-decoration:line-through;color:var(--muted)}
+.t .meta{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.t .meta.late{color:#C0392B;font-weight:600}
+.t .x{flex:none;border:0;background:none;color:var(--muted);width:32px;height:32px;border-radius:8px;font-size:18px;line-height:1}
+.t .x:hover{background:var(--card)}
+.empty{color:var(--muted);font-size:14px;background:var(--soft);border-radius:12px;padding:12px}
+.who{display:inline-flex;align-items:center;gap:5px;font-weight:600}
+.who i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.form{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+@media(min-width:700px){.form{grid-template-columns:minmax(0,1fr) 150px 160px auto}}
+input[type=text],input[type=date],select,textarea{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:9px 12px;min-height:44px;font-size:16px;outline:none;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--green)}
+.btn{border:0;background:var(--green);color:#fff;border-radius:12px;padding:0 18px;min-height:44px;font-weight:700}
+.btn.gold{background:var(--gold);color:#14221A}
+.up{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.up li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;align-items:start}
+.up .d{background:var(--soft);border-radius:10px;text-align:center;padding:4px 0;font-weight:700;font-size:13px;line-height:1.2}
+.up .d b{display:block;font-size:19px;color:var(--green)}
+:root[data-theme=dark] .up .d b{color:var(--gold)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .up .d b{color:var(--gold)}}
+</style>
+<main class="wrap">
+
+<!-- TODAY -->
+<section id="v-today" class="grid">
+  <div class="hero s12">
+    <div>
+      <h1 id="hDay">Today</h1>
+      <div class="date" id="hDate"></div>
+      <div class="cd" id="hCd"></div>
+    </div>
+    <div>
+      <div class="sub" style="color:#DDE8DF">Whole project done</div>
+      <div class="big" id="hPct">0%</div>
+      <div class="legend" id="hLegend"></div>
+    </div>
+  </div>
+
+  <div class="card s12">
+    <div class="strip">
+      <button class="nav" id="prevW" aria-label="Previous week">‹</button>
+      <button class="nav" id="todayW">Today</button>
+      <button class="nav" id="nextW" aria-label="Next week">›</button>
+      <span class="sub" id="wkLabel"></span>
+    </div>
+    <div class="days" id="days"></div>
+  </div>
+
+  <div class="s12 grid" id="pcards" style="gap:16px"></div>
+
+  <div class="card s8">
+    <div class="hd"><h2 id="dueTitle">Due today</h2><span class="sub">Tap a day above to change</span></div>
+    <ul class="list" id="dueList"></ul>
+  </div>
+  <div class="card s4">
+    <div class="hd"><h2>Coming up</h2><span class="sub">Group milestones</span></div>
+    <ul class="up" id="upList"></ul>
+  </div>
+
+  <form class="card s12" id="addForm">
+    <div class="hd"><h2>Add a task</h2></div>
+    <div class="form">
+      <input type="text" id="fTitle" placeholder="What needs doing?" aria-label="Task" required>
+      <select id="fOwner" aria-label="Owner"><option value="sim">Sim</option><option value="yushan">Yushan</option><option value="gabriela">Gabriela</option><option value="all">All three</option></select>
+      <input type="date" id="fDue" aria-label="Due date" required>
+      <button class="btn" type="submit">Add</button>
+    </div>
+  </form>
+</section>
+
+<style>
+.board th{position:sticky;top:0;text-align:left;font-size:15px;padding:10px;border-radius:10px;background:var(--cb);color:var(--ink);border-bottom:3px solid var(--c)}
+.board th:first-child{background:var(--green);color:#fff;border-color:var(--gold)}
+.board{width:100%;border-collapse:separate;border-spacing:6px;min-width:760px;table-layout:fixed}
+.board td{vertical-align:top;padding:0}
+.board td:first-child{font-weight:700;color:var(--ink);padding:10px;background:var(--soft);border-radius:12px;width:130px}
+.board td:first-child small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.board .list{gap:6px}
+.wkbar{display:block;margin-top:6px}
+</style>
+<!-- SPRINT -->
+<section id="v-sprint" hidden>
+  <div class="card">
+    <div class="hd"><h2>AO1 sprint · Dec 21 to Jan 22</h2><span class="sub" id="spPct"></span></div>
+    <p class="sub" style="margin:0 0 10px">Development set only, about 20 articles: Sim 7, Yushan 7, Gabriela 6. The test set runs once in March.</p>
+    <div class="scroll"><table class="board" id="board"></table></div>
+  </div>
+</section>
+
+<style>
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.filters button{border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:40px;padding:0 14px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.filters button.on{background:var(--green);color:#fff;border-color:var(--green)}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.tl > li{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;border-left:4px solid var(--gold);padding-left:14px}
+@media(min-width:700px){.tl > li{grid-template-columns:150px minmax(0,1fr)}}
+.tl .when{font-weight:700}
+.tl .when small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.tl > li.past{border-left-color:var(--line)}
+</style>
+<!-- TIMELINE -->
+<section id="v-timeline" hidden>
+  <div class="card">
+    <div class="hd"><h2>Spring and summer 2027</h2><span class="sub">Every task by due date</span></div>
+    <div class="filters" id="filters"></div>
+    <ul class="tl" id="tl"></ul>
+  </div>
+</section>
+
+<style>
+.notes{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+@media(min-width:800px){.notes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.note{background:var(--cb);border-left:5px solid var(--c);border-radius:12px;padding:12px 12px 10px 14px;display:flex;gap:8px}
+.note p{margin:0;flex:1;white-space:pre-wrap;overflow-wrap:anywhere}
+.note small{display:block;color:var(--muted);font-size:12.5px;margin-top:4px}
+.note .x{border:0;background:none;color:var(--muted);width:32px;height:32px;border-radius:8px;font-size:18px;flex:none}
+.nform{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+@media(min-width:700px){.nform{grid-template-columns:minmax(0,1fr) 150px auto}}
+</style>
+<!-- NOTES -->
+<section id="v-notes" hidden>
+  <form class="card" id="noteForm">
+    <div class="hd"><h2>Team notes</h2><span class="sub">Team notes live on the shared board in Claude</span></div>
+    <div class="nform">
+      <textarea id="nText" rows="2" placeholder="Write a note for the team" aria-label="Note" required></textarea>
+      <select id="nWho" aria-label="From"><option value="sim">Sim</option><option value="yushan">Yushan</option><option value="gabriela">Gabriela</option><option value="all">Team</option></select>
+      <button class="btn" type="submit">Post</button>
+    </div>
+    <ul class="notes" id="notes"></ul>
+  </form>
+</section>
+
+<style>
+.links{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+@media(min-width:700px){.links{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.lk{display:block;text-decoration:none;color:var(--ink);background:var(--card);border-radius:16px;padding:16px;border-top:4px solid var(--gold);box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(20,34,26,.06)}
+.lk b{display:block;font-size:17px}
+.lk span{display:block;font-size:13.5px;color:var(--muted);margin-top:3px}
+.lk:hover b{color:var(--green);text-decoration:underline}
+</style>
+<!-- LINKS -->
+<section id="v-links" hidden>
+  <div class="links">
+    <a class="lk" href="https://gabrielarq1.github.io/CEP--Group-8/CEP-F26/Group8-CEP-F26.html"><b>Written report</b><span>Quarto report on GitHub Pages</span></a>
+    <a class="lk" href="https://github.com/gabrielarq1/CEP--Group-8"><b>GitHub repository</b><span>CEP--Group-8, all project files</span></a>
+    <a class="lk" href="https://gabrielarq1.github.io/CEP--Group-8/CEP-F26/F26-CEP-G8-Final-Proposal-Presentation.pdf"><b>Final proposal slides (PDF)</b><span>Dec 4 presentation</span></a>
+    <a class="lk" href="https://canva.link/ags93okncbf5lng"><b>Final proposal slides (Canva)</b><span>Editable deck</span></a>
+    <a class="lk" href="https://gabrielarq1.github.io/CEP--Group-8/CEP11-Data-Preparation/CEP11-Data-Preparation.html"><b>CEP 11 data preparation</b><span>Integrity check and data dictionary</span></a>
+    <a class="lk" href="https://doi.org/10.7910/DVN/KJRWWM"><b>Harvard Dataverse</b><span>Replication data, Eisend et al. 2026</span></a>
+    <a class="lk" href="https://doi.org/10.1177/00222429261460888"><b>Anchor meta-analysis</b><span>Personalization in Marketing Communication</span></a>
+    <a class="lk" href="https://caliper-app-production.up.railway.app/"><b>CALIPER app</b><span>AI-assisted coding workflow</span></a>
+    <a class="lk" href="https://gabrielarq1.github.io/CEP--Group-8/CEP-F26/CEP13-Group8-Proposal-Update.html"><b>CEP13 proposal update</b><span>Submission page</span></a>
+  </div>
+</section>
+</main>
+
+<script>
+{
+const P={sim:{n:'Sim',ao:'AO4'},yushan:{n:'Yushan',ao:'AO3'},gabriela:{n:'Gabriela',ao:'AO2'},all:{n:'All three',ao:'Shared'}};
+const ORDER=['sim','yushan','gabriela','all'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pd=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const monday=d=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());return add(x,-((x.getDay()+6)%7))};
+const fmt=(d,o)=>d.toLocaleDateString('en-US',o);
+const owner=o=>P[o]?o:'all';
+const cvar=o=>`--c:var(--${owner(o)});--cb:var(--${owner(o)}bg)`;
+const pct=a=>a.length?Math.round(100*a.filter(t=>t.done).length/a.length):0;
+
+const now=new Date();const TODAY=ymd(now);
+let tasks=[],notes=[],sel=TODAY,filt='every',db=null,loaded=false;
+const SPRINT=[['2026-12-21','2026-12-27','Week 1','Dec 21–27 · light, holiday'],['2026-12-28','2027-01-03','Week 2','Dec 28 – Jan 3'],['2027-01-04','2027-01-10','Week 3','Jan 4–10'],['2027-01-11','2027-01-17','Week 4','Jan 11–17'],['2027-01-18','2027-01-22','Week 5','Jan 18–22 · AO1 done']];
+
+function tRow(t,showDate){
+  const late=!t.done&&t.due<TODAY;
+  const m=showDate?`<span class="meta${late?' late':''}">${late?'Late · ':''}Due ${esc(fmt(pd(t.due),{month:'short',day:'numeric'}))}${t.owner==='all'?'':' · '+esc(P[owner(t.owner)].n)}</span>`:(late?'<span class="meta late">Late</span>':'');
+  return `<li class="t${t.done?' done':''}" style="${cvar(t.owner)}"><button class="ck" data-ck="${esc(t.id)}" aria-label="${t.done?'Mark not done':'Mark done'}: ${esc(t.title)}" aria-pressed="${!!t.done}"></button><div class="tx"><span>${esc(t.title)}</span>${m}</div><button class="x" data-del="${esc(t.id)}" aria-label="Delete task">×</button></li>`;
+}
+
+function renderToday(){
+  const d=pd(sel);
+  $('hDay').textContent=fmt(now,{weekday:'long'});
+  $('hDate').textContent=fmt(now,{month:'long',day:'numeric',year:'numeric'});
+  const dd=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+  const s=dd(TODAY,'2026-12-21'),e=dd(TODAY,'2027-01-22');
+  $('hCd').innerHTML=s>0?`<b>${s} day${s>1?'s':''}</b> until the AO1 sprint starts · <b>${e} days</b> to AO1 done`:e>=0?`<b>${e} day${e!==1?'s':''}</b> left in the AO1 sprint`:`AO1 sprint closed · next: spring analysis plans`;
+  $('hPct').textContent=pct(tasks)+'%';
+  $('hLegend').innerHTML=ORDER.map(o=>{const a=tasks.filter(t=>owner(t.owner)===o),p=pct(a);return `<div><span>${P[o].n}</span><span class="bar"><i style="width:${p}%;background:var(--${o})"></i></span><span>${p}%</span></div>`}).join('');
+  const m=monday(d);
+  $('wkLabel').textContent=fmt(m,{month:'short',day:'numeric'})+' – '+fmt(add(m,6),{month:'short',day:'numeric',year:'numeric'});
+  $('days').innerHTML=[0,1,2,3,4,5,6].map(i=>{const x=add(m,i),k=ymd(x),due=tasks.filter(t=>t.due===k);
+    return `<button class="day${k===sel?' on':''}${k===TODAY?' today':''}" data-day="${k}" aria-pressed="${k===sel}"><small>${fmt(x,{weekday:'short'})}</small><b>${x.getDate()}</b><span class="dots">${due.slice(0,6).map(t=>`<i style="background:var(--${owner(t.owner)})"></i>`).join('')}</span></button>`}).join('');
+  const ws=ymd(m),we=ymd(add(m,6));
+  $('pcards').innerHTML=ORDER.map(o=>{const a=tasks.filter(t=>owner(t.owner)===o&&t.due>=ws&&t.due<=we).sort((x,y)=>x.due.localeCompare(y.due)),p=pct(a);
+    return `<div class="card pcard s3" style="${cvar(o)}"><div class="hd"><h2>${P[o].n} <span class="ao">${P[o].ao}</span></h2><span class="pct">${a.length?p+'%':'–'}</span></div><div class="sub">${a.filter(t=>t.done).length} of ${a.length} this week</div><div class="cbar"><i style="width:${p}%;background:var(--c)"></i></div><ul class="list">${a.length?a.map(t=>tRow(t,true)).join(''):'<li class="empty">Nothing due this week</li>'}</ul></div>`}).join('');
+  const due=tasks.filter(t=>t.due===sel);
+  $('dueTitle').textContent=sel===TODAY?'Due today':'Due '+fmt(d,{weekday:'long',month:'short',day:'numeric'});
+  const late=sel===TODAY?tasks.filter(t=>!t.done&&t.due<TODAY):[];
+  $('dueList').innerHTML=[...late,...due].map(t=>tRow(t,true)).join('')||'<li class="empty">Nothing due this day.</li>';
+  const up=tasks.filter(t=>owner(t.owner)==='all'&&t.due>=TODAY&&!t.done).sort((a,b)=>a.due.localeCompare(b.due)).slice(0,6);
+  $('upList').innerHTML=up.map(t=>{const x=pd(t.due);return `<li><div class="d">${esc(fmt(x,{month:'short'}))}<b>${x.getDate()}</b></div><div>${esc(t.title)}</div></li>`}).join('')||'<li class="empty">No group milestones ahead.</li>';
+}
+
+function renderSprint(){
+  const sp=tasks.filter(t=>t.due>='2026-12-14'&&t.due<='2027-01-22');
+  $('spPct').textContent=pct(sp)+'% of sprint tasks done';
+  const cols=ORDER;
+  $('board').innerHTML=`<colgroup><col style="width:130px">${cols.map(()=>'<col>').join('')}</colgroup><tr><th>Week</th>${cols.map(o=>`<th style="${cvar(o)}">${P[o].n}</th>`).join('')}</tr>`+
+  SPRINT.map(([a,b,n,l],i)=>{const lo=i===0?'2026-12-14':a,rows=sp.filter(t=>t.due>=lo&&t.due<=b);
+    return `<tr><td>${n}<small>${l}</small><span class="cbar wkbar"><i style="width:${pct(rows)}%;background:var(--gold)"></i></span></td>${cols.map(o=>{const c=rows.filter(t=>owner(t.owner)===o);return `<td><ul class="list">${c.map(t=>tRow(t,false)).join('')||'<li class="empty">–</li>'}</ul></td>`}).join('')}</tr>`}).join('');
+}
+
+function renderTimeline(){
+  $('filters').innerHTML=[['every','Everyone'],...ORDER.map(o=>[o,P[o].n])].map(([k,n])=>`<button data-f="${k}" class="${filt===k?'on':''}" aria-pressed="${filt===k}">${k==='every'?'':`<i style="width:9px;height:9px;border-radius:50%;background:var(--${k})"></i>`}${n}</button>`).join('');
+  const a=tasks.filter(t=>t.due>'2027-01-22'&&(filt==='every'||owner(t.owner)===filt)).sort((x,y)=>x.due.localeCompare(y.due)||ORDER.indexOf(owner(x.owner))-ORDER.indexOf(owner(y.owner)));
+  const g={};a.forEach(t=>(g[t.due]=g[t.due]||[]).push(t));
+  $('tl').innerHTML=Object.keys(g).map(k=>{const x=pd(k);return `<li class="${k<TODAY?'past':''}"><div class="when">${esc(fmt(x,{weekday:'short',month:'short',day:'numeric'}))}<small>${x.getFullYear()}</small></div><ul class="list">${g[k].map(t=>tRow(t,false).replace('<span>'+esc(t.title)+'</span>',`<span><span class="who"><i style="background:var(--${owner(t.owner)})"></i>${esc(P[owner(t.owner)].n)}</span> · ${esc(t.title)}</span>`)).join('')}</ul></li>`}).join('')||'<li class="empty">No tasks here yet.</li>';
+}
+
+function renderNotes(){
+  $('notes').innerHTML=notes.slice().sort((a,b)=>(b.at||0)-(a.at||0)).map(n=>`<li class="note" style="${cvar(n.who)}"><div style="flex:1"><p>${esc(n.text)}</p><small>${esc(P[owner(n.who)].n==='All three'?'Team':P[owner(n.who)].n)} · ${esc(n.at?fmt(new Date(n.at),{month:'short',day:'numeric'}):'')}</small></div><button type="button" class="x" data-ndel="${esc(n.id)}" aria-label="Delete note">×</button></li>`).join('')||'<li class="empty">No notes yet.</li>';
+}
+
+function render(){renderToday();renderSprint();renderTimeline();renderNotes()}
+
+function route(){
+  const v=['today','sprint','timeline','notes','links'].includes(location.hash.slice(1))?location.hash.slice(1):'today';
+  document.querySelectorAll('main > section').forEach(s=>s.hidden=s.id!=='v-'+v);
+  document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));
+}
+addEventListener('hashchange',route);route();
+$('fDue').value=TODAY;
+render();
+
+const status=m=>{$('status').textContent=m;$('status').hidden=!m};
+const SNAP=[{"id": "s01", "title": "Confirm with Dr. Lin that the dev articles are in the 166 PDFs", "owner": "all", "due": "2026-12-20", "done": false}, {"id": "s02", "title": "Write the single-pass and evidence-linked extraction prompts", "owner": "sim", "due": "2026-12-27", "done": false}, {"id": "s03", "title": "Write the second-model quote check", "owner": "sim", "due": "2026-12-27", "done": false}, {"id": "s04", "title": "Draw the ~20 dev / ~20 test split", "owner": "yushan", "due": "2026-12-27", "done": false}, {"id": "s05", "title": "Send each person their article list", "owner": "yushan", "due": "2026-12-27", "done": false}, {"id": "s06", "title": "Set up the shared extraction sheet in the repo", "owner": "gabriela", "due": "2026-12-27", "done": false}, {"id": "s07", "title": "Add the time and cost log to the sheet", "owner": "gabriela", "due": "2026-12-27", "done": false}, {"id": "s08", "title": "Single-pass AI run on my 7 articles", "owner": "sim", "due": "2027-01-03", "done": false}, {"id": "s09", "title": "Single-pass AI run on my 7 articles", "owner": "yushan", "due": "2027-01-03", "done": false}, {"id": "s10", "title": "Single-pass AI run on my 6 articles", "owner": "gabriela", "due": "2027-01-03", "done": false}, {"id": "s11", "title": "Evidence-linked run + quote check on my 7", "owner": "sim", "due": "2027-01-10", "done": false}, {"id": "s12", "title": "Evidence-linked run + quote check on my 7", "owner": "yushan", "due": "2027-01-10", "done": false}, {"id": "s13", "title": "Evidence-linked run + quote check on my 6", "owner": "gabriela", "due": "2027-01-10", "done": false}, {"id": "s14", "title": "Settle mismatches on the printed page; tag reading or scope error", "owner": "sim", "due": "2027-01-17", "done": false}, {"id": "s15", "title": "Settle mismatches on the printed page; tag reading or scope error", "owner": "yushan", "due": "2027-01-17", "done": false}, {"id": "s16", "title": "Join all records to Dataverse by IDES; run the metrics in R", "owner": "yushan", "due": "2027-01-17", "done": false}, {"id": "s17", "title": "Settle mismatches on the printed page; tag reading or scope error", "owner": "gabriela", "due": "2027-01-17", "done": false}, {"id": "s18", "title": "Error taxonomy table and the TBFI verification rule", "owner": "sim", "due": "2027-01-22", "done": false}, {"id": "s19", "title": "Final AO1 accuracy table (field accuracy, |Δr| ≤ .01, missed/extra effects, unsupported values)", "owner": "yushan", "due": "2027-01-22", "done": false}, {"id": "s20", "title": "Write the AO1 section of Chapter 4 and a one-slide summary", "owner": "gabriela", "due": "2027-01-22", "done": false}, {"id": "s21", "title": "AO1 done on the dev set: prompts and rules frozen", "owner": "all", "due": "2027-01-22", "done": false}, {"id": "s22", "title": "Run the new-study search from Jan 1, 2024 and keep the search log", "owner": "sim", "due": "2027-01-28", "done": false}, {"id": "s23", "title": "Remove duplicates against the anchor list; calibrate the AI screener", "owner": "sim", "due": "2027-01-28", "done": false}, {"id": "s24", "title": "Reproduce the published results from the authors' R scripts", "owner": "yushan", "due": "2027-01-28", "done": false}, {"id": "s25", "title": "Set up the AO2 conditions and the label-to-category crosswalk", "owner": "gabriela", "due": "2027-01-28", "done": false}, {"id": "s26", "title": "AO4 analysis plan", "owner": "sim", "due": "2027-01-29", "done": false}, {"id": "s27", "title": "Send screening packets to the team and the TBFI RA", "owner": "sim", "due": "2027-01-29", "done": false}, {"id": "s28", "title": "AO3 analysis plan", "owner": "yushan", "due": "2027-01-29", "done": false}, {"id": "s29", "title": "AO2 analysis plan", "owner": "gabriela", "due": "2027-01-29", "done": false}, {"id": "s30", "title": "Screen AO4 records alongside the TBFI RA", "owner": "all", "due": "2027-02-12", "done": false}, {"id": "s31", "title": "Krippendorff's α, consensus, AI recall and precision; draft 4.4", "owner": "sim", "due": "2027-02-12", "done": false}, {"id": "s32", "title": "Swap AI numbers into the models; draft 4.3", "owner": "yushan", "due": "2027-02-12", "done": false}, {"id": "s33", "title": "Score the four conditions on the dev set; draft 4.2", "owner": "gabriela", "due": "2027-02-12", "done": false}, {"id": "s34", "title": "Preliminary results presentation", "owner": "all", "due": "2027-02-22", "done": false}, {"id": "s35", "title": "Full-text check; PRISMA counts", "owner": "sim", "due": "2027-03-12", "done": false}, {"id": "s36", "title": "Freeze the models", "owner": "yushan", "due": "2027-03-12", "done": false}, {"id": "s37", "title": "Freeze the rules", "owner": "gabriela", "due": "2027-03-12", "done": false}, {"id": "s38", "title": "Run the test set once (AO1)", "owner": "all", "due": "2027-03-12", "done": false}, {"id": "s39", "title": "Updated evidence map with the new studies", "owner": "sim", "due": "2027-03-26", "done": false}, {"id": "s40", "title": "Final robustness table for the dashboard", "owner": "yushan", "due": "2027-03-26", "done": false}, {"id": "s41", "title": "Final AO2 results and AO1 test-set results", "owner": "gabriela", "due": "2027-03-26", "done": false}, {"id": "s42", "title": "Final analysis and recommendations presentation", "owner": "all", "due": "2027-04-05", "done": false}, {"id": "s43", "title": "Transfer test, if on schedule", "owner": "all", "due": "2027-04-16", "done": false}, {"id": "s44", "title": "Dashboard alpha", "owner": "sim", "due": "2027-04-23", "done": false}, {"id": "s45", "title": "PO3 plan: SWOT, strategy, budget", "owner": "yushan", "due": "2027-04-23", "done": false}, {"id": "s46", "title": "PO3 plan: channels and content calendar", "owner": "gabriela", "due": "2027-04-23", "done": false}, {"id": "s47", "title": "Dashboard beta; consultant task test with TBFI staff", "owner": "sim", "due": "2027-05-07", "done": false}, {"id": "s48", "title": "Lead the rehearsal", "owner": "yushan", "due": "2027-05-07", "done": false}, {"id": "s49", "title": "Plan edits", "owner": "gabriela", "due": "2027-05-07", "done": false}, {"id": "s50", "title": "Digital marketing plan presentation", "owner": "all", "due": "2027-05-10", "done": false}, {"id": "s51", "title": "Dashboard v1 public; GA4 tracking verified", "owner": "sim", "due": "2027-06-11", "done": false}, {"id": "s52", "title": "Campaign running", "owner": "yushan", "due": "2027-06-11", "done": false}, {"id": "s53", "title": "Campaign running", "owner": "gabriela", "due": "2027-06-11", "done": false}, {"id": "s54", "title": "Final presentation", "owner": "all", "due": "2027-07-24", "done": false}, {"id": "s55", "title": "Chapter 5 for AO4; playbook draft", "owner": "sim", "due": "2027-07-30", "done": false}, {"id": "s56", "title": "Chapter 5 for AO3; abstract", "owner": "yushan", "due": "2027-07-30", "done": false}, {"id": "s57", "title": "Chapter 5 for AO2 and AO1; final report merge", "owner": "gabriela", "due": "2027-07-30", "done": false}, {"id": "s58", "title": "Complete report and individual contribution statements", "owner": "all", "due": "2027-07-30", "done": false}];
+const KEY='g8cep-board-ticks';
+let mine={};try{mine=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){mine={}}
+tasks=SNAP.map(t=>({...t,owner:owner(t.owner),done:t.id in mine?!!mine[t.id]:!!t.done}));
+loaded=true;render();
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.day){sel=b.dataset.day;renderToday();return}
+  if(b.id==='prevW'||b.id==='nextW'){sel=ymd(add(pd(sel),b.id==='prevW'?-7:7));renderToday();return}
+  if(b.id==='todayW'){sel=TODAY;renderToday();return}
+  if(b.dataset.f){filt=b.dataset.f;renderTimeline();return}
+  if(b.dataset.ck){const t=tasks.find(x=>x.id===b.dataset.ck);if(!t)return;t.done=!t.done;mine[t.id]=t.done;try{localStorage.setItem(KEY,JSON.stringify(mine))}catch(err){}render()}
+});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
